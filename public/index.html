@@ -44,6 +44,15 @@
 .orbit-stage.is-fallback #orbit-canvas{display:none}.orbit-stage.is-fallback .orbit-fallback{display:grid}
 @media(max-width:700px){.orbit-top,.orbit-bottom{left:20px;right:20px}.orbit-top{top:22px}.orbit-top p{max-width:230px;line-height:1.8}.orbit-stage{inset:20% 0 19%}.orbit-bottom{bottom:24px;align-items:flex-start;flex-direction:column}.orbit-class-name{font-size:48px}.orbit-controls{width:100%}.orbit-controls .orbit-enter{margin-right:auto;min-width:145px}.orbit-fallback{padding:10px;gap:9px}.orbit-fallback-card{min-height:120px;padding:12px}.orbit-fallback-card strong{font-size:22px}.class-context{align-items:flex-start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){.orbit-controls button{transition:none}}
+/* Real 3D CSS fallback: remains dimensional even when WebGL/CDN is unavailable */
+.orbit-stage.is-fallback{perspective:1200px;transform-style:preserve-3d}
+.orbit-stage.is-fallback .orbit-fallback{display:block!important;position:absolute;inset:0;padding:0;perspective:1200px;transform-style:preserve-3d;overflow:visible}
+.orbit-stage.is-fallback .orbit-fallback-card{position:absolute;left:50%;top:50%;width:min(48vw,560px);height:clamp(150px,25vh,230px);min-height:0;padding:22px 26px;border-radius:22px;transform-style:preserve-3d;backface-visibility:hidden;transition:transform .55s cubic-bezier(.2,.75,.2,1),opacity .45s,filter .45s;box-shadow:0 28px 65px #0008,inset 0 1px #ffffff55;border:1px solid #ffffff55;cursor:pointer}
+.orbit-stage.is-fallback .orbit-fallback-card strong{font-size:clamp(30px,4vw,48px)}
+.orbit-stage.is-fallback .orbit-fallback-card small{font-size:13px}
+@media(max-width:700px){.orbit-stage.is-fallback .orbit-fallback-card{width:min(78vw,430px);height:clamp(125px,21vh,175px);padding:16px;border-radius:18px}.orbit-stage.is-fallback .orbit-fallback-card strong{font-size:30px}}
+@media(prefers-reduced-motion:reduce){.orbit-stage.is-fallback .orbit-fallback-card{transition:none}}
+
 :root{color:#eaf0ff;background:#080f20;color-scheme:dark}body{background:radial-gradient(ellipse at 70% 0%,#14274a 0%,#080f20 52%,#070c18 100%);color:#eaf0ff;min-height:100vh}.top{background:rgba(7,14,29,.86);border-bottom:1px solid rgba(148,173,235,.16);backdrop-filter:blur(18px);box-shadow:0 12px 40px #0003}.wrap{max-width:1320px}.login,.stat,.panel,.side,.modal,.tablewrap{background:linear-gradient(145deg,rgba(21,37,67,.94),rgba(12,23,43,.96));border:1px solid rgba(145,171,231,.18);color:#edf3ff;box-shadow:0 16px 42px rgba(0,0,0,.2)}.muted,.field label,.stat small{color:#a7b7d5}.field input,.field select,.filters input,.filters select,.field textarea{background:#0b1730;color:#edf3ff;border:1px solid #34496f}.field input:focus,.field select:focus,.filters input:focus,.filters select:focus,.field textarea:focus{outline:2px solid #6c91ff;border-color:#6c91ff}.nav button{color:#a9bad8}.nav button.active,.nav button:hover{background:linear-gradient(100deg,rgba(92,128,231,.28),rgba(56,193,195,.12));color:#fff;border:1px solid rgba(125,158,255,.2)}.nav-group{border-top:1px solid rgba(145,171,231,.16);padding-top:10px;margin-top:8px}.nav-group-title{font-size:11px;color:#7f9bd4;padding:5px 12px;letter-spacing:.08em}.btn{background:linear-gradient(110deg,#5b7df0,#397fbd);box-shadow:0 7px 20px #315acb30}.btn.ghost{background:rgba(146,169,215,.12);color:#e3ebff;border:1px solid rgba(150,174,230,.2);box-shadow:none}.btn.danger{background:#a83d55}th{background:#172a4a;color:#c5d5f5}td{border-bottom:1px solid rgba(150,174,230,.12);color:#e4ecff}.class-context{background:rgba(76,111,205,.14);border-color:rgba(122,153,242,.24);color:#d9e5ff}.notice{background:rgba(192,147,58,.12);border-color:rgba(229,183,91,.25);color:#f3d89e}.pill{background:rgba(94,131,227,.2);color:#cbd9ff}.empty{color:#9eafd0}.modalback{background:rgba(2,7,18,.78);backdrop-filter:blur(10px)}.ai-panel{position:relative;overflow:hidden}.ai-panel:before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:#557dff18;filter:blur(28px);top:-140px;left:-80px;pointer-events:none}.ai-head{display:flex;justify-content:space-between;align-items:center;gap:15px}.ai-kicker{font:700 10px Arial;letter-spacing:.22em;color:#82a2ff}.ai-head h3{font-size:23px;margin:8px 0}.ai-orb{width:64px;height:64px;display:grid;place-items:center;border-radius:50%;font:800 21px Arial;color:#eaf1ff;background:radial-gradient(circle at 30% 25%,#8ac9ff,#526de0 50%,#263b78);box-shadow:0 0 35px #587cfb66,inset 0 0 14px #fff5}.ai-result{margin-top:18px}.ai-answer{background:rgba(5,13,28,.55);border:1px solid rgba(137,164,235,.2);border-radius:14px;padding:18px;color:#e8efff;line-height:2.1;white-space:normal}
 @media(max-width:760px){.nav-group{min-width:100%}.ai-head h3{font-size:19px}}
 
@@ -573,7 +582,28 @@ function initClassOrbit(){
     if($id("orbit-number"))$id("orbit-number").textContent=String(active+1).padStart(2,"0")+" / "+String(count).padStart(2,"0");
     if($id("orbit-class-name"))$id("orbit-class-name").textContent=names[active]||"کلاس";
   };
-  const choose=index=>{active=(index+count)%count;classOrbit.active=active;setCaption();};
+  const paintFallback=()=>{
+    if(!fallback)return;
+    const cards=[...fallback.querySelectorAll("[data-class-index]")];
+    const w=Math.max(280,stage.clientWidth||window.innerWidth);
+    const compact=w<700;
+    cards.forEach((card,index)=>{
+      let offset=((index-active)%count+count)%count;
+      if(offset>count/2)offset-=count;
+      const angle=offset*.92;
+      const x=Math.sin(angle)*(compact?Math.min(145,w*.30):Math.min(310,w*.27));
+      const y=Math.abs(offset)*(compact?5:9);
+      const z=Math.cos(angle)*(compact?100:170)-Math.abs(offset)*(compact?55:78);
+      const scale=offset===0?1:Math.max(.66,1-Math.abs(offset)*.12);
+      const rotateY=-angle*28;
+      card.style.transform="translate(-50%,-50%) translate3d("+x+"px,"+y+"px,"+z+"px) rotateY("+rotateY+"deg) rotateX(5deg) scale("+scale+")";
+      card.style.zIndex=String(20-Math.abs(offset));
+      card.style.opacity=String(Math.max(.28,1-Math.abs(offset)*.22));
+      card.style.filter=offset===0?"saturate(1.15)":"saturate(.72)";
+      card.style.pointerEvents=Math.abs(offset)>1?"none":"auto";
+    });
+  };
+  const choose=index=>{active=(index+count)%count;classOrbit.active=active;setCaption();paintFallback();};
   const enter=()=>{
     state.selectedClass=names[active];filterClassData();updateClassStats();
     if($id("active-class-name"))$id("active-class-name").textContent=state.selectedClass;
@@ -595,9 +625,9 @@ function initClassOrbit(){
   $("#class-switch-inline").onclick=show;
 
   fallback.innerHTML=names.map((name,index)=>'<button type="button" class="orbit-fallback-card" data-class-index="'+index+'" style="--accent:'+colors[index%colors.length]+'"><span>CLASS '+String(index+1).padStart(2,"0")+'</span><strong>'+esc(name)+'</strong><small>ورود به کلاس ↗</small></button>').join("");
-  fallback.style.display="grid";
+  fallback.style.display="block";
   fallback.onclick=event=>{const button=event.target.closest("[data-class-index]");if(button){choose(Number(button.dataset.classIndex));enter();}};
-  setCaption();
+  setCaption();paintFallback();
 
   const onKey=event=>{
     if(root.classList.contains("hidden"))return;
@@ -618,13 +648,14 @@ function initClassOrbit(){
     observer?.disconnect();resizeObserver?.disconnect();
     try{renderer?.dispose();}catch{}
     renderer=null;scene=null;camera=null;
-    canvas.style.display="none";fallback.style.display="grid";stage.classList.add("is-fallback");
+    canvas.style.display="none";fallback.style.display="block";stage.classList.add("is-fallback");paintFallback();
   };
   const loadThree=async()=>{
     let lastError;
     for(const url of [
       "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-      "https://unpkg.com/three@0.170.0/build/three.module.js"
+      "https://unpkg.com/three@0.170.0/build/three.module.js",
+      "https://esm.sh/three@0.170.0"
     ]){try{return await import(url);}catch(error){lastError=error;}}
     throw lastError||new Error("Three.js r170 could not be loaded");
   };
