@@ -43,7 +43,8 @@ try {
     assert.ok(api.includes(route), "Missing API route: " + route);
   }
   assert.ok(html.includes("data-class-index"), "Class picker must render selectable class cards.");
-  assert.ok(html.includes("fallbackMode();"), "Class picker must activate its reliable fallback.");
+  assert.ok(html.includes("fallbackMode(error)"), "Class picker must activate its reliable fallback after a renderer error.");
+  assert.ok(html.includes('fallback.style.display="grid"'), "HTML class cards must remain visible until the first successful 3D frame.");
   process.stdout.write("PASS smoke: required pages, routes, and class picker hooks\n");
 } catch (error) {
   console.error("FAIL validation:", error.message);
