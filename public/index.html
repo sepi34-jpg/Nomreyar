@@ -61,7 +61,7 @@
 </main><div id="modalroot"></div>
 <script>
 const $=s=>document.querySelector(s);
-const state={user:null,tab:"overview",classes:[],subjects:[],students:[],grades:[],exams:[],onlineExams:[],teachers:[],studentDashboard:null,selectedClass:null,allStudents:[],allGrades:[],allExams:[]};
+const state={user:null,tab:"overview",classes:[],subjects:[],students:[],grades:[],exams:[],onlineExams:[],teachers:[],studentDashboard:null,selectedClass:null,allStudents:[],allGrades:[],allExams:[],allOnlineExams:[]};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const faDigits=s=>String(s??"").replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
 function jalaliParts(date){
@@ -156,7 +156,7 @@ async function startStudent(){
  summary();
 }
 async function load(){
-  const [c,s,st,g,e,oe]=await Promise.all([api("classes"),api("subjects"),api("students"),api("grades"),api("exams"),api("online-exams")]);state.onlineExams=oe.items||[];
+  const [c,s,st,g,e,oe]=await Promise.all([api("classes"),api("subjects"),api("students"),api("grades"),api("exams"),api("online-exams")]);state.allOnlineExams=oe.items||[];
   state.classes=(c.items||[]).map(x=>x.name);
   state.subjects=s.items||[];state.allStudents=st.items||[];state.allGrades=g.items||[];state.allExams=e.items||[];
   filterClassData();
@@ -308,7 +308,7 @@ function openGradeForm(grade=null){
 function renderGrades(){
   const admin=state.user.role==="admin";
   $("#page-actions").innerHTML='<button class="btn" id="addgrade">+ ثبت نمره</button>'+(admin?' <button class="btn danger" id="resetgrades">ریست نمرات انتخاب‌شده</button>':"");
-  $("#page").innerHTML='<div class="panel"><div class="class-context"><span>ثبت نمره برای کلاس <strong>'+esc(state.selectedClass)+'</strong></span></div><div class="filters"><select id="grade-subject"><option value="">همه درس‌ها</option>'+state.subjects.map(s=>'<option>'+esc(s.name)+'</option>').join("")+'</select><select id="grade-student"><option value="">همه دانش‌آموزان</option>'+state.students.map(s=>'<option value="'+esc(s.code)+'">'+esc(s.name+" · "+s.className)+'</option>').join("")+'</select></div><div id="grades-table"></div>';
+  $("#page").innerHTML='<div class="panel"><div class="class-context"><span>ثبت نمره برای کلاس <strong>'+esc(state.selectedClass)+'</strong></span></div><div class="filters"><select id="grade-subject"><option value="">همه درس‌ها</option>'+state.subjects.map(s=>'<option>'+esc(s.name)+'</option>').join("")+'</select><select id="grade-student"><option value="">همه دانش‌آموزان</option>'+state.students.map(s=>'<option value="'+esc(s.code)+'">'+esc(s.name+" · "+s.className)+'</option>').join("")+'</select></div><div id="grades-table"></div></div>';
   const draw=()=>$("#grades-table").innerHTML=table([...(admin?["انتخاب"] : []),"دانش‌آموز","کلاس","درس","نمره","نوع ارزیابی","آزمون","عملیات"],gradeFilters().map(g=>gradeRow(g,admin)),"نمره‌ای پیدا نشد.");
   ["grade-subject","grade-student"].forEach(id=>$("#"+id).onchange=draw);draw();
   $("#addgrade").onclick=()=>openGradeForm();
@@ -339,7 +339,7 @@ function rankingTable(title,items){
  }
  function renderAnalytics(){
  $("#page-actions").innerHTML="";
- $("#page").innerHTML='<div class="panel"><div class="class-context"><span>تحلیل و میانگین‌گیری کلاس <strong>'+esc(state.selectedClass)+'</strong></span></div><div class="filters"><select id="analytics-subject"><option value="">همه درس‌ها</option>'+state.subjects.map(s=>'<option>'+esc(s.name)+'</option>').join("")+'</select><select id="analytics-student"><option value="">انتخاب دانش‌آموز برای نمودار پیشرفت</option>'+state.students.map(s=>'<option value="'+esc(s.code)+'">'+esc(s.name+" · "+s.className)+'</option>').join("")+'</select></div><div id="analytics-content"></div>';
+ $("#page").innerHTML='<div class="panel"><div class="class-context"><span>تحلیل و میانگین‌گیری کلاس <strong>'+esc(state.selectedClass)+'</strong></span></div><div class="filters"><select id="analytics-subject"><option value="">همه درس‌ها</option>'+state.subjects.map(s=>'<option>'+esc(s.name)+'</option>').join("")+'</select><select id="analytics-student"><option value="">انتخاب دانش‌آموز برای نمودار پیشرفت</option>'+state.students.map(s=>'<option value="'+esc(s.code)+'">'+esc(s.name+" · "+s.className)+'</option>').join("")+'</select></div><div id="analytics-content"></div></div>';
  const draw=()=>{
   const cl=state.selectedClass,sub=$("#analytics-subject").value,studentCode=$("#analytics-student").value;
   const grades=state.grades.filter(g=>(!cl||g.className===cl)&&(!sub||g.subject===sub));
@@ -475,6 +475,7 @@ function filterClassData(){
   state.students=cl?state.allStudents.filter(x=>x.className===cl):state.allStudents.slice();
   state.grades=cl?state.allGrades.filter(x=>x.className===cl):state.allGrades.slice();
   state.exams=cl?state.allExams.filter(x=>x.className===cl):state.allExams.slice();
+  state.onlineExams=cl?state.allOnlineExams.filter(x=>x.className===cl):state.allOnlineExams.slice();
 }
 function updateClassStats(){
   $("#s-students").textContent=state.students.length;
