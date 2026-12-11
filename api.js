@@ -240,29 +240,52 @@ export async function onRequest({request,env}) {
     if(path==="ai/analyze"&&method==="POST"&&(user.role==="admin"||user.role==="teacher")){
       if(!env.GEMINI_API_KEY)return bad("اتصال هوش مصنوعی هنوز تنظیم نشده است. مدیر سامانه باید GEMINI_API_KEY را در تنظیمات امن سرور وارد کند.",503);
       let b;try{b=await request.json()}catch{return bad("درخواست تحلیل معتبر نیست.");}
-      const cl=clean(b.className),question=clean(b.question);
+      const cl=clean(b.className),question=clean(b.question),studentCode=clean(b.studentCode);
       if(!cl||!question||question.length>1000)return bad("کلاس و پرسش تحلیل الزامی است و پرسش نباید بیشتر از ۱۰۰۰ نویسه باشد.");
       if(!await teacherAccess(user,env,cl,null))return bad("برای تحلیل این کلاس مجوز ندارید.",403);
       const [gradeRows,studentRows]=await Promise.all([all(T.grades,env),all(T.students,env)]);
-      const grades=gradeRows.filter(r=>clean(fields(r)["Class Name"])===cl&&["معتبر","اصلاح‌شده"].includes(choice(fields(r).Status)));
       const students=studentRows.filter(r=>clean(fields(r)["Class Name"])===cl&&fields(r).Active!==false);
       const avg=list=>{const valid=list.filter(x=>Number.isFinite(x.score)&&x.coefficient>0),w=valid.reduce((n,x)=>n+x.coefficient,0);return w?Number((valid.reduce((n,x)=>n+x.score*x.coefficient,0)/w).toFixed(2)):null;};
-      const subjectMap=new Map();
-      for(const row of grades){const f=fields(row),sub=clean(f.Subject);if(!subjectMap.has(sub))subjectMap.set(sub,[]);subjectMap.get(sub).push({score:Number(f.Score),coefficient:Number(f.Coefficient)||1});}
-      const context={
-        className:cl,
-        studentCount:students.length,
-        gradeCount:grades.length,
-        classAverage:avg(grades.map(r=>({score:Number(fields(r).Score),coefficient:Number(fields(r).Coefficient)||1}))),
-        subjectAverages:[...subjectMap.entries()].map(([subject,list])=>({subject,average:avg(list),gradeCount:list.length}))
-      };
+      const classGrades=gradeRows.filter(r=>clean(fields(r)["Class Name"])===cl&&["معتبر","اصلاح‌شده"].includes(choice(fields(r).Status)));
+      let context,systemText,reportTitle;
+      if(studentCode){
+        const student=students.find(r=>clean(fields(r)["Student Code"])===studentCode);
+        if(!student)return bad("دانش‌آموز در کلاس انتخاب‌شده پیدا نشد.",404);
+        const personalGrades=classGrades.filter(r=>clean(fields(r)["Student Code"])===studentCode).map(r=>{
+          const f=fields(r);
+          return {subject:clean(f.Subject),score:Number(f.Score),coefficient:Number(f.Coefficient)||1,assessmentType:choice(f["Assessment Type"]),examDate:f["Exam Date"]||""};
+        }).filter(g=>g.subject&&Number.isFinite(g.score)).sort((a,b)=>String(a.examDate).localeCompare(String(b.examDate))).slice(-120);
+        const subjectMap=new Map();
+        for(const g of personalGrades){if(!subjectMap.has(g.subject))subjectMap.set(g.subject,[]);subjectMap.get(g.subject).push(g);}
+        context={
+          className:cl,
+          gradeCount:personalGrades.length,
+          overallAverage:avg(personalGrades),
+          subjectAverages:[...subjectMap.entries()].map(([subject,list])=>({subject,average:avg(list),gradeCount:list.length,latestScores:list.slice(-4).map(x=>({date:x.examDate,score:x.score}))})),
+          gradeHistory:personalGrades
+        };
+        systemText="تو آنالیزور آموزشی نمره‌یار هستی. داده‌های ناشناس نمرات فقط متعلق به یک دانش‌آموز هستند و نام یا کد او در اختیار تو نیست. به فارسی روان و دقیق، نقاط قوت و درس‌های نیازمند تقویت را فقط بر اساس نمره‌های واقعی موجود مشخص کن. روند را فقط وقتی توصیف کن که تاریخ و تعداد نمره‌ها برای نتیجه‌گیری کافی باشد. برای هر نتیجه به شواهد نمره‌ای اشاره کن؛ اگر داده کم است یا نمره‌ای وجود ندارد صریح بگو. از برچسب‌زدن به شخصیت، هوش یا توانایی ذاتی دانش‌آموز خودداری کن. پیشنهادهای آموزشی مشخص و قابل اجرا بده و هرگز نمره یا اطلاعاتی را حدس نزن.";
+        reportTitle="تحلیل فردی عملکرد دانش‌آموز";
+      }else{
+        const subjectMap=new Map();
+        for(const row of classGrades){const f=fields(row),sub=clean(f.Subject);if(!subjectMap.has(sub))subjectMap.set(sub,[]);subjectMap.get(sub).push({score:Number(f.Score),coefficient:Number(f.Coefficient)||1});}
+        context={
+          className:cl,
+          studentCount:students.length,
+          gradeCount:classGrades.length,
+          classAverage:avg(classGrades.map(r=>({score:Number(fields(r).Score),coefficient:Number(fields(r).Coefficient)||1}))),
+          subjectAverages:[...subjectMap.entries()].map(([subject,list])=>({subject,average:avg(list),gradeCount:list.length}))
+        };
+        systemText="تو آنالیزور آموزشی نمره‌یار هستی. به فارسی روان و دقیق پاسخ بده. فقط بر اساس داده‌های ارائه‌شده تحلیل کن؛ اگر داده کافی نیست صریح بگو. روندها، درس‌های نیازمند توجه، نقاط قوت، محدودیت نمونه و چند پیشنهاد عملی آموزشی ارائه بده. فقط داده‌های تجمیعی کلاس در اختیار توست.";
+        reportTitle="گزارش هوشمند کلاس";
+      }
       const model=env.GEMINI_MODEL||"gemini-3.8-flash";
-      const prompt="داده‌های تجمیعی کلاس:\n"+JSON.stringify(context)+"\n\nدرخواست مدیر یا معلم:\n"+question;
+      const prompt="داده‌های آموزشی (بدون نام و کد دانش‌آموز):\n"+JSON.stringify(context)+"\n\nدرخواست مدیر یا معلم:\n"+question;
       const response=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent",{
         method:"POST",
         headers:{"Content-Type":"application/json","x-goog-api-key":env.GEMINI_API_KEY},
         body:JSON.stringify({
-          systemInstruction:{parts:[{text:"تو آنالیزور آموزشی نمره‌یار هستی. به فارسی روان و دقیق پاسخ بده. فقط بر اساس داده‌های ارائه‌شده تحلیل کن؛ اگر داده کافی نیست صریح بگو. از تشخیص قطعی درباره توانایی یا شخصیت دانش‌آموزان خودداری کن. روندها، درس‌های نیازمند توجه، نقاط قوت، محدودیت نمونه و چند پیشنهاد عملی آموزشی ارائه بده. فقط داده‌های تجمیعی کلاس در اختیار توست."}]},
+          systemInstruction:{parts:[{text:systemText}]},
           contents:[{role:"user",parts:[{text:prompt}]}],
           generationConfig:{temperature:0.4,maxOutputTokens:1800}
         })
@@ -274,7 +297,7 @@ export async function onRequest({request,env}) {
       }
       const analysis=(result.candidates?.[0]?.content?.parts||[]).map(part=>part.text||"").filter(Boolean).join("\n").trim();
       if(!analysis)return bad("پاسخ قابل‌خواندن از هوش مصنوعی دریافت نشد.",502);
-      return json({analysis,model});
+      return json({analysis,model,scope:studentCode?"student":"class",reportTitle});
     }
     if (path==="classes" && method==="GET") {
       const names=await getClassNames(env);
