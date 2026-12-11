@@ -238,7 +238,7 @@ export async function onRequest({request,env}) {
     }
 
     if(path==="ai/analyze"&&method==="POST"&&(user.role==="admin"||user.role==="teacher")){
-      if(!env.OPENAI_API_KEY)return bad("اتصال هوش مصنوعی هنوز تنظیم نشده است. مدیر سامانه باید OPENAI_API_KEY را در تنظیمات امن سرور وارد کند.",503);
+      if(!env.GEMINI_API_KEY)return bad("اتصال هوش مصنوعی هنوز تنظیم نشده است. مدیر سامانه باید GEMINI_API_KEY را در تنظیمات امن سرور وارد کند.",503);
       let b;try{b=await request.json()}catch{return bad("درخواست تحلیل معتبر نیست.");}
       const cl=clean(b.className),question=clean(b.question);
       if(!cl||!question||question.length>1000)return bad("کلاس و پرسش تحلیل الزامی است و پرسش نباید بیشتر از ۱۰۰۰ نویسه باشد.");
@@ -246,19 +246,35 @@ export async function onRequest({request,env}) {
       const [gradeRows,studentRows]=await Promise.all([all(T.grades,env),all(T.students,env)]);
       const grades=gradeRows.filter(r=>clean(fields(r)["Class Name"])===cl&&["معتبر","اصلاح‌شده"].includes(choice(fields(r).Status)));
       const students=studentRows.filter(r=>clean(fields(r)["Class Name"])===cl&&fields(r).Active!==false);
-      const byStudent=new Map();
-      for(const row of grades){const f=fields(row),code=clean(f["Student Code"]);if(!byStudent.has(code))byStudent.set(code,[]);byStudent.get(code).push({subject:clean(f.Subject),score:Number(f.Score),coefficient:Number(f.Coefficient)||1});}
       const avg=list=>{const valid=list.filter(x=>Number.isFinite(x.score)&&x.coefficient>0),w=valid.reduce((n,x)=>n+x.coefficient,0);return w?Number((valid.reduce((n,x)=>n+x.score*x.coefficient,0)/w).toFixed(2)):null;};
-      const subjectMap=new Map();for(const g of grades){const f=fields(g),sub=clean(f.Subject);if(!subjectMap.has(sub))subjectMap.set(sub,[]);subjectMap.get(sub).push({score:Number(f.Score),coefficient:Number(f.Coefficient)||1});}
-      const roster=students.map((r,i)=>{const code=clean(fields(r)["Student Code"]),list=byStudent.get(code)||[];return {student:"دانش‌آموز "+(i+1),average:avg(list),gradeCount:list.length};});
-      const context={className:cl,studentCount:students.length,gradeCount:grades.length,classAverage:avg(grades.map(r=>({score:Number(fields(r).Score),coefficient:Number(fields(r).Coefficient)||1}))),subjectAverages:[...subjectMap.entries()].map(([subject,list])=>({subject,average:avg(list),gradeCount:list.length})),anonymousStudentSummaries:roster};
-      const payload={model:env.OPENAI_MODEL||"gpt-4.1-mini",store:false,input:[{role:"system",content:[{type:"input_text",text:"تو آنالیزور آموزشی نمره‌یار هستی. به فارسی روان و دقیق پاسخ بده. فقط بر اساس داده‌های ارائه‌شده تحلیل کن؛ اگر داده کافی نیست صریح بگو. از تشخیص قطعی درباره توانایی یا شخصیت دانش‌آموزان خودداری کن. روندها، درس‌های نیازمند توجه، نقاط قوت، محدودیت نمونه و چند پیشنهاد عملی آموزشی ارائه بده. داده‌ها ناشناس هستند."}]},{role:"user",content:[{type:"input_text",text:"داده‌های خلاصه کلاس:\n"+JSON.stringify(context)+"\n\nدرخواست مدیر یا معلم:\n"+question}]}]};
-      const response=await fetch("https://api.openai.com/v1/responses",{method:"POST",headers:{"Authorization":"Bearer "+env.OPENAI_API_KEY,"Content-Type":"application/json"},body:JSON.stringify(payload)});
+      const subjectMap=new Map();
+      for(const row of grades){const f=fields(row),sub=clean(f.Subject);if(!subjectMap.has(sub))subjectMap.set(sub,[]);subjectMap.get(sub).push({score:Number(f.Score),coefficient:Number(f.Coefficient)||1});}
+      const context={
+        className:cl,
+        studentCount:students.length,
+        gradeCount:grades.length,
+        classAverage:avg(grades.map(r=>({score:Number(fields(r).Score),coefficient:Number(fields(r).Coefficient)||1}))),
+        subjectAverages:[...subjectMap.entries()].map(([subject,list])=>({subject,average:avg(list),gradeCount:list.length}))
+      };
+      const model=env.GEMINI_MODEL||"gemini-3.8-flash";
+      const prompt="داده‌های تجمیعی کلاس:\n"+JSON.stringify(context)+"\n\nدرخواست مدیر یا معلم:\n"+question;
+      const response=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent",{
+        method:"POST",
+        headers:{"Content-Type":"application/json","x-goog-api-key":env.GEMINI_API_KEY},
+        body:JSON.stringify({
+          systemInstruction:{parts:[{text:"تو آنالیزور آموزشی نمره‌یار هستی. به فارسی روان و دقیق پاسخ بده. فقط بر اساس داده‌های ارائه‌شده تحلیل کن؛ اگر داده کافی نیست صریح بگو. از تشخیص قطعی درباره توانایی یا شخصیت دانش‌آموزان خودداری کن. روندها، درس‌های نیازمند توجه، نقاط قوت، محدودیت نمونه و چند پیشنهاد عملی آموزشی ارائه بده. فقط داده‌های تجمیعی کلاس در اختیار توست."}]},
+          contents:[{role:"user",parts:[{text:prompt}]}],
+          generationConfig:{temperature:0.4,maxOutputTokens:1800}
+        })
+      });
       const result=await response.json().catch(()=>({}));
-      if(!response.ok)return bad(result.error?.message||"ارتباط با سرویس هوش مصنوعی ناموفق بود.",response.status===429?503:502);
-      const analysis=result.output_text||((result.output||[]).flatMap(x=>x.content||[]).filter(x=>x.type==="output_text").map(x=>x.text).join("\n"));
+      if(!response.ok){
+        const detail=result.error?.message||"ارتباط با سرویس Gemini ناموفق بود.";
+        return bad(response.status===429?"سهمیه رایگان Gemini فعلاً تمام شده یا محدودیت درخواست اعمال شده است؛ بعداً دوباره تلاش کنید.":detail,response.status===429?503:502);
+      }
+      const analysis=(result.candidates?.[0]?.content?.parts||[]).map(part=>part.text||"").filter(Boolean).join("\n").trim();
       if(!analysis)return bad("پاسخ قابل‌خواندن از هوش مصنوعی دریافت نشد.",502);
-      return json({analysis,model:payload.model});
+      return json({analysis,model});
     }
     if (path==="classes" && method==="GET") {
       const names=await getClassNames(env);
