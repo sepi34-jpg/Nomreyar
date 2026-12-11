@@ -46,6 +46,63 @@
 @media(prefers-reduced-motion:reduce){.orbit-controls button{transition:none}}
 :root{color:#eaf0ff;background:#080f20;color-scheme:dark}body{background:radial-gradient(ellipse at 70% 0%,#14274a 0%,#080f20 52%,#070c18 100%);color:#eaf0ff;min-height:100vh}.top{background:rgba(7,14,29,.86);border-bottom:1px solid rgba(148,173,235,.16);backdrop-filter:blur(18px);box-shadow:0 12px 40px #0003}.wrap{max-width:1320px}.login,.stat,.panel,.side,.modal,.tablewrap{background:linear-gradient(145deg,rgba(21,37,67,.94),rgba(12,23,43,.96));border:1px solid rgba(145,171,231,.18);color:#edf3ff;box-shadow:0 16px 42px rgba(0,0,0,.2)}.muted,.field label,.stat small{color:#a7b7d5}.field input,.field select,.filters input,.filters select,.field textarea{background:#0b1730;color:#edf3ff;border:1px solid #34496f}.field input:focus,.field select:focus,.filters input:focus,.filters select:focus,.field textarea:focus{outline:2px solid #6c91ff;border-color:#6c91ff}.nav button{color:#a9bad8}.nav button.active,.nav button:hover{background:linear-gradient(100deg,rgba(92,128,231,.28),rgba(56,193,195,.12));color:#fff;border:1px solid rgba(125,158,255,.2)}.nav-group{border-top:1px solid rgba(145,171,231,.16);padding-top:10px;margin-top:8px}.nav-group-title{font-size:11px;color:#7f9bd4;padding:5px 12px;letter-spacing:.08em}.btn{background:linear-gradient(110deg,#5b7df0,#397fbd);box-shadow:0 7px 20px #315acb30}.btn.ghost{background:rgba(146,169,215,.12);color:#e3ebff;border:1px solid rgba(150,174,230,.2);box-shadow:none}.btn.danger{background:#a83d55}th{background:#172a4a;color:#c5d5f5}td{border-bottom:1px solid rgba(150,174,230,.12);color:#e4ecff}.class-context{background:rgba(76,111,205,.14);border-color:rgba(122,153,242,.24);color:#d9e5ff}.notice{background:rgba(192,147,58,.12);border-color:rgba(229,183,91,.25);color:#f3d89e}.pill{background:rgba(94,131,227,.2);color:#cbd9ff}.empty{color:#9eafd0}.modalback{background:rgba(2,7,18,.78);backdrop-filter:blur(10px)}.ai-panel{position:relative;overflow:hidden}.ai-panel:before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:#557dff18;filter:blur(28px);top:-140px;left:-80px;pointer-events:none}.ai-head{display:flex;justify-content:space-between;align-items:center;gap:15px}.ai-kicker{font:700 10px Arial;letter-spacing:.22em;color:#82a2ff}.ai-head h3{font-size:23px;margin:8px 0}.ai-orb{width:64px;height:64px;display:grid;place-items:center;border-radius:50%;font:800 21px Arial;color:#eaf1ff;background:radial-gradient(circle at 30% 25%,#8ac9ff,#526de0 50%,#263b78);box-shadow:0 0 35px #587cfb66,inset 0 0 14px #fff5}.ai-result{margin-top:18px}.ai-answer{background:rgba(5,13,28,.55);border:1px solid rgba(137,164,235,.2);border-radius:14px;padding:18px;color:#e8efff;line-height:2.1;white-space:normal}
 @media(max-width:760px){.nav-group{min-width:100%}.ai-head h3{font-size:19px}}
+
+/* Mobile-first hardening */
+html{ -webkit-text-size-adjust:100%;text-size-adjust:100%; }
+img,canvas,svg,video{max-width:100%}
+button,input,select,textarea{max-width:100%;min-width:0}
+@media(max-width:760px){
+  body{overflow-x:hidden}
+  .top{gap:10px;align-items:center;flex-wrap:wrap;padding:12px}
+  #userbar{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap;max-width:100%;font-size:12px}
+  #userbar.hidden{display:none}
+  #userbar .btn{padding:8px 10px;font-size:12px}
+  .wrap{padding:0 10px;margin:12px auto}
+  .login{width:100%;max-width:100%;margin:24px auto;padding:18px}
+  .layout{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+  .side{padding:10px;min-width:0}
+  .nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;overflow:visible}
+  .nav button{width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;text-align:center;padding:10px 6px;min-height:44px;font-size:12px;line-height:1.55}
+  .nav-group{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;min-width:0;margin:3px 0 0;padding-top:8px}
+  .nav-group-title{grid-column:1/-1}
+  .nav-group button{min-width:0}
+  .headrow{display:flex;flex-direction:column;align-items:stretch;gap:9px;margin:8px 0 12px}
+  .headrow h2{font-size:18px}
+  .toolbar{width:100%;flex-wrap:wrap}
+  .toolbar .btn{flex:1 1 auto}
+  .panel,.stat,.side{padding:13px;border-radius:13px}
+  .field{min-width:0}
+  .field input,.field select,.field textarea,.filters input,.filters select{width:100%;min-width:0;font-size:16px}
+  .filters{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+  .tablewrap{width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+  .tablewrap table{width:max-content;min-width:680px}
+  .line-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+  .line-scroll svg{min-width:420px}
+  .modalback{padding:8px;align-items:end}
+  .modal{width:100%;max-width:100%;max-height:88vh;max-height:88dvh;overflow:auto;padding:15px;border-radius:16px 16px 10px 10px}
+  .actions{position:sticky;bottom:-15px;background:inherit;padding:10px 0 2px;flex-wrap:wrap}
+  .actions .btn{flex:1 1 120px}
+  .class-context{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:10px 12px}
+  .class-context .btn{align-self:flex-start}
+  .ai-head{align-items:flex-start}
+  .ai-orb{width:48px;height:48px;flex:0 0 48px}
+  .ai-answer{padding:12px;overflow-wrap:anywhere}
+  .toast{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));max-width:none}
+  .orbit-top,.orbit-bottom{left:12px;right:12px}
+  .orbit-controls{flex-wrap:wrap}
+}
+@media(max-width:420px){
+  .brand{gap:8px}
+  .brand h1{font-size:16px}
+  .brand p{font-size:10px}
+  .logo{padding:8px 11px;font-size:19px}
+  .nav button{font-size:11px;padding:9px 4px}
+  .btn{padding:10px 12px;font-size:13px}
+  .modalback{padding:6px}
+  .modal{padding:12px}
+  .actions{justify-content:stretch}
+}
+
 </style></head><body>
 <header class="top"><div class="brand"><div class="logo">ن</div><div><h1>نمره‌یار</h1><p>مدیریت نمرات پایه هشتم · مدرسه هدف برتر</p></div></div><div id="userbar" class="hidden"><span id="username"></span> <button class="btn ghost" id="class-switch" type="button" hidden>تغییر کلاس</button> <button class="btn ghost" id="logout">خروج</button></div></header>
 <main class="wrap">
@@ -56,12 +113,12 @@
 <div class="orbit-bottom"><div><div class="orbit-number" id="orbit-number">01 / 04</div><div class="orbit-class-name" id="orbit-class-name">خیام</div><div class="orbit-hint">برای ورود، کارت کلاس را انتخاب کن</div></div><div class="orbit-controls"><button type="button" id="orbit-prev" aria-label="کلاس قبلی">←</button><button type="button" id="orbit-next" aria-label="کلاس بعدی">→</button><button type="button" id="orbit-enter" class="orbit-enter">ورود به کلاس <span>↗</span></button></div></div>
 </section>
 <section id="app" class="hidden"><div class="class-context"><span>کلاس فعال: <strong id="active-class-name">—</strong></span><button type="button" id="class-switch-inline" class="btn ghost small">انتخاب کلاس دیگر</button></div><div class="notice">شما در فضای کلاس انتخاب‌شده هستید؛ فهرست دانش‌آموزان، نمره‌ها، آزمون‌ها و میانگین‌ها به همین کلاس محدود شده‌اند.</div>
-<div class="stats"><div class="stat"><small>دانش‌آموزان</small><strong id="s-students">—</strong></div><div class="stat"><small>نمره‌های ثبت‌شده</small><strong id="s-grades">—</strong></div><div class="stat"><small>کلاس‌های فعال</small><strong id="s-classes">۴</strong></div><div class="stat"><small>نقش حساب</small><strong id="s-role">—</strong></div></div>
-<div class="layout"><aside class="side"><nav class="nav" id="nav"><button data-tab="overview" class="active">نمای کلی</button><button data-tab="students">دانش‌آموزان</button><button data-tab="grades">ثبت و مشاهده نمرات</button><button data-tab="exams">آزمون‌ها</button><button data-tab="analytics">میانگین‌گیر و نمودار</button><button data-tab="report">کارنامه‌ساز</button><button data-tab="classes">کلاس‌ها و درس‌ها</button><div class="nav-group adminonly"><div class="nav-group-title">مدیریت سامانه</div><button data-tab="teachers">مدیریت معلمان</button></div><button data-tab="ai">هوش مصنوعی آنالیزور</button></nav></aside><div><div class="headrow"><h2 id="page-title">نمای کلی</h2><div id="page-actions" class="toolbar"></div></div><div id="page"></div></div></div></section>
+
+<div class="layout"><aside class="side"><nav class="nav" id="nav"><button data-tab="students">دانش‌آموزان</button><button data-tab="grades">ثبت و مشاهده نمرات</button><button data-tab="exams">آزمون‌ها</button><button data-tab="analytics">میانگین‌گیر و نمودار</button><button data-tab="report">کارنامه‌ساز</button><button data-tab="classes">کلاس‌ها و درس‌ها</button><div class="nav-group adminonly"><div class="nav-group-title">مدیریت سامانه</div><button data-tab="teachers">مدیریت معلمان</button></div><button data-tab="ai">هوش مصنوعی آنالیزور</button></nav></aside><div><div class="headrow"><h2 id="page-title">نمای کلی</h2><div id="page-actions" class="toolbar"></div></div><div id="page"></div></div></div></section>
 </main><div id="modalroot"></div>
 <script>
 const $=s=>document.querySelector(s);
-const state={user:null,tab:"overview",classes:[],subjects:[],students:[],grades:[],exams:[],onlineExams:[],teachers:[],studentDashboard:null,selectedClass:null,allStudents:[],allGrades:[],allExams:[],allOnlineExams:[]};
+const state={user:null,tab:"students",classes:[],subjects:[],students:[],grades:[],exams:[],onlineExams:[],teachers:[],studentDashboard:null,selectedClass:null,allStudents:[],allGrades:[],allExams:[],allOnlineExams:[]};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const faDigits=s=>String(s??"").replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
 function jalaliParts(date){
@@ -489,9 +546,10 @@ function filterClassData(){
   state.onlineExams=cl?state.allOnlineExams.filter(x=>x.className===cl):state.allOnlineExams.slice();
 }
 function updateClassStats(){
-  $("#s-students").textContent=state.students.length;
-  $("#s-grades").textContent=state.grades.length;
-  $("#s-classes").textContent=state.selectedClass?"۱":state.classes.length;
+  const students=$("#s-students"),grades=$("#s-grades"),classes=$("#s-classes");
+  if(students)students.textContent=state.students.length;
+  if(grades)grades.textContent=state.grades.length;
+  if(classes)classes.textContent=state.selectedClass?"۱":state.classes.length;
 }
 let classOrbit={initialized:false,active:0,render:null,show:null};
 function initClassOrbit(){
@@ -503,7 +561,7 @@ function initClassOrbit(){
   let active=0,display=0,disposed=false,renderer=null,scene=null,camera=null,raf=0,observer=null;
   const setCaption=()=>{$("#orbit-count").textContent=(active+1).toLocaleString("fa-IR")+" / "+names.length.toLocaleString("fa-IR");$("#orbit-number").textContent=String(active+1).padStart(2,"0")+" / "+String(names.length).padStart(2,"0");$("#orbit-class-name").textContent=names[active]||"کلاس";};
   const choose=i=>{active=(i+names.length)%names.length;classOrbit.active=active;setCaption();};
-  const enter=()=>{state.selectedClass=names[active];filterClassData();updateClassStats();$("#active-class-name").textContent=state.selectedClass;root.classList.add("hidden");$("#app").classList.remove("hidden");state.tab="overview";document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab==="overview"));render();};
+  const enter=()=>{state.selectedClass=names[active];filterClassData();updateClassStats();$("#active-class-name").textContent=state.selectedClass;root.classList.add("hidden");$("#app").classList.remove("hidden");state.tab="students";document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab==="students"));render();};
   const show=()=>{$("#app").classList.add("hidden");root.classList.remove("hidden");active=Math.max(0,names.indexOf(state.selectedClass));display=active;classOrbit.active=active;setCaption();if(renderer&&scene&&camera)renderer.render(scene,camera);};
   classOrbit.show=show;$("#orbit-prev").onclick=()=>choose(active-1);$("#orbit-next").onclick=()=>choose(active+1);$("#orbit-enter").onclick=enter;$("#class-switch").onclick=show;$("#class-switch-inline").onclick=show;
   fallback.innerHTML=names.map((n,i)=>'<button class="orbit-fallback-card" data-class-index="'+i+'" style="--accent:'+colors[i%colors.length]+'"><span>CLASS 0'+(i+1)+'</span><strong>'+esc(n)+'</strong><small>ورود به کلاس ↗</small></button>').join("");
@@ -532,11 +590,8 @@ function initClassOrbit(){
   }).catch(error=>{console.warn("Three.js unavailable:",error);fallbackMode();});
 }
 function render(){
-  const titles={overview:"نمای کلی",students:"مدیریت دانش‌آموزان",grades:"ثبت و مدیریت نمرات",exams:"آزمون‌ها",analytics:"میانگین‌گیر و نمودار",report:"کارنامه‌ساز",teachers:"مدیریت معلمان",classes:"کلاس‌ها و درس‌ها",ai:"هوش مصنوعی آنالیزور"};
+  const titles={students:"مدیریت دانش‌آموزان",grades:"ثبت و مدیریت نمرات",exams:"آزمون‌ها",analytics:"میانگین‌گیر و نمودار",report:"کارنامه‌ساز",teachers:"مدیریت معلمان",classes:"کلاس‌ها و درس‌ها",ai:"هوش مصنوعی آنالیزور"};
   $("#page-title").textContent=titles[state.tab]||"نمره‌یار";$("#page-actions").innerHTML="";
-  if(state.tab==="overview"){
-    $("#page").innerHTML='<div class="panel"><h3>به نمره‌یار خوش آمدید</h3><p class="muted">در همین فضای کلاس، دانش‌آموزان را مدیریت کنید، نمره‌ها را ثبت کنید و میانگین‌ها را بررسی کنید.</p>'+state.classes.map(x=>'<span class="pill">'+esc(x)+'</span> ').join("")+'<p class="muted">اطلاعات از Airtable دریافت می‌شود و پس از ثبت، دائمی خواهد بود.</p></div>';return;
-  }
   if(state.tab==="students")return renderStudents();
   if(state.tab==="grades")return renderGrades();
   if(state.tab==="analytics")return renderAnalytics();
