@@ -15,10 +15,10 @@ function syntaxCheck(name, source) {
   writeFileSync(file, source, "utf8");
   const result = spawnSync(process.execPath, ["--check", file], { encoding: "utf8" });
   if (result.status !== 0) {
-    process.stderr.write(result.stderr || result.stdout || name + " syntax check failed\\n");
+    process.stderr.write(result.stderr || result.stdout || name + " syntax check failed\n");
     process.exitCode = 1;
   } else {
-    process.stdout.write("PASS syntax: " + name + "\\n");
+    process.stdout.write("PASS syntax: " + name + "\n");
   }
 }
 
@@ -26,7 +26,7 @@ try {
   syntaxCheck("api.mjs", api);
   syntaxCheck("server.mjs", server);
 
-  const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)]
+  const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
     .map(match => match[1])
     .filter(source => source.trim());
   assert.ok(scripts.length > 0, "The page must contain its application script.");
@@ -34,7 +34,7 @@ try {
 
   const requiredIds = ["loginbox", "app", "class-orbit", "orbit-fallback", "page-title", "page-actions", "page", "modalroot"];
   for (const id of requiredIds) {
-    assert.ok(new RegExp('id=["\\']' + id + '["\\']').test(html), "Missing required UI element: #" + id);
+    assert.ok(html.includes('id="' + id + '"') || html.includes("id='" + id + "'"), "Missing required UI element: #" + id);
   }
   for (const name of ["renderStudents", "renderGrades", "renderAnalytics", "renderReportCard", "renderAIAnalyzer", "initClassOrbit"]) {
     assert.ok(html.includes("function " + name + "("), "Missing UI handler: " + name);
@@ -42,9 +42,9 @@ try {
   for (const route of ['"login"', '"students"', '"grades"', '"ai/analyze"', '"teachers"']) {
     assert.ok(api.includes(route), "Missing API route: " + route);
   }
-  assert.ok(html.includes('data-class-index'), "Class picker must render selectable class cards.");
-  assert.ok(html.includes('fallbackMode();'), "Class picker must activate its reliable fallback.");
-  process.stdout.write("PASS smoke: required pages, routes, and class picker hooks\\n");
+  assert.ok(html.includes("data-class-index"), "Class picker must render selectable class cards.");
+  assert.ok(html.includes("fallbackMode();"), "Class picker must activate its reliable fallback.");
+  process.stdout.write("PASS smoke: required pages, routes, and class picker hooks\n");
 } catch (error) {
   console.error("FAIL validation:", error.message);
   process.exitCode = 1;
