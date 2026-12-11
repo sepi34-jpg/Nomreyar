@@ -281,19 +281,28 @@ export async function onRequest({request,env}) {
       }
       const model=env.GEMINI_MODEL||"gemini-3.8-flash";
       const prompt="داده‌های آموزشی (بدون نام و کد دانش‌آموز):\n"+JSON.stringify(context)+"\n\nدرخواست مدیر یا معلم:\n"+question;
-      const response=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent",{
-        method:"POST",
-        headers:{"Content-Type":"application/json","x-goog-api-key":env.GEMINI_API_KEY},
-        body:JSON.stringify({
-          systemInstruction:{parts:[{text:systemText}]},
-          contents:[{role:"user",parts:[{text:prompt}]}],
-          generationConfig:{temperature:0.4,maxOutputTokens:1800}
-        })
+      const endpoint="https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent";
+      const payload=JSON.stringify({
+        systemInstruction:{parts:[{text:systemText}]},
+        contents:[{role:"user",parts:[{text:prompt}]}],
+        generationConfig:{temperature:0.4,maxOutputTokens:1800}
       });
+      let response;
+      for(let attempt=0;attempt<2;attempt++){
+        response=await fetch(endpoint,{
+          method:"POST",
+          headers:{"Content-Type":"application/json","x-goog-api-key":env.GEMINI_API_KEY},
+          body:payload
+        });
+        if(response.status!==503||attempt===1)break;
+        await new Promise(resolve=>setTimeout(resolve,1500));
+      }
       const result=await response.json().catch(()=>({}));
       if(!response.ok){
         const detail=result.error?.message||"ارتباط با سرویس Gemini ناموفق بود.";
-        return bad(response.status===429?"سهمیه رایگان Gemini فعلاً تمام شده یا محدودیت درخواست اعمال شده است؛ بعداً دوباره تلاش کنید.":detail,response.status===429?503:502);
+        if(response.status===429)return bad("سهمیه یا محدودیت تعداد درخواست‌های Gemini فعلاً پر شده است؛ کمی بعد دوباره تلاش کنید.",503);
+        if(response.status===503||response.status===500)return bad("سرویس هوش مصنوعی گوگل در حال حاضر شلوغ است. یک بار خودکار تلاش کردیم؛ لطفاً چند دقیقه بعد دوباره امتحان کنید.",503);
+        return bad(detail,502);
       }
       const analysis=(result.candidates?.[0]?.content?.parts||[]).map(part=>part.text||"").filter(Boolean).join("\n").trim();
       if(!analysis)return bad("پاسخ قابل‌خواندن از هوش مصنوعی دریافت نشد.",502);
