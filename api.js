@@ -185,7 +185,7 @@ export async function onRequest({request,env}) {
     }
     if(path==="online-exams"&&method==="POST"&&(user.role==="admin"||user.role==="teacher")){
       let b;try{b=await request.json()}catch{return bad("اطلاعات آزمون معتبر نیست.");}
-      const name=clean(b.name),cl=clean(b.className),subject=clean(b.subject),duration=Number(b.duration),questions=Array.isArray(b.questions)?b.questions:[];
+      const name=clean(b.name),cl=clean(b.className||b.activeClass),subject=clean(b.subject),duration=Number(b.duration),questions=Array.isArray(b.questions)?b.questions:[];
       if(!name||name.length>120||!Number.isInteger(duration)||duration<1||duration>240||!questions.length||questions.length>100)return bad("نام، زمان ۱ تا ۲۴۰ دقیقه و حداقل یک سوال لازم است.");
       if(!await teacherAccess(user,env,cl,subject))return bad("برای این کلاس یا درس مجوز ندارید.",403);
       if(!(await getClassNames(env)).includes(cl)||!(await getSubjects(env)).some(s=>s.name===subject))return bad("کلاس یا درس معتبر نیست.");
@@ -237,6 +237,29 @@ export async function onRequest({request,env}) {
       return json({student:{name:[sf["First Name"],sf["Last Name"]].filter(Boolean).join(" "),className:clean(sf["Class Name"])},grades,average,classRank:rank(averages.filter(x=>normClass(x.className)===normClass(sf["Class Name"]))),schoolRank:rank(averages),subjectAverages});
     }
 
+    if(path==="ai/analyze"&&method==="POST"&&(user.role==="admin"||user.role==="teacher")){
+      if(!env.OPENAI_API_KEY)return bad("اتصال هوش مصنوعی هنوز تنظیم نشده است. مدیر سامانه باید OPENAI_API_KEY را در تنظیمات امن سرور وارد کند.",503);
+      let b;try{b=await request.json()}catch{return bad("درخواست تحلیل معتبر نیست.");}
+      const cl=clean(b.className),question=clean(b.question);
+      if(!cl||!question||question.length>1000)return bad("کلاس و پرسش تحلیل الزامی است و پرسش نباید بیشتر از ۱۰۰۰ نویسه باشد.");
+      if(!await teacherAccess(user,env,cl,null))return bad("برای تحلیل این کلاس مجوز ندارید.",403);
+      const [gradeRows,studentRows]=await Promise.all([all(T.grades,env),all(T.students,env)]);
+      const grades=gradeRows.filter(r=>clean(fields(r)["Class Name"])===cl&&["معتبر","اصلاح‌شده"].includes(choice(fields(r).Status)));
+      const students=studentRows.filter(r=>clean(fields(r)["Class Name"])===cl&&fields(r).Active!==false);
+      const byStudent=new Map();
+      for(const row of grades){const f=fields(row),code=clean(f["Student Code"]);if(!byStudent.has(code))byStudent.set(code,[]);byStudent.get(code).push({subject:clean(f.Subject),score:Number(f.Score),coefficient:Number(f.Coefficient)||1});}
+      const avg=list=>{const valid=list.filter(x=>Number.isFinite(x.score)&&x.coefficient>0),w=valid.reduce((n,x)=>n+x.coefficient,0);return w?Number((valid.reduce((n,x)=>n+x.score*x.coefficient,0)/w).toFixed(2)):null;};
+      const subjectMap=new Map();for(const g of grades){const f=fields(g),sub=clean(f.Subject);if(!subjectMap.has(sub))subjectMap.set(sub,[]);subjectMap.get(sub).push({score:Number(f.Score),coefficient:Number(f.Coefficient)||1});}
+      const roster=students.map((r,i)=>{const code=clean(fields(r)["Student Code"]),list=byStudent.get(code)||[];return {student:"دانش‌آموز "+(i+1),average:avg(list),gradeCount:list.length};});
+      const context={className:cl,studentCount:students.length,gradeCount:grades.length,classAverage:avg(grades.map(r=>({score:Number(fields(r).Score),coefficient:Number(fields(r).Coefficient)||1}))),subjectAverages:[...subjectMap.entries()].map(([subject,list])=>({subject,average:avg(list),gradeCount:list.length})),anonymousStudentSummaries:roster};
+      const payload={model:env.OPENAI_MODEL||"gpt-4.1-mini",store:false,input:[{role:"system",content:[{type:"input_text",text:"تو آنالیزور آموزشی نمره‌یار هستی. به فارسی روان و دقیق پاسخ بده. فقط بر اساس داده‌های ارائه‌شده تحلیل کن؛ اگر داده کافی نیست صریح بگو. از تشخیص قطعی درباره توانایی یا شخصیت دانش‌آموزان خودداری کن. روندها، درس‌های نیازمند توجه، نقاط قوت، محدودیت نمونه و چند پیشنهاد عملی آموزشی ارائه بده. داده‌ها ناشناس هستند."}]},{role:"user",content:[{type:"input_text",text:"داده‌های خلاصه کلاس:\n"+JSON.stringify(context)+"\n\nدرخواست مدیر یا معلم:\n"+question}]}]};
+      const response=await fetch("https://api.openai.com/v1/responses",{method:"POST",headers:{"Authorization":"Bearer "+env.OPENAI_API_KEY,"Content-Type":"application/json"},body:JSON.stringify(payload)});
+      const result=await response.json().catch(()=>({}));
+      if(!response.ok)return bad(result.error?.message||"ارتباط با سرویس هوش مصنوعی ناموفق بود.",response.status===429?503:502);
+      const analysis=result.output_text||((result.output||[]).flatMap(x=>x.content||[]).filter(x=>x.type==="output_text").map(x=>x.text).join("\n"));
+      if(!analysis)return bad("پاسخ قابل‌خواندن از هوش مصنوعی دریافت نشد.",502);
+      return json({analysis,model:payload.model});
+    }
     if (path==="classes" && method==="GET") {
       const names=await getClassNames(env);
       if (user.role==="teacher") {
@@ -272,9 +295,9 @@ export async function onRequest({request,env}) {
     if (path==="students" && method==="POST") {
       if (user.role!=="admin") return bad("فقط مدیر مجاز به افزودن دانش‌آموز است.",403);
       let b; try { b=await request.json(); } catch { return bad("اطلاعات دانش‌آموز معتبر نیست."); }
-      const first=clean(b.firstName).replace(/\s+/g," "), last=clean(b.lastName).replace(/\s+/g," "), cl=clean(b.className);
+      const first=clean(b.firstName).replace(/\s+/g," "), last=clean(b.lastName).replace(/\s+/g," "), cl=clean(b.className||b.activeClass);
       const classes=await getClassNames(env);
-      if (!first||!last||first.length>60||last.length>60||!classes.includes(cl)) return bad("نام، نام خانوادگی و کلاس معتبر الزامی است.");
+      if (!first||!last||first.length>60||last.length>60||!classes.includes(cl)||!await teacherAccess(user,env,cl,null)) return bad("نام، نام خانوادگی و کلاس فعال معتبر نیست یا دسترسی ندارید.",403);
       const roster=await all(T.students,env);
       if (roster.some(r=>norm(fields(r)["First Name"])===norm(first)&&norm(fields(r)["Last Name"])===norm(last)&&normClass(fields(r)["Class Name"])===normClass(cl)&&fields(r).Active!==false)) return bad("دانش‌آموزی با همین نام در این کلاس وجود دارد.",409);
       const used=new Set(roster.map(r=>clean(fields(r)["Student Code"])));
@@ -323,7 +346,7 @@ export async function onRequest({request,env}) {
     }
     if (path==="grades" && method==="POST") {
       let b; try { b=await request.json(); } catch { return bad("اطلاعات نمره معتبر نیست."); }
-      const code=clean(b.studentCode),cl=clean(b.className),subject=clean(b.subject),score=Number(b.score),coefficient=Number(b.coefficient??1),examName=clean(b.examName),assessment=clean(b.assessmentType||"آزمون کتبی"),branch=clean(b.scienceBranch);
+      const code=clean(b.studentCode),cl=clean(b.className||b.activeClass),subject=clean(b.subject),score=Number(b.score),coefficient=Number(b.coefficient??1),examName=clean(b.examName),assessment=clean(b.assessmentType||"آزمون کتبی"),branch=clean(b.scienceBranch);
       if(!Number.isFinite(score)||score<0||score>20||!Number.isFinite(coefficient)||coefficient<=0||coefficient>100||!examName||examName.length>120||!allowedAssessment.includes(assessment)) return bad("نمره باید بین ۰ تا ۲۰ و ضریب بین ۰ تا ۱۰۰ باشد؛ نام آزمون و نوع ارزیابی هم الزامی است.");
       if(!await teacherAccess(user,env,cl,subject)) return bad("برای این کلاس یا درس مجوز ثبت نمره ندارید.",403);
       const classes=await getClassNames(env),subjects=await getSubjects(env);
@@ -390,7 +413,7 @@ export async function onRequest({request,env}) {
     if(path==="exams" && method==="POST"){
       if(user.role!=="admin") return bad("فقط مدیر مجاز به تعریف آزمون است.",403);
       let b;try{b=await request.json();}catch{return bad("اطلاعات آزمون معتبر نیست.");}
-      const name=clean(b.name),cl=clean(b.className),subject=clean(b.subject),coef=Number(b.coefficient??1),assessment=clean(b.assessmentType||"آزمون کتبی"),branch=clean(b.scienceBranch);
+      const name=clean(b.name),cl=clean(b.className||b.activeClass),subject=clean(b.subject),coef=Number(b.coefficient??1),assessment=clean(b.assessmentType||"آزمون کتبی"),branch=clean(b.scienceBranch);
       if(!name||name.length>120||!Number.isFinite(coef)||coef<=0||coef>100||!allowedAssessment.includes(assessment))return bad("نام آزمون، ضریب یا نوع ارزیابی معتبر نیست.");
       if(!(await getClassNames(env)).includes(cl)||!(await getSubjects(env)).some(s=>s.name===subject))return bad("کلاس یا درس معتبر نیست.");
       if(subject==="علوم تجربی"&&!allowedBranches.includes(branch))return bad("برای علوم تجربی باید شاخه علوم مشخص شود.");
