@@ -44,6 +44,8 @@
 .orbit-stage.is-fallback #orbit-canvas{display:none}.orbit-stage.is-fallback .orbit-fallback{display:grid}
 @media(max-width:700px){.orbit-top,.orbit-bottom{left:20px;right:20px}.orbit-top{top:22px}.orbit-top p{max-width:230px;line-height:1.8}.orbit-stage{inset:20% 0 19%}.orbit-bottom{bottom:24px;align-items:flex-start;flex-direction:column}.orbit-class-name{font-size:48px}.orbit-controls{width:100%}.orbit-controls .orbit-enter{margin-right:auto;min-width:145px}.orbit-fallback{padding:10px;gap:9px}.orbit-fallback-card{min-height:120px;padding:12px}.orbit-fallback-card strong{font-size:22px}.class-context{align-items:flex-start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){.orbit-controls button{transition:none}}
+:root{color:#eaf0ff;background:#080f20;color-scheme:dark}body{background:radial-gradient(ellipse at 70% 0%,#14274a 0%,#080f20 52%,#070c18 100%);color:#eaf0ff;min-height:100vh}.top{background:rgba(7,14,29,.86);border-bottom:1px solid rgba(148,173,235,.16);backdrop-filter:blur(18px);box-shadow:0 12px 40px #0003}.wrap{max-width:1320px}.login,.stat,.panel,.side,.modal,.tablewrap{background:linear-gradient(145deg,rgba(21,37,67,.94),rgba(12,23,43,.96));border:1px solid rgba(145,171,231,.18);color:#edf3ff;box-shadow:0 16px 42px rgba(0,0,0,.2)}.muted,.field label,.stat small{color:#a7b7d5}.field input,.field select,.filters input,.filters select,.field textarea{background:#0b1730;color:#edf3ff;border:1px solid #34496f}.field input:focus,.field select:focus,.filters input:focus,.filters select:focus,.field textarea:focus{outline:2px solid #6c91ff;border-color:#6c91ff}.nav button{color:#a9bad8}.nav button.active,.nav button:hover{background:linear-gradient(100deg,rgba(92,128,231,.28),rgba(56,193,195,.12));color:#fff;border:1px solid rgba(125,158,255,.2)}.nav-group{border-top:1px solid rgba(145,171,231,.16);padding-top:10px;margin-top:8px}.nav-group-title{font-size:11px;color:#7f9bd4;padding:5px 12px;letter-spacing:.08em}.btn{background:linear-gradient(110deg,#5b7df0,#397fbd);box-shadow:0 7px 20px #315acb30}.btn.ghost{background:rgba(146,169,215,.12);color:#e3ebff;border:1px solid rgba(150,174,230,.2);box-shadow:none}.btn.danger{background:#a83d55}th{background:#172a4a;color:#c5d5f5}td{border-bottom:1px solid rgba(150,174,230,.12);color:#e4ecff}.class-context{background:rgba(76,111,205,.14);border-color:rgba(122,153,242,.24);color:#d9e5ff}.notice{background:rgba(192,147,58,.12);border-color:rgba(229,183,91,.25);color:#f3d89e}.pill{background:rgba(94,131,227,.2);color:#cbd9ff}.empty{color:#9eafd0}.modalback{background:rgba(2,7,18,.78);backdrop-filter:blur(10px)}.ai-panel{position:relative;overflow:hidden}.ai-panel:before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:#557dff18;filter:blur(28px);top:-140px;left:-80px;pointer-events:none}.ai-head{display:flex;justify-content:space-between;align-items:center;gap:15px}.ai-kicker{font:700 10px Arial;letter-spacing:.22em;color:#82a2ff}.ai-head h3{font-size:23px;margin:8px 0}.ai-orb{width:64px;height:64px;display:grid;place-items:center;border-radius:50%;font:800 21px Arial;color:#eaf1ff;background:radial-gradient(circle at 30% 25%,#8ac9ff,#526de0 50%,#263b78);box-shadow:0 0 35px #587cfb66,inset 0 0 14px #fff5}.ai-result{margin-top:18px}.ai-answer{background:rgba(5,13,28,.55);border:1px solid rgba(137,164,235,.2);border-radius:14px;padding:18px;color:#e8efff;line-height:2.1;white-space:normal}
+@media(max-width:760px){.nav-group{min-width:100%}.ai-head h3{font-size:19px}}
 </style></head><body>
 <header class="top"><div class="brand"><div class="logo">ن</div><div><h1>نمره‌یار</h1><p>مدیریت نمرات پایه هشتم · مدرسه هدف برتر</p></div></div><div id="userbar" class="hidden"><span id="username"></span> <button class="btn ghost" id="class-switch" type="button" hidden>تغییر کلاس</button> <button class="btn ghost" id="logout">خروج</button></div></header>
 <main class="wrap">
@@ -55,7 +57,7 @@
 </section>
 <section id="app" class="hidden"><div class="class-context"><span>کلاس فعال: <strong id="active-class-name">—</strong></span><button type="button" id="class-switch-inline" class="btn ghost small">انتخاب کلاس دیگر</button></div><div class="notice">نام دانش‌آموزان و نمره‌ها فقط توسط مدیر یا معلم مجاز ثبت می‌شوند. پیش از ثبت، کلاس و درس را بررسی کنید.</div>
 <div class="stats"><div class="stat"><small>دانش‌آموزان</small><strong id="s-students">—</strong></div><div class="stat"><small>نمره‌های ثبت‌شده</small><strong id="s-grades">—</strong></div><div class="stat"><small>کلاس‌های فعال</small><strong id="s-classes">۴</strong></div><div class="stat"><small>نقش حساب</small><strong id="s-role">—</strong></div></div>
-<div class="layout"><aside class="side"><nav class="nav" id="nav"><button data-tab="overview" class="active">نمای کلی</button><button data-tab="students">دانش‌آموزان</button><button data-tab="grades">ثبت و مشاهده نمرات</button><button data-tab="exams">آزمون‌ها</button><button data-tab="analytics">میانگین‌گیر و نمودار</button><button data-tab="report">کارنامه‌ساز</button><button data-tab="teachers" class="adminonly">مدیریت معلمان</button><button data-tab="classes">کلاس‌ها و درس‌ها</button></nav></aside><div><div class="headrow"><h2 id="page-title">نمای کلی</h2><div id="page-actions" class="toolbar"></div></div><div id="page"></div></div></div></section>
+<div class="layout"><aside class="side"><nav class="nav" id="nav"><button data-tab="overview" class="active">نمای کلی</button><button data-tab="students">دانش‌آموزان</button><button data-tab="grades">ثبت و مشاهده نمرات</button><button data-tab="exams">آزمون‌ها</button><button data-tab="analytics">میانگین‌گیر و نمودار</button><button data-tab="report">کارنامه‌ساز</button><button data-tab="classes">کلاس‌ها و درس‌ها</button><div class="nav-group adminonly"><div class="nav-group-title">مدیریت سامانه</div><button data-tab="teachers">مدیریت معلمان</button></div><button data-tab="ai">هوش مصنوعی آنالیزور</button></nav></aside><div><div class="headrow"><h2 id="page-title">نمای کلی</h2><div id="page-actions" class="toolbar"></div></div><div id="page"></div></div></div></section>
 </main><div id="modalroot"></div>
 <script>
 const $=s=>document.querySelector(s);
@@ -220,8 +222,7 @@ function modal(title,body,save,saveLabel="ذخیره"){
 }
 function filteredStudents(){
   const q=($("#student-search")?.value||"").trim().toLocaleLowerCase("fa");
-  const cl=$("#student-class")?.value||"";
-  return state.students.filter(s=>(!cl||s.className===cl)&&(!q||[s.name,s.firstName,s.lastName,s.code].some(v=>String(v||"").toLocaleLowerCase("fa").includes(q))));
+  return state.students.filter(s=>s.className===state.selectedClass&&(!q||[s.name,s.firstName,s.lastName,s.code].some(v=>String(v||"").toLocaleLowerCase("fa").includes(q))));
 }
 function studentRows(items){
   return items.map(s=>'<tr><td>'+esc(s.name)+'</td><td>'+esc(s.className)+'</td><td><span class="pill">'+esc(s.code)+'</span></td><td>'+(state.user.role==="admin"?'<button class="btn small ghost" data-edit-student="'+esc(s.id)+'">ویرایش</button> <button class="btn small danger" data-delete-student="'+esc(s.id)+'">حذف</button>':"—")+'</td></tr>');
@@ -231,19 +232,18 @@ function openStudentForm(student=null){
   modal(isEdit?"ویرایش دانش‌آموز":"افزودن دانش‌آموز",
     textField("نام","first",student?.firstName||"","text",'required maxlength="60"')+
     textField("نام خانوادگی","last",student?.lastName||"","text",'required maxlength="60"')+
-    selectField("کلاس",state.classes,"className",true,student?.className||"")+
     (isEdit?'<p class="muted">کد دانش‌آموزی تغییر نمی‌کند: '+esc(student.code)+'</p>':'<p class="muted">کد دانش‌آموزی پنج‌رقمی به‌صورت خودکار ساخته می‌شود.</p>'),
     async form=>{
-      const data={firstName:form.elements.first.value,lastName:form.elements.last.value,className:form.elements.className.value};
+      const data={firstName:form.elements.first.value,lastName:form.elements.last.value,className:student?.className||state.selectedClass};
       if(!data.firstName.trim()||!data.lastName.trim())throw new Error("نام و نام خانوادگی اجباری است.");
       await api(isEdit?"students/"+student.id:"students",{method:isEdit?"PATCH":"POST",body:JSON.stringify(data)});
     });
 }
 function renderStudents(){
   $("#page-actions").innerHTML=state.user.role==="admin"?'<button class="btn" id="addstudent">+ افزودن دانش‌آموز</button>':"";
-  $("#page").innerHTML='<div class="filters"><input id="student-search" placeholder="جست‌وجوی نام، نام خانوادگی یا کد..." aria-label="جست‌وجوی دانش‌آموز"><select id="student-class"><option value="">همه کلاس‌ها</option>'+state.classes.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join("")+'</select></div><div id="student-table"></div>';
+  $("#page").innerHTML='<div class="panel"><div class="class-context"><span>فهرست دانش‌آموزان کلاس <strong>'+esc(state.selectedClass)+'</strong></span><span class="muted">'+state.students.length+' دانش‌آموز</span></div><div class="filters"><input id="student-search" placeholder="جست‌وجوی نام، نام خانوادگی یا کد..." aria-label="جست‌وجوی دانش‌آموز"></div><div id="student-table"></div></div>';
   const draw=()=>$("#student-table").innerHTML=table(["نام و نام خانوادگی","کلاس","کد دانش‌آموزی","عملیات"],studentRows(filteredStudents()),"دانش‌آموزی پیدا نشد.");
-  $("#student-search").oninput=draw;$("#student-class").onchange=draw;draw();
+  $("#student-search").oninput=draw;draw();
   $("#addstudent")?.addEventListener("click",()=>openStudentForm());
   $("#student-table").onclick=async e=>{
     const edit=e.target.closest("[data-edit-student]"),del=e.target.closest("[data-delete-student]");
@@ -267,8 +267,8 @@ function gradeRow(g,admin){
     '<td>'+esc(g.studentName)+'</td><td>'+esc(g.className)+'</td><td>'+esc(g.subject)+(g.scienceBranch?' · '+esc(g.scienceBranch):"")+'</td><td>'+esc(g.score)+'</td><td>'+esc(g.assessmentType||"—")+'</td><td>'+esc(g.examName)+'</td><td>'+(canEdit?'<button class="btn small ghost" data-edit-grade="'+esc(g.id)+'">ویرایش</button>':"—")+(admin?' <button class="btn small danger" data-void-grade="'+esc(g.id)+'">حذف</button>':"")+'</td></tr>';
 }
 function gradeFilters(){
-  const cl=$("#grade-class")?.value||"",sub=$("#grade-subject")?.value||"",student=$("#grade-student")?.value||"";
-  return state.grades.filter(g=>(!cl||g.className===cl)&&(!sub||g.subject===sub)&&(!student||g.studentCode===student));
+  const sub=$("#grade-subject")?.value||"",student=$("#grade-student")?.value||"";
+  return state.grades.filter(g=>g.className===state.selectedClass&&(!sub||g.subject===sub)&&(!student||g.studentCode===student));
 }
 
 function openGradeForm(grade=null){
@@ -289,7 +289,7 @@ function openGradeForm(grade=null){
   else{
    const st=state.students.find(x=>x.code===form.elements.studentCode.value);
    if(!st)throw new Error("دانش‌آموز انتخاب‌شده معتبر نیست.");
-   data.studentCode=st.code;data.studentName=st.name;data.className=st.className;data.subject=form.elements.subject.value;
+   data.studentCode=st.code;data.studentName=st.name;data.className=state.selectedClass;data.subject=form.elements.subject.value;
    await api("grades",{method:"POST",body:JSON.stringify(data)});
   }
  });
@@ -308,9 +308,9 @@ function openGradeForm(grade=null){
 function renderGrades(){
   const admin=state.user.role==="admin";
   $("#page-actions").innerHTML='<button class="btn" id="addgrade">+ ثبت نمره</button>'+(admin?' <button class="btn danger" id="resetgrades">ریست نمرات انتخاب‌شده</button>':"");
-  $("#page").innerHTML='<div class="filters"><select id="grade-class"><option value="">همه کلاس‌ها</option>'+state.classes.map(c=>'<option>'+esc(c)+'</option>').join("")+'</select><select id="grade-subject"><option value="">همه درس‌ها</option>'+state.subjects.map(s=>'<option>'+esc(s.name)+'</option>').join("")+'</select><select id="grade-student"><option value="">همه دانش‌آموزان</option>'+state.students.map(s=>'<option value="'+esc(s.code)+'">'+esc(s.name+" · "+s.className)+'</option>').join("")+'</select></div><div id="grades-table"></div>';
+  $("#page").innerHTML='<div class="panel"><div class="class-context"><span>ثبت نمره برای کلاس <strong>'+esc(state.selectedClass)+'</strong></span></div><div class="filters"><select id="grade-subject"><option value="">همه درس‌ها</option>'+state.subjects.map(s=>'<option>'+esc(s.name)+'</option>').join("")+'</select><select id="grade-student"><option value="">همه دانش‌آموزان</option>'+state.students.map(s=>'<option value="'+esc(s.code)+'">'+esc(s.name+" · "+s.className)+'</option>').join("")+'</select></div><div id="grades-table"></div>';
   const draw=()=>$("#grades-table").innerHTML=table([...(admin?["انتخاب"] : []),"دانش‌آموز","کلاس","درس","نمره","نوع ارزیابی","آزمون","عملیات"],gradeFilters().map(g=>gradeRow(g,admin)),"نمره‌ای پیدا نشد.");
-  ["grade-class","grade-subject","grade-student"].forEach(id=>$("#"+id).onchange=draw);draw();
+  ["grade-subject","grade-student"].forEach(id=>$("#"+id).onchange=draw);draw();
   $("#addgrade").onclick=()=>openGradeForm();
   $("#grades-table").onclick=async e=>{
     const edit=e.target.closest("[data-edit-grade]"),del=e.target.closest("[data-void-grade]");
@@ -339,9 +339,9 @@ function rankingTable(title,items){
  }
  function renderAnalytics(){
  $("#page-actions").innerHTML="";
- $("#page").innerHTML='<div class="filters"><select id="analytics-class"><option value="">همه کلاس‌ها</option>'+state.classes.map(c=>'<option>'+esc(c)+'</option>').join("")+'</select><select id="analytics-subject"><option value="">همه درس‌ها</option>'+state.subjects.map(s=>'<option>'+esc(s.name)+'</option>').join("")+'</select><select id="analytics-student"><option value="">انتخاب دانش‌آموز برای نمودار پیشرفت</option>'+state.students.map(s=>'<option value="'+esc(s.code)+'">'+esc(s.name+" · "+s.className)+'</option>').join("")+'</select></div><div id="analytics-content"></div>';
+ $("#page").innerHTML='<div class="panel"><div class="class-context"><span>تحلیل و میانگین‌گیری کلاس <strong>'+esc(state.selectedClass)+'</strong></span></div><div class="filters"><select id="analytics-subject"><option value="">همه درس‌ها</option>'+state.subjects.map(s=>'<option>'+esc(s.name)+'</option>').join("")+'</select><select id="analytics-student"><option value="">انتخاب دانش‌آموز برای نمودار پیشرفت</option>'+state.students.map(s=>'<option value="'+esc(s.code)+'">'+esc(s.name+" · "+s.className)+'</option>').join("")+'</select></div><div id="analytics-content"></div>';
  const draw=()=>{
-  const cl=$("#analytics-class").value,sub=$("#analytics-subject").value,studentCode=$("#analytics-student").value;
+  const cl=state.selectedClass,sub=$("#analytics-subject").value,studentCode=$("#analytics-student").value;
   const grades=state.grades.filter(g=>(!cl||g.className===cl)&&(!sub||g.subject===sub));
   const avg=weightedAverage(grades),scoredCodes=new Set(grades.map(g=>g.studentCode));
   const students=state.students.filter(s=>!cl||s.className===cl);
@@ -371,16 +371,16 @@ function rankingTable(title,items){
    const rankings='<section class="panel" style="margin-top:16px"><h3>رتبه‌بندی معدل کلی</h3><p class="muted">بر اساس میانگین وزنی تمام نمرات ثبت‌شده.</p>'+rankingTable("۱۰ دانش‌آموز برتر کل مدرسه",overall)+state.classes.map(cls=>rankingTable("۱۰ دانش‌آموز برتر کلاس "+cls,overall.filter(x=>x.className===cls))).join("")+'</section><section class="panel" style="margin-top:16px"><h3>رتبه‌بندی آزمون‌ها</h3><p class="muted">برای هر آزمون، ۱۰ نفر برتر مدرسه و ۱۰ نفر برتر هر کلاس.</p>'+(examRanking||'<div class="empty">هنوز آزمونی نمره‌گذاری نشده است.</div>')+'</section>';
    $("#analytics-content").innerHTML=rankings+'<div class="stats"><div class="stat"><small>میانگین وزنی</small><strong>'+(avg===null?"—":avg.toFixed(2)+" / ۲۰")+'</strong></div><div class="stat"><small>دانش‌آموز دارای نمره</small><strong>'+withGrades+'</strong></div><div class="stat"><small>بدون نمره</small><strong>'+without+'</strong></div><div class="stat"><small>بالاترین / پایین‌ترین</small><strong>'+(best===null?"—":Number(best.score).toFixed(2)+" / "+Number(worst.score).toFixed(2))+'</strong><small>'+(best?esc(best.studentName):"")+(worst?" · "+esc(worst.studentName):"")+'</small></div></div>'+'<div class="panel" style="margin-top:14px"><h3>میانگین‌گیر و نمودار کل کلاس</h3><p class="muted">'+(cl?"کلاس "+esc(cl):"مجموع همه کلاس‌ها")+' · میانگین با درنظرگرفتن ضریب نمره‌ها محاسبه می‌شود.</p><div class="stats"><div class="stat"><small>میانگین کل کلاس</small><strong>'+(avg===null?"—":avg.toFixed(2)+" از ۲۰")+'</strong></div><div class="stat"><small>تعداد دانش‌آموزان کلاس</small><strong>'+students.length+'</strong></div><div class="stat"><small>دانش‌آموزان دارای نمره</small><strong>'+withGrades+'</strong></div></div>'+lineChart("نمودار میانگین دانش‌آموزان کلاس",studentA.filter(x=>x.value!==null).map(x=>({label:x.name,value:x.value})))+lineChart("میانگین درس‌های کلاس",subjects.map(x=>({label:x.name,value:x.value})))+'</div>'+lineChart("میانگین کلاس‌ها",classA.map(x=>({label:x.name,value:x.value})))+lineChart("مقایسه میانگین درس‌ها",subjects.map(x=>({label:x.name,value:x.value})))+lineChart("میانگین کلی دانش‌آموزان",studentA.filter(x=>x.value!==null).map(x=>({label:x.name,value:x.value})))+'<div class="panel" style="margin-top:14px"><h3>پیشرفت درسی دانش‌آموز</h3><p class="muted">'+(selected?esc(selected.name+" · "+selected.className):"هنوز دانش‌آموزی انتخاب نشده است")+'</p>'+individualCharts+'</div><div class="panel" style="margin-top:14px"><h3>میانگین هر دانش‌آموز در هر درس</h3>'+table(["دانش‌آموز","کلاس","درس","میانگین","تعداد نمره"],studentSubjectRows,"برای این فیلتر نمره‌ای وجود ندارد.")+'</div>';
  };
- ["analytics-class","analytics-subject","analytics-student"].forEach(id=>$("#"+id).onchange=draw);draw();
+ ["analytics-subject","analytics-student"].forEach(id=>$("#"+id).onchange=draw);draw();
 }
 function renderExams(){
   $("#page-actions").innerHTML='<button class="btn" id="add-online-exam">+ تعریف آزمون آنلاین</button>';
   const regular=table(["نام آزمون","کلاس","درس","نوع","شاخه علوم","تاریخ","ضریب"],state.exams.map(x=>'<tr><td>'+esc(x.name)+'</td><td>'+esc(x.className)+'</td><td>'+esc(x.subject)+'</td><td>'+esc(x.assessmentType)+'</td><td>'+esc(x.scienceBranch||"—")+'</td><td>'+esc(x.examDate)+'</td><td>'+esc(x.coefficient)+'</td></tr>'));
   const onlineRows=state.onlineExams.map(x=>'<tr><td>'+esc(x.name)+'</td><td>'+esc(x.className)+'</td><td>'+esc(x.subject)+'</td><td>'+esc(x.duration)+' دقیقه</td><td>'+(x.published?'منتشر شده':'پیش‌نویس')+'</td><td>'+(x.published?'—':'<button class="btn small" data-publish="'+esc(x.id)+'">انتشار</button>')+'</td></tr>');
-  $("#page").innerHTML='<section class="panel"><h3>آزمون‌های آنلاین</h3><p class="muted">سوالات، چهار گزینه و پاسخ درست را خودتان وارد کنید. آزمون فقط پس از انتشار برای دانش‌آموزان کلاس قابل مشاهده می‌شود.</p>'+table(["نام","کلاس","درس","مدت","وضعیت","عملیات"],onlineRows,"هنوز آزمون آنلاین تعریف نشده است.")+'<button class="btn ghost" id="online-results" style="margin-top:12px">مشاهده نتایج دانش‌آموزان</button><div id="online-result-view" style="margin-top:12px"></div></section><section class="panel" style="margin-top:14px"><h3>آزمون‌های معمولی / ثبت نمره</h3>'+regular+'</section>';
+  $("#page").innerHTML='<div class="class-context"><span>آزمون‌های کلاس <strong>'+esc(state.selectedClass)+'</strong></span></div><section class="panel"><h3>آزمون‌های آنلاین</h3><p class="muted">سوالات، چهار گزینه و پاسخ درست را خودتان وارد کنید. آزمون فقط پس از انتشار برای دانش‌آموزان کلاس قابل مشاهده می‌شود.</p>'+table(["نام","کلاس","درس","مدت","وضعیت","عملیات"],onlineRows,"هنوز آزمون آنلاین تعریف نشده است.")+'<button class="btn ghost" id="online-results" style="margin-top:12px">مشاهده نتایج دانش‌آموزان</button><div id="online-result-view" style="margin-top:12px"></div></section><section class="panel" style="margin-top:14px"><h3>آزمون‌های معمولی / ثبت نمره</h3>'+regular+'</section>';
   $("#online-results").onclick=async()=>{try{const r=await api("online-exams/results");$("#online-result-view").innerHTML=table(["نام آزمون","دانش‌آموز","کد","درس","نمره","زمان ثبت"],(r.items||[]).map(x=>'<tr><td>'+esc(x.examName)+'</td><td>'+esc(x.studentName)+'</td><td>'+esc(x.studentCode)+'</td><td>'+esc(x.subject)+'</td><td>'+esc(x.score)+' / '+esc(x.total)+'</td><td>'+esc(x.submittedAt?new Date(x.submittedAt).toLocaleString("fa-IR"):"—")+'</td></tr>'));}catch(e){notify(e.message,"error")}};
   $("#add-online-exam").onclick=()=>{
-    const base=textField("نام آزمون","name","","text",'required maxlength="120"')+selectField("کلاس",state.classes,"className")+selectField("درس",state.subjects.map(s=>s.name),"subject")+textField("مدت آزمون (دقیقه)","duration","20","number",'required min="1" max="240"')+
+    const base=textField("نام آزمون","name","","text",'required maxlength="120"')+selectField("درس",state.subjects.map(s=>s.name),"subject")+textField("مدت آزمون (دقیقه)","duration","20","number",'required min="1" max="240"')+
     '<div class="field"><label for="question-count">تعداد سؤال‌های آزمون</label><input id="question-count" name="questionCount" type="number" min="1" max="100" step="1" value="1" required><small class="muted">با تعیین تعداد، دقیقاً به همان تعداد فرم سؤال ساخته می‌شود (حداکثر ۱۰۰ سؤال).</small></div><div id="question-editor"></div>';
     modal("تعریف آزمون آنلاین",base,async form=>{
       const count=Number(form.elements.questionCount.value);
@@ -394,7 +394,7 @@ function renderExams(){
         if(!Number.isInteger(correct)||correct<0||correct>3)throw new Error("گزینه پاسخ صحیح نامعتبر است.");
         questions.push({text,options,correct});
       }
-      await api("online-exams",{method:"POST",body:JSON.stringify({name:form.elements.name.value,className:form.elements.className.value,subject:form.elements.subject.value,duration:Number(form.elements.duration.value),questions})});
+      await api("online-exams",{method:"POST",body:JSON.stringify({name:form.elements.name.value,className:state.selectedClass,subject:form.elements.subject.value,duration:Number(form.elements.duration.value),questions})});
     });
     const form=$("#modalform"),editor=$("#question-editor"),countInput=$("#question-count");
     const saved=[];
@@ -417,6 +417,11 @@ function renderExams(){
     renderQuestionForms();
   };
   $("#page").querySelectorAll("[data-publish]").forEach(btn=>btn.onclick=async()=>{try{await api("online-exams/"+encodeURIComponent(btn.dataset.publish)+"/publish",{method:"PATCH"});await load();render();notify("آزمون منتشر شد و برای دانش‌آموزان کلاس نمایش داده می‌شود.");}catch(e){notify(e.message,"error")}});
+}
+function renderAIAnalyzer(){
+ $("#page-actions").innerHTML="";
+ $("#page").innerHTML='<section class="panel ai-panel"><div class="ai-head"><div><span class="ai-kicker">NOMREYAR INTELLIGENCE</span><h3>آنالیزور هوشمند کلاس</h3><p class="muted">تحلیل عملکرد کلاس، میانگین درس‌ها، روند نمرات و پیشنهادهای آموزشی</p></div><span class="ai-orb">AI</span></div><div class="class-context"><span>داده‌های قابل تحلیل: کلاس <strong>'+esc(state.selectedClass)+'</strong></span><span class="muted">بدون ارسال نام یا کد دانش‌آموزان</span></div><div class="field"><label for="ai-question">چه چیزی را تحلیل کنم؟</label><textarea id="ai-question" rows="3" maxlength="1000" placeholder="مثلاً وضعیت کلی کلاس را بررسی کن و درس‌هایی را که نیاز به تمرین بیشتر دارند مشخص کن."></textarea></div><button class="btn" id="run-ai-analysis">شروع تحلیل هوشمند</button><div id="ai-result" class="ai-result"><div class="empty">پس از ارسال درخواست، گزارش تحلیلی اینجا نمایش داده می‌شود.</div></div></section>';
+ $("#run-ai-analysis").onclick=async()=>{const button=$("#run-ai-analysis"),question=$("#ai-question").value.trim();if(!question){notify("لطفاً موضوع تحلیل را بنویس.","error");return;}setBusy(button,true,"در حال تحلیل داده‌های کلاس...");$("#ai-result").innerHTML='<div class="empty">در حال بررسی نمره‌ها و آماده‌سازی گزارش…</div>';try{const result=await api("ai/analyze",{method:"POST",body:JSON.stringify({className:state.selectedClass,question})});$("#ai-result").innerHTML='<h4>گزارش هوشمند کلاس</h4><div class="ai-answer">'+esc(result.analysis).replace(/\n/g,"<br>")+"</div>";}catch(error){$("#ai-result").innerHTML='<div class="notice">'+esc(error.message)+'</div>';}finally{setBusy(button,false);}};
 }
 function renderTeachers(){
   $("#page-actions").innerHTML='<button class="btn" id="addteacher">+ افزودن معلم</button>';
@@ -515,7 +520,7 @@ function initClassOrbit(){
   }).catch(error=>{console.warn("Three.js unavailable:",error);fallbackMode();});
 }
 function render(){
-  const titles={overview:"نمای کلی",students:"مدیریت دانش‌آموزان",grades:"ثبت و مدیریت نمرات",exams:"آزمون‌ها",analytics:"میانگین‌گیر و نمودار",report:"کارنامه‌ساز",teachers:"مدیریت معلمان",classes:"کلاس‌ها و درس‌ها"};
+  const titles={overview:"نمای کلی",students:"مدیریت دانش‌آموزان",grades:"ثبت و مدیریت نمرات",exams:"آزمون‌ها",analytics:"میانگین‌گیر و نمودار",report:"کارنامه‌ساز",teachers:"مدیریت معلمان",classes:"کلاس‌ها و درس‌ها",ai:"هوش مصنوعی آنالیزور"};
   $("#page-title").textContent=titles[state.tab]||"نمره‌یار";$("#page-actions").innerHTML="";
   if(state.tab==="overview"){
     $("#page").innerHTML='<div class="panel"><h3>به نمره‌یار خوش آمدید</h3><p class="muted">کلاس و درس را انتخاب کنید، دانش‌آموزان را مدیریت کنید و نمره‌ها را ثبت کنید.</p>'+state.classes.map(x=>'<span class="pill">'+esc(x)+'</span> ').join("")+'<p class="muted">اطلاعات از Airtable دریافت می‌شود و پس از ثبت، دائمی خواهد بود.</p></div>';return;
@@ -526,6 +531,7 @@ function render(){
    if(state.tab==="report")return renderReportCard();
   if(state.tab==="exams")return renderExams();
   if(state.tab==="teachers")return renderTeachers();
+  if(state.tab==="ai")return renderAIAnalyzer();
   if(state.tab==="classes"){
     $("#page").innerHTML='<div class="panel"><h3>کلاس‌های فعال</h3>'+state.classes.map(x=>'<span class="pill">'+esc(x)+'</span> ').join("")+'<h3>درس‌های فعال</h3>'+table(["نام درس","گروه","درس مادر"],state.subjects.map(x=>'<tr><td>'+esc(x.name)+'</td><td>'+esc(x.category||"عمومی")+'</td><td>'+esc(x.parentSubject||"—")+'</td></tr>'))+'</div>';return;
   }
