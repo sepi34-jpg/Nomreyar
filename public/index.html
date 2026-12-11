@@ -420,8 +420,19 @@ function renderExams(){
 }
 function renderAIAnalyzer(){
  $("#page-actions").innerHTML="";
- $("#page").innerHTML='<section class="panel ai-panel"><div class="ai-head"><div><span class="ai-kicker">NOMREYAR INTELLIGENCE</span><h3>آنالیزور هوشمند کلاس</h3><p class="muted">تحلیل عملکرد کلاس، میانگین درس‌ها، روند نمرات و پیشنهادهای آموزشی</p></div><span class="ai-orb">AI</span></div><div class="class-context"><span>داده‌های قابل تحلیل: کلاس <strong>'+esc(state.selectedClass)+'</strong></span><span class="muted">بدون ارسال نام یا کد دانش‌آموزان</span></div><div class="field"><label for="ai-question">چه چیزی را تحلیل کنم؟</label><textarea id="ai-question" rows="3" maxlength="1000" placeholder="مثلاً وضعیت کلی کلاس را بررسی کن و درس‌هایی را که نیاز به تمرین بیشتر دارند مشخص کن."></textarea></div><button class="btn" id="run-ai-analysis">شروع تحلیل هوشمند</button><div id="ai-result" class="ai-result"><div class="empty">پس از ارسال درخواست، گزارش تحلیلی اینجا نمایش داده می‌شود.</div></div></section>';
- $("#run-ai-analysis").onclick=async()=>{const button=$("#run-ai-analysis"),question=$("#ai-question").value.trim();if(!question){notify("لطفاً موضوع تحلیل را بنویس.","error");return;}setBusy(button,true,"در حال تحلیل داده‌های کلاس...");$("#ai-result").innerHTML='<div class="empty">در حال بررسی نمره‌ها و آماده‌سازی گزارش…</div>';try{const result=await api("ai/analyze",{method:"POST",body:JSON.stringify({className:state.selectedClass,question})});$("#ai-result").innerHTML='<h4>گزارش هوشمند کلاس</h4><div class="ai-answer">'+esc(result.analysis).replace(/\n/g,"<br>")+"</div>";}catch(error){$("#ai-result").innerHTML='<div class="notice">'+esc(error.message)+'</div>';}finally{setBusy(button,false);}};
+ const studentOptions=state.students.filter(s=>s.className===state.selectedClass).map(s=>'<option value="'+esc(s.code)+'">'+esc(s.name)+'</option>').join("");
+ $("#page").innerHTML='<section class="panel ai-panel"><div class="ai-head"><div><span class="ai-kicker">NOMREYAR INTELLIGENCE</span><h3>آنالیزور هوشمند</h3><p class="muted">تحلیل عملکرد کلاس یا بررسی فردی نقاط قوت و درس‌های نیازمند تقویت</p></div><span class="ai-orb">AI</span></div><div class="class-context"><span>کلاس فعال: <strong>'+esc(state.selectedClass)+'</strong></span><span class="muted">اطلاعات هویتی دانش‌آموز برای Gemini ارسال نمی‌شود.</span></div><div class="field"><label for="ai-student">نوع تحلیل</label><select id="ai-student"><option value="">تحلیل کلی کلاس</option>'+studentOptions+'</select><small class="muted">برای گزارش فردی، نام دانش‌آموز را انتخاب کن.</small></div><div class="field"><label for="ai-question">درخواست تحلیل</label><textarea id="ai-question" rows="3" maxlength="1000" placeholder="مثلاً نقاط قوت و ضعف درسی، درس‌های نیازمند تمرین و پیشنهادهای بهبود را بررسی کن."></textarea></div><button class="btn" id="run-ai-analysis">شروع تحلیل هوشمند</button><div id="ai-result" class="ai-result"><div class="empty">پس از ارسال درخواست، گزارش تحلیلی اینجا نمایش داده می‌شود.</div></div></section>';
+ $("#run-ai-analysis").onclick=async()=>{
+  const button=$("#run-ai-analysis"),question=$("#ai-question").value.trim(),studentCode=$("#ai-student").value;
+  if(!question){notify("لطفاً موضوع تحلیل را بنویس.","error");return;}
+  setBusy(button,true,studentCode?"در حال تحلیل عملکرد دانش‌آموز...":"در حال تحلیل داده‌های کلاس...");
+  $("#ai-result").innerHTML='<div class="empty">در حال بررسی نمره‌ها و آماده‌سازی گزارش…</div>';
+  try{
+   const result=await api("ai/analyze",{method:"POST",body:JSON.stringify({className:state.selectedClass,question,studentCode})});
+   $("#ai-result").innerHTML='<h4>'+esc(result.reportTitle||"گزارش هوشمند")+'</h4><div class="ai-answer">'+esc(result.analysis).replace(/\\n/g,"<br>")+'</div>';
+  }catch(error){$("#ai-result").innerHTML='<div class="notice">'+esc(error.message)+'</div>';}
+  finally{setBusy(button,false);}
+ };
 }
 function renderTeachers(){
   $("#page-actions").innerHTML='<button class="btn" id="addteacher">+ افزودن معلم</button>';
