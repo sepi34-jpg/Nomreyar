@@ -31,17 +31,35 @@
   .stats{gap:7px}
   .stat{padding:12px}
 }
+.class-context{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;margin-bottom:14px;background:#eaf0ff;border:1px solid #dce5ff;border-radius:13px;color:#29447f;font-size:13px}
+.class-orbit{position:fixed;inset:0;z-index:30;overflow:hidden;color:#f5f7ff;background:radial-gradient(ellipse at 68% 48%,#172b50 0%,#0b1429 42%,#070d1b 100%);font-family:Vazirmatn,Tahoma,sans-serif}
+.class-orbit:before,.class-orbit:after{content:'';position:absolute;pointer-events:none;border:1px solid rgba(151,177,255,.11);border-radius:50%;width:70vw;height:70vw;left:45%;top:48%;transform:translate(-50%,-50%);box-shadow:0 0 90px rgba(76,112,214,.08),inset 0 0 90px rgba(76,112,214,.05)}.class-orbit:after{width:48vw;height:48vw;border-color:rgba(151,177,255,.08)}
+.orbit-top,.orbit-bottom{position:absolute;left:clamp(20px,5vw,72px);right:clamp(20px,5vw,72px);z-index:2;display:flex;justify-content:space-between;align-items:flex-start;gap:20px}.orbit-top{top:clamp(22px,4vh,44px)}
+.orbit-kicker{font:700 11px/1.5 Arial,sans-serif;letter-spacing:.24em;color:#8da9ed;margin-bottom:10px}.orbit-top h1{font-size:clamp(24px,3vw,42px);line-height:1.25;margin:0;font-weight:800;letter-spacing:-.04em}.orbit-top p{font-size:13px;color:#aab8d5;margin:8px 0 0}
+.orbit-count{font:600 13px/1 Arial,sans-serif;color:#aab8d5;border:1px solid rgba(255,255,255,.16);padding:11px 14px;border-radius:30px;background:rgba(255,255,255,.04);direction:ltr}.orbit-stage{position:absolute;inset:12% 0 8%;z-index:1}#orbit-canvas{display:block;width:100%;height:100%;outline:0}
+.orbit-vignette{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(7,13,27,.34),transparent 40%,rgba(7,13,27,.16)),linear-gradient(0deg,#080f20 0%,transparent 25%,transparent 78%,#0b1429 100%)}
+.orbit-bottom{bottom:clamp(24px,5vh,54px);align-items:flex-end}.orbit-number{font:700 12px Arial,sans-serif;letter-spacing:.16em;color:#90a9e8;direction:ltr}.orbit-class-name{font-size:clamp(40px,6.8vw,82px);font-weight:800;line-height:1.12;letter-spacing:-.045em;margin-top:3px;text-shadow:0 5px 35px rgba(0,0,0,.4)}.orbit-hint{font-size:12px;color:#9eacc9;margin-top:8px}
+.orbit-controls{display:flex;gap:9px;align-items:center}.orbit-controls button{height:48px;min-width:48px;border-radius:50%;border:1px solid rgba(255,255,255,.17);background:rgba(255,255,255,.07);color:#fff;font-size:19px;backdrop-filter:blur(12px);transition:transform .2s,background .2s}.orbit-controls button:hover{transform:translateY(-2px);background:rgba(255,255,255,.15)}.orbit-controls .orbit-enter{border-radius:30px;min-width:170px;padding:0 20px;background:#eef3ff;color:#14213c;font-size:13px;font-weight:800}.orbit-enter span{font-size:17px;margin-right:8px}
+.orbit-fallback{display:none;position:absolute;inset:0;z-index:2;grid-template-columns:repeat(2,minmax(0,1fr));align-content:center;gap:14px;padding:24px}.orbit-fallback-card{min-height:145px;border-radius:20px;text-align:right;padding:18px;color:white;background:linear-gradient(135deg,var(--accent),#182849);box-shadow:0 15px 40px #0005;border:1px solid #ffffff44;display:flex;flex-direction:column;justify-content:space-between}.orbit-fallback-card span{font:700 10px Arial;letter-spacing:.16em;opacity:.8}.orbit-fallback-card strong{font-size:27px}.orbit-fallback-card small{font-size:12px;opacity:.85}
+.orbit-stage.is-fallback #orbit-canvas{display:none}.orbit-stage.is-fallback .orbit-fallback{display:grid}
+@media(max-width:700px){.orbit-top,.orbit-bottom{left:20px;right:20px}.orbit-top{top:22px}.orbit-top p{max-width:230px;line-height:1.8}.orbit-stage{inset:20% 0 19%}.orbit-bottom{bottom:24px;align-items:flex-start;flex-direction:column}.orbit-class-name{font-size:48px}.orbit-controls{width:100%}.orbit-controls .orbit-enter{margin-right:auto;min-width:145px}.orbit-fallback{padding:10px;gap:9px}.orbit-fallback-card{min-height:120px;padding:12px}.orbit-fallback-card strong{font-size:22px}.class-context{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.orbit-controls button{transition:none}}
 </style></head><body>
-<header class="top"><div class="brand"><div class="logo">ن</div><div><h1>نمره‌یار</h1><p>مدیریت نمرات پایه هشتم · مدرسه هدف برتر</p></div></div><div id="userbar" class="hidden"><span id="username"></span> <button class="btn ghost" id="logout">خروج</button></div></header>
+<header class="top"><div class="brand"><div class="logo">ن</div><div><h1>نمره‌یار</h1><p>مدیریت نمرات پایه هشتم · مدرسه هدف برتر</p></div></div><div id="userbar" class="hidden"><span id="username"></span> <button class="btn ghost" id="class-switch" type="button" hidden>تغییر کلاس</button> <button class="btn ghost" id="logout">خروج</button></div></header>
 <main class="wrap">
 <section id="loginbox" class="login"><h2>ورود به نمره‌یار</h2><p class="muted">نوع حساب خود را انتخاب کنید.</p><div class="toolbar" style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:18px 0"><button type="button" class="btn" id="staff-choice">ورود مدیر / معلم</button><button type="button" class="btn ghost" id="student-choice">ورود دانش‌آموز</button></div><form id="loginform" class="hidden"><div class="field"><label>ایمیل</label><input id="email" type="email" required autocomplete="username"></div><div class="field"><label for="password">رمز عبور</label><div class="password-wrap"><input id="password" type="password" required autocomplete="current-password"><button class="password-toggle" id="toggle-password" type="button" aria-label="نمایش رمز عبور" aria-pressed="false" title="نمایش رمز عبور">◉</button></div></div><div id="loginerror" class="error"></div><button class="btn full">ورود امن</button><button type="button" class="btn ghost full" id="back-choice" style="margin-top:8px">بازگشت</button></form><form id="studentloginform" class="hidden"><div class="field"><label for="student-code">کد پنج‌رقمی دانش‌آموزی</label><input id="student-code" inputmode="numeric" autocomplete="off" maxlength="5" pattern="[0-9۰-۹٠-٩]{5}" placeholder="مثلاً ۱۲۳۴۵" required></div><div id="studentloginerror" class="error"></div><button class="btn full">ورود به پنل دانش‌آموز</button><button type="button" class="btn ghost full" id="back-student" style="margin-top:8px">بازگشت</button><p class="muted">کد ورود همان کد پنج‌رقمی اختصاص‌یافته هنگام ثبت دانش‌آموز است.</p></form></section>
-<section id="app" class="hidden"><div class="notice">نام دانش‌آموزان و نمره‌ها فقط توسط مدیر یا معلم مجاز ثبت می‌شوند. پیش از ثبت، کلاس و درس را بررسی کنید.</div>
+<section id="class-orbit" class="class-orbit hidden" aria-label="انتخاب کلاس">
+<div class="orbit-top"><div><div class="orbit-kicker">NOMREYAR · CLASS SPACE</div><h1>کلاس موردنظرت را انتخاب کن</h1><p>برای جابه‌جایی از اسکرول، فلش‌ها یا کارت‌ها استفاده کن.</p></div><div class="orbit-count" id="orbit-count">۰۱ / ۰۴</div></div>
+<div class="orbit-stage" id="orbit-stage"><canvas id="orbit-canvas" aria-label="مارپیچ سه‌بعدی کلاس‌ها"></canvas><div class="orbit-fallback" id="orbit-fallback"></div><div class="orbit-vignette"></div></div>
+<div class="orbit-bottom"><div><div class="orbit-number" id="orbit-number">01 / 04</div><div class="orbit-class-name" id="orbit-class-name">خیام</div><div class="orbit-hint">برای ورود، کارت کلاس را انتخاب کن</div></div><div class="orbit-controls"><button type="button" id="orbit-prev" aria-label="کلاس قبلی">←</button><button type="button" id="orbit-next" aria-label="کلاس بعدی">→</button><button type="button" id="orbit-enter" class="orbit-enter">ورود به کلاس <span>↗</span></button></div></div>
+</section>
+<section id="app" class="hidden"><div class="class-context"><span>کلاس فعال: <strong id="active-class-name">—</strong></span><button type="button" id="class-switch-inline" class="btn ghost small">انتخاب کلاس دیگر</button></div><div class="notice">نام دانش‌آموزان و نمره‌ها فقط توسط مدیر یا معلم مجاز ثبت می‌شوند. پیش از ثبت، کلاس و درس را بررسی کنید.</div>
 <div class="stats"><div class="stat"><small>دانش‌آموزان</small><strong id="s-students">—</strong></div><div class="stat"><small>نمره‌های ثبت‌شده</small><strong id="s-grades">—</strong></div><div class="stat"><small>کلاس‌های فعال</small><strong id="s-classes">۴</strong></div><div class="stat"><small>نقش حساب</small><strong id="s-role">—</strong></div></div>
 <div class="layout"><aside class="side"><nav class="nav" id="nav"><button data-tab="overview" class="active">نمای کلی</button><button data-tab="students">دانش‌آموزان</button><button data-tab="grades">ثبت و مشاهده نمرات</button><button data-tab="exams">آزمون‌ها</button><button data-tab="analytics">میانگین‌گیر و نمودار</button><button data-tab="report">کارنامه‌ساز</button><button data-tab="teachers" class="adminonly">مدیریت معلمان</button><button data-tab="classes">کلاس‌ها و درس‌ها</button></nav></aside><div><div class="headrow"><h2 id="page-title">نمای کلی</h2><div id="page-actions" class="toolbar"></div></div><div id="page"></div></div></div></section>
 </main><div id="modalroot"></div>
 <script>
 const $=s=>document.querySelector(s);
-const state={user:null,tab:"overview",classes:[],subjects:[],students:[],grades:[],exams:[],onlineExams:[],teachers:[],studentDashboard:null};
+const state={user:null,tab:"overview",classes:[],subjects:[],students:[],grades:[],exams:[],onlineExams:[],teachers:[],studentDashboard:null,selectedClass:null,allStudents:[],allGrades:[],allExams:[]};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const faDigits=s=>String(s??"").replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
 function jalaliParts(date){
@@ -138,20 +156,20 @@ async function startStudent(){
 async function load(){
   const [c,s,st,g,e,oe]=await Promise.all([api("classes"),api("subjects"),api("students"),api("grades"),api("exams"),api("online-exams")]);state.onlineExams=oe.items||[];
   state.classes=(c.items||[]).map(x=>x.name);
-  state.subjects=s.items||[];state.students=st.items||[];state.grades=g.items||[];state.exams=e.items||[];
+  state.subjects=s.items||[];state.allStudents=st.items||[];state.allGrades=g.items||[];state.allExams=e.items||[];
+  filterClassData();
   if(state.user.role==="admin"){const t=await api("teachers");state.teachers=t.items||[];}
-  $("#s-students").textContent=state.students.length;
-  $("#s-grades").textContent=state.grades.length;
-  $("#s-classes").textContent=state.classes.length;
+  updateClassStats();
 }
 async function start(){
-  if(state.user.role==="student"){await startStudent();return;}
+  if(state.user.role==="student"){await startStudent();$("#class-switch").hidden=true;return;}
   await load();
-  $("#loginbox").classList.add("hidden");$("#app").classList.remove("hidden");$("#userbar").classList.remove("hidden");
+  $("#loginbox").classList.add("hidden");$("#app").classList.add("hidden");$("#class-orbit").classList.remove("hidden");$("#userbar").classList.remove("hidden");
   $("#username").textContent=state.user.name||state.user.email;
   $("#s-role").textContent=state.user.role==="admin"?"مدیر":"معلم";
+  $("#class-switch").hidden=false;
   document.querySelectorAll(".adminonly").forEach(x=>x.classList.toggle("hidden",state.user.role!=="admin"));
-  render();
+  initClassOrbit();
 }
 $("#staff-choice").onclick=()=>{$("#loginform").classList.remove("hidden");$("#studentloginform").classList.add("hidden");$("#staff-choice").classList.add("hidden");$("#student-choice").classList.add("hidden");};
 $("#student-choice").onclick=()=>{$("#studentloginform").classList.remove("hidden");$("#loginform").classList.add("hidden");$("#staff-choice").classList.add("hidden");$("#student-choice").classList.add("hidden");};
@@ -446,6 +464,55 @@ function renderReportCard(){
  };
  $("#report-student").onchange=draw;draw();
  $("#download-report").onclick=()=>{if(!$("#report-student").value){notify("ابتدا دانش‌آموز را انتخاب کنید.","error");return;}const a=document.createElement("a");a.download="کارنامه-"+($("#report-student").selectedOptions[0]?.textContent||"دانش‌آموز")+".png";a.href=canvas.toDataURL("image/png");a.click();};
+}
+function filterClassData(){
+  const cl=state.selectedClass;
+  state.students=cl?state.allStudents.filter(x=>x.className===cl):state.allStudents.slice();
+  state.grades=cl?state.allGrades.filter(x=>x.className===cl):state.allGrades.slice();
+  state.exams=cl?state.allExams.filter(x=>x.className===cl):state.allExams.slice();
+}
+function updateClassStats(){
+  $("#s-students").textContent=state.students.length;
+  $("#s-grades").textContent=state.grades.length;
+  $("#s-classes").textContent=state.selectedClass?"۱":state.classes.length;
+}
+let classOrbit={initialized:false,active:0,render:null,show:null};
+function initClassOrbit(){
+  if(classOrbit.initialized){classOrbit.show();return;}
+  classOrbit.initialized=true;
+  const root=$("#class-orbit"),canvas=$("#orbit-canvas"),fallback=$("#orbit-fallback"),stage=$("#orbit-stage");
+  const names=state.classes.length?state.classes:["خیام","حافظ","فردوسی","مولانا"];
+  const colors=["#7895ff","#36c7c0","#a78bfa","#f0b45d"];
+  let active=0,display=0,disposed=false,renderer=null,scene=null,camera=null,raf=0,observer=null;
+  const setCaption=()=>{$("#orbit-count").textContent=(active+1).toLocaleString("fa-IR")+" / "+names.length.toLocaleString("fa-IR");$("#orbit-number").textContent=String(active+1).padStart(2,"0")+" / "+String(names.length).padStart(2,"0");$("#orbit-class-name").textContent=names[active]||"کلاس";};
+  const choose=i=>{active=(i+names.length)%names.length;classOrbit.active=active;setCaption();};
+  const enter=()=>{state.selectedClass=names[active];filterClassData();updateClassStats();$("#active-class-name").textContent=state.selectedClass;root.classList.add("hidden");$("#app").classList.remove("hidden");state.tab="overview";document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab==="overview"));render();};
+  const show=()=>{$("#app").classList.add("hidden");root.classList.remove("hidden");active=Math.max(0,names.indexOf(state.selectedClass));display=active;classOrbit.active=active;setCaption();if(renderer&&scene&&camera)renderer.render(scene,camera);};
+  classOrbit.show=show;$("#orbit-prev").onclick=()=>choose(active-1);$("#orbit-next").onclick=()=>choose(active+1);$("#orbit-enter").onclick=enter;$("#class-switch").onclick=show;$("#class-switch-inline").onclick=show;
+  fallback.innerHTML=names.map((n,i)=>'<button class="orbit-fallback-card" data-class-index="'+i+'" style="--accent:'+colors[i%colors.length]+'"><span>CLASS 0'+(i+1)+'</span><strong>'+esc(n)+'</strong><small>ورود به کلاس ↗</small></button>').join("");
+  fallback.onclick=e=>{const b=e.target.closest("[data-class-index]");if(b){choose(Number(b.dataset.classIndex));enter();}};setCaption();
+  root.addEventListener("wheel",e=>{if(root.classList.contains("hidden"))return;e.preventDefault();if(Math.abs(e.deltaY)>8||Math.abs(e.deltaX)>8)choose(active+(e.deltaY+e.deltaX>0?1:-1));},{passive:false});
+  window.addEventListener("keydown",e=>{if(root.classList.contains("hidden"))return;if(["ArrowRight","ArrowDown"].includes(e.key)){e.preventDefault();choose(active+1);}else if(["ArrowLeft","ArrowUp"].includes(e.key)){e.preventDefault();choose(active-1);}else if(e.key==="Enter"){e.preventDefault();enter();}});
+  const fallbackMode=()=>{canvas.style.display="none";fallback.style.display="grid";stage.classList.add("is-fallback");};
+  import("https://unpkg.com/three@0.170.0/build/three.module.js").then(THREE=>{
+    if(disposed||!root.isConnected)return;
+    try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.6));const w=Math.max(1,canvas.clientWidth||innerWidth),h=Math.max(1,canvas.clientHeight||500);renderer.setSize(w,h,false);renderer.outputColorSpace=THREE.SRGBColorSpace;
+      scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(42,w/h,.1,80);camera.position.set(0,0,9.4);scene.add(new THREE.AmbientLight(0xffffff,1.8));
+      const light=new THREE.PointLight(0x9bb7ff,65,22);light.position.set(-3,4,5);scene.add(light);const teal=new THREE.PointLight(0x39c9c0,38,18);teal.position.set(4,-2,1);scene.add(teal);
+      const core=new THREE.Mesh(new THREE.SphereGeometry(.14,24,24),new THREE.MeshBasicMaterial({color:0xc9d8ff}));core.position.set(2.2,.15,-2.5);scene.add(core);const glow=new THREE.Mesh(new THREE.SphereGeometry(.48,24,24),new THREE.MeshBasicMaterial({color:0x5c82ff,transparent:true,opacity:.14}));glow.position.copy(core.position);scene.add(glow);const ring=new THREE.Mesh(new THREE.TorusGeometry(1.05,.012,8,100),new THREE.MeshBasicMaterial({color:0x7694ff,transparent:true,opacity:.24}));ring.position.copy(core.position);ring.rotation.x=1.05;scene.add(ring);
+      const cards=[];const textureFor=(name,i)=>{const c=document.createElement("canvas");c.width=1024;c.height=640;const x=c.getContext("2d"),g=x.createLinearGradient(0,0,1024,640);g.addColorStop(0,colors[i%colors.length]);g.addColorStop(1,"#172642");x.fillStyle=g;x.fillRect(0,0,1024,640);x.globalAlpha=.13;x.strokeStyle="#fff";x.lineWidth=2;for(let k=0;k<8;k++){x.beginPath();x.arc(850,120,70+k*42,0,Math.PI*2);x.stroke();}x.globalAlpha=1;x.fillStyle="rgba(8,15,34,.24)";x.fillRect(0,0,1024,640);x.fillStyle="rgba(255,255,255,.72)";x.font="600 32px Vazirmatn,Tahoma";x.textAlign="right";x.direction="rtl";x.fillText("نمره‌یار · مدیریت کلاس",950,88);x.fillStyle="#fff";x.font="800 112px Vazirmatn,Tahoma";x.fillText(name,950,355);x.fillStyle="rgba(255,255,255,.8)";x.font="600 34px Vazirmatn,Tahoma";x.fillText("ورود به فضای کلاس",950,430);x.textAlign="left";x.font="700 30px Arial";x.fillStyle="rgba(255,255,255,.8)";x.fillText("CLASS 0"+(i+1),64,570);x.strokeStyle="rgba(255,255,255,.45)";x.lineWidth=3;x.strokeRect(28,28,968,584);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;};
+      names.forEach((name,i)=>{const mesh=new THREE.Mesh(new THREE.PlaneGeometry(2.75,1.72),new THREE.MeshStandardMaterial({map:textureFor(name,i),roughness:.48,metalness:.08,side:THREE.DoubleSide}));mesh.userData.index=i;scene.add(mesh);cards.push(mesh);});
+      const starsGeo=new THREE.BufferGeometry(),positions=[];for(let i=0;i<180;i++)positions.push((Math.random()-.5)*18,(Math.random()-.5)*10,-4-Math.random()*12);starsGeo.setAttribute("position",new THREE.Float32BufferAttribute(positions,3));const stars=new THREE.Points(starsGeo,new THREE.PointsMaterial({color:0x9db4ff,size:.018,transparent:true,opacity:.65}));scene.add(stars);
+      const ray=new THREE.Raycaster(),pointer=new THREE.Vector2(2,2);let hovered=-1,last=performance.now(),downX=0,downY=0,suppress=false;
+      const resize=()=>{if(!renderer)return;const nw=Math.max(1,canvas.clientWidth),nh=Math.max(1,canvas.clientHeight);renderer.setSize(nw,nh,false);camera.aspect=nw/nh;camera.updateProjectionMatrix();};observer=new ResizeObserver(resize);observer.observe(stage);
+      canvas.addEventListener("pointermove",e=>{const r=canvas.getBoundingClientRect();pointer.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(pointer,camera);const hit=ray.intersectObjects(cards)[0];hovered=hit?hit.object.userData.index:-1;canvas.style.cursor=hovered>=0?"pointer":"grab";});
+      canvas.addEventListener("pointerdown",e=>{downX=e.clientX;downY=e.clientY;});canvas.addEventListener("pointerup",e=>{const dx=e.clientX-downX,dy=e.clientY-downY;if(Math.abs(dx)>36||Math.abs(dy)>36){suppress=true;choose(active+(dx<0||dy<0?1:-1));setTimeout(()=>suppress=false,100);}});canvas.addEventListener("pointerleave",()=>{hovered=-1;pointer.set(2,2);});
+      canvas.addEventListener("click",e=>{if(suppress)return;const r=canvas.getBoundingClientRect();pointer.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(pointer,camera);const hit=ray.intersectObjects(cards)[0];if(hit){choose(hit.object.userData.index);enter();}});
+      const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;const animate=now=>{if(disposed)return;raf=requestAnimationFrame(animate);if(root.classList.contains("hidden"))return;const dt=Math.min(.05,(now-last)/1000);last=now;display+=(active-display)*(1-Math.exp(-7*dt));cards.forEach((card,i)=>{let d=i-display;while(d>names.length/2)d-=names.length;while(d< -names.length/2)d+=names.length;const a=d*.86,tx=-1.45+Math.sin(a)*2.7,ty=.1+Math.sin(a*1.15)*1.38,tz=1.05-Math.abs(d)*.92,ease=1-Math.exp(-7*dt);card.position.x+=(tx-card.position.x)*ease;card.position.y+=(ty-card.position.y)*ease;card.position.z+=(tz-card.position.z)*ease;const scale=(i===active?1.12:Math.max(.72,1-Math.abs(d)*.075))*(hovered===i?1.035:1);card.scale.setScalar(card.scale.x+(scale-card.scale.x)*(1-Math.exp(-8*dt)));card.rotation.y+=(d*.12-card.rotation.y)*(1-Math.exp(-6*dt));card.rotation.z+=(d*.045-card.rotation.z)*(1-Math.exp(-6*dt));});ring.rotation.z+=dt*.08;glow.scale.setScalar(1+Math.sin(now*.001)*.08);stars.rotation.z+=dt*.002;camera.position.x+=(pointer.x*.18-camera.position.x)*(1-Math.exp(-2*dt));camera.position.y+=(pointer.y*.12-camera.position.y)*(1-Math.exp(-2*dt));camera.lookAt(0,0,-.2);renderer.render(scene,camera);};
+      if(reduced){cards.forEach((card,i)=>{const a=i*.86;card.position.set(-1.45+Math.sin(a)*2.7,.1+Math.sin(a*1.15)*1.38,1.05-i*.92);});renderer.render(scene,camera);}else animate(performance.now());
+      classOrbit.render=()=>{if(renderer&&scene&&camera)renderer.render(scene,camera);};stage.classList.remove("is-fallback");
+    }catch(error){console.warn("Class orbit WebGL fallback:",error);fallbackMode();}
+  }).catch(error=>{console.warn("Three.js unavailable:",error);fallbackMode();});
 }
 function render(){
   const titles={overview:"نمای کلی",students:"مدیریت دانش‌آموزان",grades:"ثبت و مدیریت نمرات",exams:"آزمون‌ها",analytics:"میانگین‌گیر و نمودار",report:"کارنامه‌ساز",teachers:"مدیریت معلمان",classes:"کلاس‌ها و درس‌ها"};
