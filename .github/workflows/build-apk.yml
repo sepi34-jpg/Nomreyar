@@ -31,11 +31,27 @@ jobs:
           gradle-version: "8.9"
 
       - name: Install Android SDK packages
+        shell: bash
         run: |
+          set -euo pipefail
+
           echo "ANDROID_HOME=$ANDROID_HOME"
-          command -v sdkmanager
-          yes | sdkmanager --licenses
-          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+
+          if [ ! -x "$SDKMANAGER" ]; then
+            echo "::error::sdkmanager was not found at $SDKMANAGER"
+            echo "Searching Android SDK for sdkmanager..."
+            find "$ANDROID_HOME/cmdline-tools" -maxdepth 5 -type f -name sdkmanager -print || true
+            exit 1
+          fi
+
+          export PATH="$(dirname "$SDKMANAGER"):$ANDROID_HOME/platform-tools:$PATH"
+
+          yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --licenses
+
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --install "platform-tools"
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --install "platforms;android-35"
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --install "build-tools;35.0.0"
 
       - name: Build debug APK
         working-directory: android
