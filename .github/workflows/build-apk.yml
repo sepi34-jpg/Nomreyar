@@ -47,7 +47,12 @@ jobs:
 
           export PATH="$(dirname "$SDKMANAGER"):$ANDROID_HOME/platform-tools:$PATH"
 
+          # sdkmanager exits after accepting all licenses; "yes" may receive
+          # SIGPIPE at that point. Ignore the producer's status, but keep the
+          # sdkmanager exit code so real license failures still stop the build.
+          set +o pipefail
           yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --licenses
+          set -o pipefail
 
           "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --install "platform-tools"
           "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --install "platforms;android-35"
