@@ -234,6 +234,49 @@ button,input,select,textarea{max-width:100%;min-width:0}
   #class-orbit .orbit-stars i{animation:none}
   #class-orbit .orbit-card,#class-orbit .orbit-arrow,#class-orbit .orbit-enter{transition:none}
 }
+
+/* Mobile-first visibility and safe-area correction */
+#class-orbit.class-orbit{height:100vh;height:100dvh;min-height:520px;min-height:100svh;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+#class-orbit .orbit-stage{min-height:250px}
+#class-orbit .orbit-world,#class-orbit .orbit-cards{width:100%;height:100%}
+#class-orbit .orbit-card{appearance:none;-webkit-appearance:none;touch-action:pan-y}
+@media(max-width:700px){
+  #class-orbit.class-orbit{min-height:100svh;overflow:hidden}
+  #class-orbit .orbit-header{top:calc(env(safe-area-inset-top) + 15px);left:14px;right:14px;align-items:flex-start}
+  #class-orbit .orbit-heading{min-width:0}
+  #class-orbit .orbit-heading h1{font-size:clamp(22px,6vw,27px)}
+  #class-orbit .orbit-heading p{max-width:205px;font-size:10px}
+  #class-orbit .orbit-counter{flex-shrink:0}
+  #class-orbit .orbit-stage{inset:145px 0 145px;min-height:0;perspective:1000px;overflow:visible}
+  #class-orbit .orbit-card{width:min(74vw,310px);height:clamp(155px,23svh,205px);padding:17px}
+  #class-orbit .orbit-card-title{font-size:clamp(34px,10vw,43px)}
+  #class-orbit .orbit-card-tag{font-size:8px;letter-spacing:.1em}
+  #class-orbit .orbit-card-bottom{font-size:10px}
+  #class-orbit .orbit-ring{width:112vw;height:37vw}
+  #class-orbit .orbit-ring-b{width:88vw;height:29vw}
+  #class-orbit .orbit-footer{left:15px;right:15px;bottom:calc(env(safe-area-inset-bottom) + 14px);grid-template-columns:1fr auto;align-items:end;gap:7px}
+  #class-orbit .orbit-class-name{font-size:clamp(34px,10vw,43px)}
+  #class-orbit .orbit-controls{gap:6px}
+  #class-orbit .orbit-arrow{width:40px;height:40px;flex-shrink:0}
+  #class-orbit .orbit-enter{height:42px;min-width:112px;padding:0 10px;font-size:11px;white-space:nowrap}
+  #class-orbit .orbit-hint{font-size:9px;line-height:1.6}
+}
+@media(max-width:380px){
+  #class-orbit .orbit-header{left:11px;right:11px}
+  #class-orbit .orbit-heading p{max-width:165px}
+  #class-orbit .orbit-counter{padding:7px 8px;font-size:9px}
+  #class-orbit .orbit-stage{inset:140px 0 155px}
+  #class-orbit .orbit-card{width:78vw}
+  #class-orbit .orbit-footer{left:12px;right:12px;grid-template-columns:1fr}
+  #class-orbit .orbit-controls{justify-self:end}
+}
+@media(max-height:650px) and (max-width:700px){
+  #class-orbit .orbit-stage{inset:125px 0 130px}
+  #class-orbit .orbit-card{height:150px}
+  #class-orbit .orbit-class-name{font-size:32px}
+  #class-orbit .orbit-hint{display:none}
+}
+
 </style></head><body>
 <header class="top"><div class="brand"><div class="logo">ن</div><div><h1>نمره‌یار</h1><p>مدیریت نمرات پایه هشتم · مدرسه هدف برتر</p></div></div><div id="userbar" class="hidden"><span id="username"></span> <button class="btn ghost" id="class-switch" type="button" hidden>تغییر کلاس</button> <button class="btn ghost" id="logout">خروج</button></div></header>
 <main class="wrap">
@@ -387,7 +430,7 @@ async function start(){
   await load();
   $("#loginbox").classList.add("hidden");$("#app").classList.add("hidden");$("#class-orbit").classList.remove("hidden");$("#userbar").classList.remove("hidden");
   $("#username").textContent=state.user.name||state.user.email;
-  $("#s-role").textContent=state.user.role==="admin"?"مدیر":"معلم";
+  const roleLabel=$("#s-role");if(roleLabel)roleLabel.textContent=state.user.role==="admin"?"مدیر":"معلم";
   $("#class-switch").hidden=false;
   document.querySelectorAll(".adminonly").forEach(x=>x.classList.toggle("hidden",state.user.role!=="admin"));
   initClassOrbit();
