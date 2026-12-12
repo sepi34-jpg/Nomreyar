@@ -130,46 +130,149 @@ button,input,select,textarea{max-width:100%;min-width:0}
 @media(prefers-reduced-motion:reduce){.orbit-stage.is-fallback .orbit-fallback-card{transition:none}}
 
 
-/* NOMREYAR CLASS ORBIT CSS — append before </style> */
 
-   NOMREYAR — 3D SPIRAL CLASS SELECTOR
-   Add this CSS at the END of the page's <style> block.
-   Replace the old `let classOrbit=...` and `initClassOrbit()`
-   block with the JavaScript below. Keep the existing HTML IDs.
-   ========================================================= */
-
-/* The fallback is a real CSS 3D helix, never a 2D grid. */
-.orbit-stage{perspective:1250px;perspective-origin:50% 48%;transform-style:preserve-3d;isolation:isolate}
-.orbit-stage.is-fallback #orbit-canvas{display:none!important}
-.orbit-stage.is-fallback .orbit-fallback{display:block!important;position:absolute;inset:0;z-index:2;padding:0;overflow:visible;transform-style:preserve-3d}
-.orbit-stage.is-fallback .orbit-fallback-card{position:absolute;left:50%;top:50%;width:clamp(245px,38vw,460px);height:clamp(150px,24vh,225px);min-height:0;margin:0;padding:20px 24px;display:flex;flex-direction:column;justify-content:space-between;text-align:right;color:#fff;border:1px solid rgba(255,255,255,.42);border-radius:22px;background:linear-gradient(135deg,var(--accent),#121d36 88%);box-shadow:0 30px 75px rgba(0,0,0,.58),inset 0 1px rgba(255,255,255,.28);backface-visibility:hidden;transform-style:preserve-3d;will-change:transform,opacity;transition:transform .65s cubic-bezier(.22,1,.36,1),opacity .5s,filter .5s}
-.orbit-stage.is-fallback .orbit-fallback-card span{font:700 11px Arial,sans-serif;letter-spacing:.18em;opacity:.8}
-.orbit-stage.is-fallback .orbit-fallback-card strong{font-size:clamp(32px,4vw,50px);line-height:1.2}
-.orbit-stage.is-fallback .orbit-fallback-card small{font-size:13px;opacity:.86}
-.orbit-stage.is-fallback .orbit-css-core{position:absolute;z-index:0;left:78%;top:46%;width:14px;height:14px;border-radius:50%;background:#fff1e9;box-shadow:0 0 12px 5px #ffb59a,0 0 45px 22px #ff704855,0 0 110px 55px #ff704822;pointer-events:none}
-.orbit-stage.is-fallback .orbit-css-core:before,.orbit-stage.is-fallback .orbit-css-core:after{content:"";position:absolute;inset:-28px;border:1px solid #ffb59a35;border-radius:50%;transform:scaleX(1.7) rotate(-18deg)}
-.orbit-stage.is-fallback .orbit-css-core:after{inset:-56px;opacity:.55;transform:scaleX(1.7) rotate(18deg)}
-@media(max-width:700px){
- .orbit-stage.is-fallback .orbit-fallback-card{width:min(78vw,360px);height:clamp(125px,20vh,175px);padding:15px;border-radius:18px}
- .orbit-stage.is-fallback .orbit-fallback-card strong{font-size:30px}
- .orbit-stage.is-fallback .orbit-fallback-card small{font-size:11px}
- .orbit-stage.is-fallback .orbit-css-core{left:82%;top:42%;transform:scale(.7)}
+/* ===== NOMREYAR 3D CLASS SPACE — rebuilt ===== */
+#class-orbit.class-orbit{
+  position:fixed;inset:0;z-index:30;isolation:isolate;overflow:hidden;
+  color:#f3f6ff;background:
+    radial-gradient(ellipse at 50% 48%,rgba(35,67,125,.42) 0%,rgba(13,25,51,.24) 38%,transparent 68%),
+    radial-gradient(ellipse at 18% 8%,rgba(53,91,173,.22),transparent 42%),
+    linear-gradient(145deg,#080f20 0%,#0b1530 52%,#070c19 100%);
+  font-family:Vazirmatn,Tahoma,sans-serif;
 }
-@media(prefers-reduced-motion:reduce){.orbit-stage.is-fallback .orbit-fallback-card{transition:none}}
-
+#class-orbit *{box-sizing:border-box}
+#class-orbit:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(139,166,224,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(139,166,224,.035) 1px,transparent 1px);background-size:54px 54px;mask-image:radial-gradient(ellipse at center,#000 10%,transparent 82%)}
+#class-orbit .orbit-stars{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+#class-orbit .orbit-stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#c9dcff;box-shadow:0 0 12px 2px #8fb5ff;opacity:.5;animation:nomreyarStar 5s ease-in-out infinite alternate}
+#class-orbit .orbit-stars i:nth-child(1){top:17%;left:13%;animation-delay:-1s}
+#class-orbit .orbit-stars i:nth-child(2){top:28%;left:82%;animation-delay:-3s}
+#class-orbit .orbit-stars i:nth-child(3){top:72%;left:19%;animation-delay:-2s}
+#class-orbit .orbit-stars i:nth-child(4){top:78%;left:77%;animation-delay:-4s}
+#class-orbit .orbit-stars i:nth-child(5){top:48%;left:8%;animation-delay:-.5s}
+#class-orbit .orbit-stars i:nth-child(6){top:12%;left:61%;animation-delay:-2.5s}
+#class-orbit .orbit-stars i:nth-child(7){top:61%;left:91%;animation-delay:-1.5s}
+#class-orbit .orbit-stars i:nth-child(8){top:89%;left:46%;animation-delay:-3.5s}
+#class-orbit .orbit-stars i:nth-child(9){top:37%;left:45%;animation-delay:-4.5s}
+@keyframes nomreyarStar{from{transform:scale(.7);opacity:.2}to{transform:scale(1.45);opacity:.8}}
+#class-orbit .orbit-header{position:absolute;z-index:5;top:clamp(22px,4vh,44px);left:clamp(20px,5vw,76px);right:clamp(20px,5vw,76px);display:flex;align-items:flex-start;justify-content:space-between;gap:20px;direction:rtl}
+#class-orbit .orbit-kicker{display:flex;align-items:center;gap:9px;color:#91a9e3;font:700 10px/1.5 Arial,sans-serif;letter-spacing:.2em}
+#class-orbit .orbit-kicker-mark{display:grid;place-items:center;width:25px;height:25px;border:1px solid rgba(146,177,255,.48);border-radius:8px;color:#dce7ff;font:800 13px Vazirmatn,Tahoma,sans-serif;letter-spacing:0;background:linear-gradient(145deg,rgba(111,145,230,.3),rgba(66,201,194,.12))}
+#class-orbit .orbit-kicker-dot{opacity:.5}
+#class-orbit .orbit-heading h1{margin:13px 0 4px;color:#f8faff;font-size:clamp(25px,3vw,39px);line-height:1.35;font-weight:800;letter-spacing:-.04em}
+#class-orbit .orbit-heading p{margin:0;color:#9eafd1;font-size:13px;line-height:1.8}
+#class-orbit .orbit-counter{display:flex;align-items:center;gap:12px;padding:11px 15px;border:1px solid rgba(151,180,239,.2);border-radius:15px;background:rgba(20,37,70,.46);box-shadow:inset 0 1px rgba(255,255,255,.05);backdrop-filter:blur(14px);color:#9eafd1;font-size:12px}
+#class-orbit .orbit-counter strong{color:#eaf1ff;font:700 13px Arial,sans-serif;direction:ltr;letter-spacing:.12em}
+#class-orbit .orbit-stage{position:absolute;z-index:1;inset:17% 0 20%;perspective:1450px;perspective-origin:50% 46%;transform-style:preserve-3d;overflow:hidden;touch-action:pan-y}
+#class-orbit .orbit-world{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+#class-orbit .orbit-cards{position:absolute;inset:0;transform-style:preserve-3d}
+#class-orbit .orbit-card{
+  position:absolute;left:50%;top:50%;width:clamp(260px,31vw,430px);height:clamp(190px,29vh,255px);
+  display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;padding:25px 27px;
+  color:#fff;text-align:right;direction:rtl;border:1px solid rgba(224,235,255,.36);border-radius:25px;
+  background:radial-gradient(circle at 16% 12%,rgba(255,255,255,.23),transparent 34%),linear-gradient(138deg,var(--card-accent),#172541 88%);
+  box-shadow:0 32px 85px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.26),inset 0 -18px 38px rgba(0,0,0,.18);
+  transform-style:preserve-3d;backface-visibility:hidden;will-change:transform,opacity,filter;
+  cursor:pointer;outline:none;overflow:hidden;transition:border-color .35s,box-shadow .35s,filter .35s;
+}
+#class-orbit .orbit-card:before{content:"";position:absolute;inset:12px;border:1px solid rgba(255,255,255,.13);border-radius:17px;pointer-events:none}
+#class-orbit .orbit-card:after{content:"";position:absolute;width:230px;height:230px;left:-88px;bottom:-142px;border:1px solid rgba(255,255,255,.17);border-radius:50%;box-shadow:0 0 0 20px rgba(255,255,255,.025),0 0 0 42px rgba(255,255,255,.02);pointer-events:none}
+#class-orbit .orbit-card-top,#class-orbit .orbit-card-bottom{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#class-orbit .orbit-card-tag{font:700 10px Arial,sans-serif;letter-spacing:.18em;color:rgba(255,255,255,.82);direction:ltr}
+#class-orbit .orbit-card-mark{display:grid;place-items:center;width:39px;height:39px;border:1px solid rgba(255,255,255,.34);border-radius:13px;background:rgba(255,255,255,.12);font:700 13px Arial,sans-serif;direction:ltr;color:#fff}
+#class-orbit .orbit-card-title{position:relative;z-index:1;margin:0;font-size:clamp(38px,5.2vw,59px);line-height:1.25;font-weight:900;letter-spacing:-.045em;text-shadow:0 5px 22px rgba(0,0,0,.22)}
+#class-orbit .orbit-card-bottom{color:rgba(255,255,255,.78);font-size:12px}
+#class-orbit .orbit-card-bottom b{font:700 17px Arial,sans-serif}
+#class-orbit .orbit-card.is-active{border-color:rgba(255,255,255,.78);box-shadow:0 36px 95px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.14),0 0 48px rgba(107,145,239,.18),inset 0 1px rgba(255,255,255,.35)}
+#class-orbit .orbit-card:focus-visible{outline:3px solid #fff;outline-offset:5px}
+#class-orbit .orbit-core{position:absolute;left:50%;top:50%;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 0 16px 7px rgba(133,182,255,.8),0 0 80px 38px rgba(75,126,255,.2);transform:translate(-50%,-50%) translateZ(-300px);pointer-events:none}
+#class-orbit .orbit-core span{position:absolute;inset:-25px;border:1px solid rgba(155,191,255,.28);border-radius:50%;transform:scaleX(1.9) rotate(-23deg)}
+#class-orbit .orbit-ring{position:absolute;left:50%;top:52%;width:min(74vw,930px);height:min(23vw,255px);border:1px solid rgba(123,163,246,.16);border-radius:50%;transform:translate(-50%,-50%) rotateX(68deg) rotateZ(-13deg);box-shadow:0 0 45px rgba(86,135,238,.08),inset 0 0 35px rgba(86,135,238,.06);pointer-events:none}
+#class-orbit .orbit-ring-b{width:min(57vw,700px);height:min(18vw,195px);border-color:rgba(76,209,204,.12);transform:translate(-50%,-50%) rotateX(72deg) rotateZ(18deg)}
+#class-orbit .orbit-nebula{position:absolute;width:360px;height:360px;border-radius:50%;filter:blur(65px);opacity:.17;pointer-events:none}
+#class-orbit .orbit-nebula-a{left:15%;top:24%;background:#496ff0}
+#class-orbit .orbit-nebula-b{right:14%;bottom:16%;background:#22c9bd}
+#class-orbit .orbit-stage-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(7,13,27,.35),transparent 28%,transparent 72%,rgba(7,13,27,.32)),linear-gradient(0deg,#080f20 0%,transparent 22%,transparent 79%,#0b1429 100%)}
+#class-orbit .orbit-footer{position:absolute;z-index:5;left:clamp(20px,5vw,76px);right:clamp(20px,5vw,76px);bottom:clamp(22px,4vh,42px);display:grid;grid-template-columns:1fr auto;align-items:end;gap:7px 22px;direction:rtl}
+#class-orbit .orbit-selection-label{display:flex;align-items:center;gap:8px;color:#9fb0d1;font-size:12px}
+#class-orbit .orbit-live-dot{width:7px;height:7px;border-radius:50%;background:#4de0be;box-shadow:0 0 12px #4de0be}
+#class-orbit .orbit-class-name{margin:3px 0 0;color:#f7f9ff;font-size:clamp(38px,5vw,60px);font-weight:900;line-height:1.22;letter-spacing:-.04em;text-shadow:0 4px 30px rgba(0,0,0,.25)}
+#class-orbit .orbit-number{margin-top:5px;color:#8298c2;font:700 10px Arial,sans-serif;letter-spacing:.18em;direction:ltr}
+#class-orbit .orbit-controls{display:flex;align-items:center;gap:9px}
+#class-orbit .orbit-arrow{display:grid;place-items:center;width:47px;height:47px;border:1px solid rgba(158,183,238,.26);border-radius:50%;background:rgba(24,43,78,.55);color:#edf3ff;font:400 27px/1 Arial,sans-serif;backdrop-filter:blur(12px);transition:transform .2s,background .2s,border-color .2s}
+#class-orbit .orbit-arrow:hover{transform:translateY(-2px);background:rgba(66,100,170,.42);border-color:rgba(190,211,255,.55)}
+#class-orbit .orbit-enter{height:48px;min-width:170px;padding:0 20px;border:1px solid rgba(255,255,255,.65);border-radius:28px;background:linear-gradient(105deg,#f3f6ff,#cfdbf7);color:#14213c;font-size:13px;font-weight:800;box-shadow:0 10px 28px rgba(9,18,40,.28);transition:transform .2s,box-shadow .2s}
+#class-orbit .orbit-enter:hover{transform:translateY(-2px);box-shadow:0 14px 35px rgba(9,18,40,.38)}
+#class-orbit .orbit-enter span{margin-right:8px;font:700 17px Arial,sans-serif}
+#class-orbit .orbit-hint{grid-column:1/-1;color:#8193b5;font-size:11px}
+@media(max-width:700px){
+  #class-orbit .orbit-header{top:20px;left:18px;right:18px;gap:8px}
+  #class-orbit .orbit-heading h1{font-size:26px;margin-top:10px}
+  #class-orbit .orbit-heading p{max-width:215px;font-size:11px}
+  #class-orbit .orbit-counter{padding:9px 10px;gap:7px;font-size:10px}
+  #class-orbit .orbit-counter strong{font-size:11px}
+  #class-orbit .orbit-stage{inset:18% 0 25%;perspective:950px}
+  #class-orbit .orbit-card{width:min(72vw,330px);height:clamp(175px,25vh,220px);padding:19px;border-radius:20px}
+  #class-orbit .orbit-card-title{font-size:39px}
+  #class-orbit .orbit-card-mark{width:33px;height:33px;border-radius:10px}
+  #class-orbit .orbit-ring{width:105vw;height:34vw}
+  #class-orbit .orbit-ring-b{width:80vw;height:27vw}
+  #class-orbit .orbit-footer{left:18px;right:18px;bottom:19px;grid-template-columns:1fr auto;gap:5px 10px}
+  #class-orbit .orbit-class-name{font-size:39px}
+  #class-orbit .orbit-controls{gap:6px}
+  #class-orbit .orbit-arrow{width:41px;height:41px}
+  #class-orbit .orbit-enter{height:43px;min-width:116px;padding:0 12px;font-size:11px}
+  #class-orbit .orbit-hint{font-size:10px}
+}
+@media(max-width:390px){
+  #class-orbit .orbit-heading p{max-width:185px}
+  #class-orbit .orbit-counter{flex-direction:column;align-items:flex-start}
+  #class-orbit .orbit-card{width:76vw}
+  #class-orbit .orbit-footer{grid-template-columns:1fr}
+  #class-orbit .orbit-controls{justify-self:end}
+}
+@media(prefers-reduced-motion:reduce){
+  #class-orbit .orbit-stars i{animation:none}
+  #class-orbit .orbit-card,#class-orbit .orbit-arrow,#class-orbit .orbit-enter{transition:none}
+}
 </style></head><body>
 <header class="top"><div class="brand"><div class="logo">ن</div><div><h1>نمره‌یار</h1><p>مدیریت نمرات پایه هشتم · مدرسه هدف برتر</p></div></div><div id="userbar" class="hidden"><span id="username"></span> <button class="btn ghost" id="class-switch" type="button" hidden>تغییر کلاس</button> <button class="btn ghost" id="logout">خروج</button></div></header>
 <main class="wrap">
 <section id="loginbox" class="login"><h2>ورود به نمره‌یار</h2><p class="muted">نوع حساب خود را انتخاب کنید.</p><div class="toolbar" style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:18px 0"><button type="button" class="btn" id="staff-choice">ورود مدیر / معلم</button><button type="button" class="btn ghost" id="student-choice">ورود دانش‌آموز</button></div><form id="loginform" class="hidden"><div class="field"><label>ایمیل</label><input id="email" type="email" required autocomplete="username"></div><div class="field"><label for="password">رمز عبور</label><div class="password-wrap"><input id="password" type="password" required autocomplete="current-password"><button class="password-toggle" id="toggle-password" type="button" aria-label="نمایش رمز عبور" aria-pressed="false" title="نمایش رمز عبور">◉</button></div></div><div id="loginerror" class="error"></div><button class="btn full">ورود امن</button><button type="button" class="btn ghost full" id="back-choice" style="margin-top:8px">بازگشت</button></form><form id="studentloginform" class="hidden"><div class="field"><label for="student-code">کد پنج‌رقمی دانش‌آموزی</label><input id="student-code" inputmode="numeric" autocomplete="off" maxlength="5" pattern="[0-9۰-۹٠-٩]{5}" placeholder="مثلاً ۱۲۳۴۵" required></div><div id="studentloginerror" class="error"></div><button class="btn full">ورود به پنل دانش‌آموز</button><button type="button" class="btn ghost full" id="back-student" style="margin-top:8px">بازگشت</button><p class="muted">کد ورود همان کد پنج‌رقمی اختصاص‌یافته هنگام ثبت دانش‌آموز است.</p></form></section>
+
 <section id="class-orbit" class="class-orbit hidden" aria-label="انتخاب کلاس">
-<div class="orbit-top"><div><div class="orbit-kicker">NOMREYAR · CLASS SPACE</div><h1>کلاس موردنظرت را انتخاب کن</h1><p>برای جابه‌جایی از اسکرول، فلش‌ها یا کارت‌ها استفاده کن.</p></div><div class="orbit-count" id="orbit-count">۰۱ / ۰۴</div></div>
-<div class="orbit-stage" id="orbit-stage"><canvas id="orbit-canvas" aria-label="مارپیچ سه‌بعدی کلاس‌ها"></canvas><div class="orbit-fallback" id="orbit-fallback">
-<button class="orbit-fallback-card" data-class-name="خیام" style="--accent:#7895ff"><span>CLASS 01</span><strong>خیام</strong><small>ورود به کلاس ↗</small></button>
-<button class="orbit-fallback-card" data-class-name="حافظ" style="--accent:#36c7c0"><span>CLASS 02</span><strong>حافظ</strong><small>ورود به کلاس ↗</small></button>
-<button class="orbit-fallback-card" data-class-name="فردوسی" style="--accent:#a78bfa"><span>CLASS 03</span><strong>فردوسی</strong><small>ورود به کلاس ↗</small></button>
-<button class="orbit-fallback-card" data-class-name="مولانا" style="--accent:#f0b45d"><span>CLASS 04</span><strong>مولانا</strong><small>ورود به کلاس ↗</small></button>
-</div><div class="orbit-vignette"></div></div>
-<div class="orbit-bottom"><div><div class="orbit-number" id="orbit-number">01 / 04</div><div class="orbit-class-name" id="orbit-class-name">خیام</div><div class="orbit-hint">برای ورود، کارت کلاس را انتخاب کن</div></div><div class="orbit-controls"><button type="button" id="orbit-prev" aria-label="کلاس قبلی">←</button><button type="button" id="orbit-next" aria-label="کلاس بعدی">→</button><button type="button" id="orbit-enter" class="orbit-enter">ورود به کلاس <span>↗</span></button></div></div>
+  <div class="orbit-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <header class="orbit-header">
+    <div class="orbit-heading">
+      <div class="orbit-kicker"><span class="orbit-kicker-mark">N</span> NOMREYAR <span class="orbit-kicker-dot">/</span> CLASS SPACE</div>
+      <h1>فضای کلاس‌ها</h1>
+      <p>یک کلاس را از مدار انتخاب کن و وارد شو.</p>
+    </div>
+    <div class="orbit-counter"><span>کلاس‌ها</span><strong id="orbit-count">۰۱ / ۰۴</strong></div>
+  </header>
+  <div class="orbit-stage" id="orbit-stage" aria-label="مدار سه‌بعدی کلاس‌ها">
+    <div class="orbit-nebula orbit-nebula-a" aria-hidden="true"></div>
+    <div class="orbit-nebula orbit-nebula-b" aria-hidden="true"></div>
+    <div class="orbit-ring orbit-ring-a" aria-hidden="true"></div>
+    <div class="orbit-ring orbit-ring-b" aria-hidden="true"></div>
+    <div class="orbit-world" id="orbit-world">
+      <div class="orbit-cards" id="orbit-cards"></div>
+      <div class="orbit-core" aria-hidden="true"><span></span></div>
+    </div>
+    <div class="orbit-stage-shade" aria-hidden="true"></div>
+  </div>
+  <footer class="orbit-footer">
+    <div class="orbit-selection">
+      <div class="orbit-selection-label"><span class="orbit-live-dot"></span> کلاس انتخاب‌شده</div>
+      <div class="orbit-class-name" id="orbit-class-name">خیام</div>
+      <div class="orbit-number" id="orbit-number">۰۱ از ۰۴</div>
+    </div>
+    <div class="orbit-controls">
+      <button type="button" id="orbit-prev" class="orbit-arrow" aria-label="کلاس قبلی">‹</button>
+      <button type="button" id="orbit-next" class="orbit-arrow" aria-label="کلاس بعدی">›</button>
+      <button type="button" id="orbit-enter" class="orbit-enter">ورود به کلاس <span>↗</span></button>
+    </div>
+    <div class="orbit-hint">برای جابه‌جایی، کارت‌ها را لمس کن یا از فلش‌ها استفاده کن.</div>
+  </footer>
 </section>
 <section id="app" class="hidden"><div class="class-context"><span>کلاس فعال: <strong id="active-class-name">—</strong></span><button type="button" id="class-switch-inline" class="btn ghost small">انتخاب کلاس دیگر</button></div><div class="notice">شما در فضای کلاس انتخاب‌شده هستید؛ فهرست دانش‌آموزان، نمره‌ها، آزمون‌ها و میانگین‌ها به همین کلاس محدود شده‌اند.</div>
 
@@ -610,85 +713,115 @@ function updateClassStats(){
   if(grades)grades.textContent=state.grades.length;
   if(classes)classes.textContent=state.selectedClass?"۱":state.classes.length;
 }
+
 let classOrbit={initialized:false,active:0,show:null};
 function initClassOrbit(){
   if(classOrbit.initialized){classOrbit.show?.();return;}
-  const root=$("#class-orbit"),stage=$("#orbit-stage"),canvas=$("#orbit-canvas"),fallback=$("#orbit-fallback");
-  if(!root||!stage||!canvas||!fallback)return;
-  classOrbit.initialized=true;
-
-  const names=state.classes?.length?state.classes:["خیام","حافظ","فردوسی","مولانا"];
-  const colors=["#7895ff","#36c7c0","#a78bfa","#f0b45d"];
+  const root=$("#class-orbit"),stage=$("#orbit-stage"),world=$("#orbit-world"),cardsHost=$("#orbit-cards");
+  if(!root||!stage||!world||!cardsHost)return;
+  const stored=(state.classes||[]).filter(Boolean).map(String);
+  const preferred=["خیام","فردوسی","حافظ","مولانا"];
+  const names=stored.length?preferred.filter(name=>stored.includes(name)).concat(stored.filter(name=>!preferred.includes(name))):preferred.slice();
+  const colors=["#6687ef","#25aaa9","#9574e6","#d39b45"];
   const count=names.length;
-  const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches||false;
+  if(!count)return;
+  const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let active=Math.max(0,names.indexOf(state.selectedClass));
-  let display=reduced?active:-5.5,spin=0,last=0,raf=0;
-  let renderer=null,scene=null,camera=null,resizeObserver=null,disposed=false,hovered=-1;
-  let paint=()=>{},resize=()=>{},wheelLock=0;
-  const $id=id=>document.getElementById(id);
-  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-  const smoothstep=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);};
-  const rig=()=>{
-    const tall=stage.clientWidth/Math.max(1,stage.clientHeight)<.85;
-    return tall
-      ?{axisX:.65,axisY:-.75,r:2.45,step:.82,dz:1.4,z0:-6.4,tilt:.95,theta:1.95,fov:64}
-      :{axisX:1.6,axisY:-.45,r:2.8,step:.8,dz:1.35,z0:-5.4,tilt:.86,theta:2.75,fov:50};
-  };
-  const setCaption=()=>{
-    if($id("orbit-count"))$id("orbit-count").textContent=(active+1).toLocaleString("fa-IR")+" / "+count.toLocaleString("fa-IR");
-    if($id("orbit-number"))$id("orbit-number").textContent=String(active+1).padStart(2,"0")+" / "+String(count).padStart(2,"0");
-    if($id("orbit-class-name"))$id("orbit-class-name").textContent=names[active]||"کلاس";
-  };
+  let frame=0,wheelLock=0,pointerX=0,pointerY=0,targetX=0,targetY=0,touchStart=null;
+  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+  const fa=n=>Number(n).toLocaleString("fa-IR");
+  cardsHost.innerHTML=names.map((name,index)=>{
+    const number=String(index+1).padStart(2,"0");
+    return '<button type="button" class="orbit-card" data-class-index="'+index+'" aria-pressed="false" aria-label="انتخاب کلاس '+esc(name)+'" style="--card-accent:'+colors[index%colors.length]+'">'+
+      '<span class="orbit-card-top"><span class="orbit-card-tag">NOMREYAR · CLASS '+number+'</span><span class="orbit-card-mark">'+number+'</span></span>'+
+      '<strong class="orbit-card-title">'+esc(name)+'</strong>'+
+      '<span class="orbit-card-bottom"><span>ورود به فضای کلاس</span><b>↗</b></span>'+
+      '</button>';
+  }).join("");
+  const cards=[...cardsHost.querySelectorAll(".orbit-card")];
 
-  /* CSS 3D helix is displayed immediately and remains as a reliable fallback. */
-  const paintFallback=()=>{
-    const cards=[...fallback.querySelectorAll("[data-class-index]")];
-    const w=Math.max(280,stage.clientWidth||window.innerWidth);
-    const h=Math.max(240,stage.clientHeight||window.innerHeight);
-    const cfg=rig(),tall=w/h<.85;
-    const px=Math.min(tall?58:86,w*(tall?.15:.075));
-    const py=Math.min(tall?58:76,h*(tall?.09:.10));
+  function updateCaption(){
+    const counter=$("#orbit-count"),number=$("#orbit-number"),name=$("#orbit-class-name");
+    if(counter)counter.textContent=fa(active+1)+" / "+fa(count);
+    if(number)number.textContent=fa(active+1)+" از "+fa(count);
+    if(name)name.textContent=names[active]||"کلاس";
     cards.forEach((card,index)=>{
-      let slot=((index-display)%count+count)%count;
-      if(slot>count/2)slot-=count;
-      const angle=cfg.theta-slot*cfg.step+spin;
-      const x=(cfg.axisX+cfg.r*Math.cos(angle))*px;
-      const y=-(cfg.axisY+cfg.r*Math.sin(angle))*py;
-      const depth=-slot*(tall?54:72);
-      const scale=slot<0?.84:1/(1+Math.max(0,slot)*.15);
-      const opacity=slot<0?.28:Math.max(.18,1-smoothstep(1.5,4.5,slot)*.78);
-      const turnY=-Math.sin(angle)*20;
-      const turnX=5+Math.cos(angle)*3;
-      card.style.transform="translate(-50%,-50%) translate3d("+x+"px,"+y+"px,"+depth+"px) rotateY("+turnY+"deg) rotateX("+turnX+"deg) scale("+scale+")";
-      card.style.zIndex=String(40-Math.round(slot*5));
-      card.style.opacity=String(opacity);
-      card.style.filter=slot===0?"saturate(1.18)":"saturate(.78)";
-      card.style.pointerEvents=opacity<.08?"none":"auto";
+      const selected=index===active;
+      card.classList.toggle("is-active",selected);
+      card.setAttribute("aria-pressed",String(selected));
     });
-  };
+  }
 
-  const choose=index=>{
+  function paint(now){
+    const w=Math.max(280,stage.clientWidth||window.innerWidth);
+    const mobile=w<700;
+    const rx=Math.min(w*(mobile?.43:.37),mobile?235:520);
+    const rz=mobile?142:230;
+    const pitch=mobile?27:38;
+    const drift=reduced?0:Math.sin(now*.00042)*1.8;
+    cards.forEach((card,index)=>{
+      let slot=(index-active+count)%count;
+      if(slot>count/2)slot-=count;
+      const angle=slot*(360/count)+drift;
+      const rad=angle*Math.PI/180;
+      const depth=Math.cos(rad);
+      const x=Math.sin(rad)*rx;
+      const z=depth*rz;
+      const y=(-slot*pitch)-(Math.sin(rad)*10)+(reduced?0:Math.sin(now*.00065+index)*4);
+      const yaw=-Math.sin(rad)*20;
+      const scale=index===active?1.035:(.83+((depth+1)/2)*.15);
+      const opacity=.24+((depth+1)/2)*.76;
+      card.style.transform="translate(-50%,-50%) translate3d("+x.toFixed(2)+"px,"+y.toFixed(2)+"px,"+z.toFixed(2)+"px) rotateY("+yaw.toFixed(2)+"deg) scale("+scale.toFixed(3)+")";
+      card.style.opacity=String(opacity);
+      card.style.zIndex=String(30+Math.round(z));
+      card.style.filter=index===active?"saturate(1.12) brightness(1.06)":"saturate(.82) brightness(.9)";
+      card.style.pointerEvents=opacity<.3?"none":"auto";
+    });
+    pointerX+=(targetX-pointerX)*.055;
+    pointerY+=(targetY-pointerY)*.055;
+    world.style.transform="rotateX("+(pointerY*3.2).toFixed(2)+"deg) rotateY("+(pointerX*4.5).toFixed(2)+"deg)";
+  }
+
+  function choose(index){
     active=(index+count)%count;
     classOrbit.active=active;
-    setCaption();
-    if(!renderer)paintFallback();
-  };
-  const enter=()=>{
+    updateCaption();
+    paint(performance.now());
+  }
+
+  function enter(){
     state.selectedClass=names[active];
-    filterClassData();updateClassStats();
-    if($id("active-class-name"))$id("active-class-name").textContent=state.selectedClass;
-    root.classList.add("hidden");$("#app").classList.remove("hidden");
+    filterClassData();
+    updateClassStats();
+    const activeName=$("#active-class-name");
+    if(activeName)activeName.textContent=state.selectedClass;
+    root.classList.add("hidden");
+    $("#app").classList.remove("hidden");
     state.tab="students";
     document.querySelectorAll("#nav button").forEach(button=>button.classList.toggle("active",button.dataset.tab==="students"));
     render();
-  };
-  const show=()=>{
-    $("#app").classList.add("hidden");root.classList.remove("hidden");
-    active=Math.max(0,names.indexOf(state.selectedClass));
-    display=active;classOrbit.active=active;setCaption();
-    if(renderer&&scene&&camera){resize();paint();}
-    else{stage.classList.add("is-fallback");canvas.style.display="none";fallback.style.display="block";paintFallback();startFallbackLoop();}
-  };
+  }
+
+  function startLoop(){
+    if(frame||reduced||root.classList.contains("hidden"))return;
+    const tick=now=>{
+      if(root.classList.contains("hidden")){frame=0;return;}
+      frame=requestAnimationFrame(tick);
+      if(!document.hidden)paint(now);
+    };
+    frame=requestAnimationFrame(tick);
+  }
+
+  function show(){
+    $("#app").classList.add("hidden");
+    root.classList.remove("hidden");
+    const saved=names.indexOf(state.selectedClass);
+    active=saved>=0?saved:0;
+    classOrbit.active=active;
+    updateCaption();
+    paint(performance.now());
+    startLoop();
+  }
   classOrbit.show=show;
 
   $("#orbit-prev").onclick=()=>choose(active-1);
@@ -696,14 +829,37 @@ function initClassOrbit(){
   $("#orbit-enter").onclick=enter;
   $("#class-switch").onclick=show;
   $("#class-switch-inline").onclick=show;
+  cardsHost.addEventListener("click",event=>{
+    const card=event.target.closest("[data-class-index]");
+    if(card)choose(Number(card.dataset.classIndex));
+  });
 
-  fallback.innerHTML=names.map((name,index)=>'<button type="button" class="orbit-fallback-card" data-class-index="'+index+'" style="--accent:'+colors[index%colors.length]+'"><span>CLASS '+String(index+1).padStart(2,"0")+'</span><strong>'+esc(name)+'</strong><small>ورود به کلاس ↗</small></button>').join("");
-  if(!stage.querySelector(".orbit-css-core")){const core=document.createElement("div");core.className="orbit-css-core";stage.appendChild(core);}
-  fallback.onclick=event=>{
-    const button=event.target.closest("[data-class-index]");
-    if(button){choose(Number(button.dataset.classIndex));enter();}
-  };
-  setCaption();
+  root.addEventListener("wheel",event=>{
+    if(root.classList.contains("hidden"))return;
+    const delta=Math.abs(event.deltaY)>Math.abs(event.deltaX)?event.deltaY:event.deltaX;
+    if(Math.abs(delta)<12)return;
+    event.preventDefault();
+    const now=performance.now();
+    if(now-wheelLock<260)return;
+    wheelLock=now;
+    choose(active+(delta>0?1:-1));
+  },{passive:false});
+
+  stage.addEventListener("pointermove",event=>{
+    if(event.pointerType!=="mouse")return;
+    const rect=stage.getBoundingClientRect();
+    targetX=clamp(((event.clientX-rect.left)/rect.width-.5)*2,-1,1);
+    targetY=clamp(((event.clientY-rect.top)/rect.height-.5)*2,-1,1);
+  });
+  stage.addEventListener("pointerleave",()=>{targetX=0;targetY=0;});
+  stage.addEventListener("pointerdown",event=>{touchStart={x:event.clientX,y:event.clientY,id:event.pointerId};});
+  stage.addEventListener("pointerup",event=>{
+    if(!touchStart||touchStart.id!==event.pointerId)return;
+    const dx=event.clientX-touchStart.x,dy=event.clientY-touchStart.y;
+    touchStart=null;
+    if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy))choose(active+(dx<0?1:-1));
+  });
+  stage.addEventListener("pointercancel",()=>{touchStart=null;});
 
   const onKey=event=>{
     if(root.classList.contains("hidden"))return;
@@ -711,205 +867,18 @@ function initClassOrbit(){
     else if(["ArrowLeft","ArrowUp","PageUp"].includes(event.key)){event.preventDefault();choose(active-1);}
     else if(event.key==="Home"){event.preventDefault();choose(0);}
     else if(event.key==="End"){event.preventDefault();choose(count-1);}
-    else if(event.key==="Enter"||event.key===" "){event.preventDefault();enter();}
+    else if(event.key==="Enter"||event.key===" "){
+      if(document.activeElement===root||document.activeElement===stage){event.preventDefault();enter();}
+    }
   };
   window.addEventListener("keydown",onKey);
-  root.addEventListener("wheel",event=>{
-    if(root.classList.contains("hidden"))return;
-    if(Math.abs(event.deltaY)+Math.abs(event.deltaX)<8)return;
-    event.preventDefault();
-    const now=performance.now();if(now-wheelLock<220)return;wheelLock=now;
-    choose(active+(event.deltaY+event.deltaX>0?1:-1));
-  },{passive:false});
-
-  let touchStart=null;
-  stage.addEventListener("touchstart",event=>{const t=event.touches[0];touchStart={x:t.clientX,y:t.clientY};},{passive:true});
-  stage.addEventListener("touchend",event=>{
-    if(!touchStart)return;
-    const t=event.changedTouches[0],dx=t.clientX-touchStart.x,dy=t.clientY-touchStart.y;touchStart=null;
-    if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy))choose(active+(dx<0?1:-1));
-  },{passive:true});
-
-  function startFallbackLoop(){
-    if(raf||disposed||root.classList.contains("hidden"))return;
-    last=performance.now();
-    const tick=now=>{
-      if(disposed||root.classList.contains("hidden")){raf=0;return;}
-      raf=requestAnimationFrame(tick);
-      if(document.hidden)return;
-      const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;
-      display+=(active-display)*(1-Math.exp(-(reduced?40:6)*dt));
-      if(!reduced)spin+=dt*.03;
-      paintFallback();
-    };
-    raf=requestAnimationFrame(tick);
-  }
-
-  const fallbackMode=error=>{
-    if(disposed)return;
-    console.warn("Nomreyar 3D selector: using CSS 3D helix",error);
-    if(raf)cancelAnimationFrame(raf);raf=0;
-    try{renderer?.dispose();}catch{}
-    renderer=null;scene=null;camera=null;
-    canvas.style.display="none";fallback.style.display="block";
-    stage.classList.add("is-fallback");paintFallback();startFallbackLoop();
-  };
-
-  const loadThree=async()=>{
-    const urls=[
-      "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-      "https://unpkg.com/three@0.170.0/build/three.module.js",
-      "https://esm.sh/three@0.170.0"
-    ];
-    let timer;
-    try{
-      return await Promise.race([
-        Promise.any(urls.map(url=>import(url))),
-        new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error("Three.js CDN timeout")),9000);})
-      ]);
-    }finally{clearTimeout(timer);}
-  };
-
-  const boot=async()=>{
-    try{
-      const THREE=await loadThree();
-      if(disposed||!root.isConnected)return;
-      renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:"high-performance"});
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.75));
-      renderer.setClearColor(0x0d0809,1);
-      renderer.outputColorSpace=THREE.SRGBColorSpace;
-      scene=new THREE.Scene();
-      camera=new THREE.PerspectiveCamera(50,1,.05,120);
-      camera.position.set(0,0,0);camera.lookAt(0,0,-1);
-      scene.add(new THREE.AmbientLight(0xffffff,1.35));
-      const keyLight=new THREE.PointLight(0xffc7b5,85,40);
-      const fillLight=new THREE.PointLight(0x7895ff,55,34);
-      scene.add(keyLight,fillLight);
-
-      const cards=[];
-      const makeTexture=(name,index)=>{
-        const art=document.createElement("canvas");art.width=1024;art.height=640;
-        const ctx=art.getContext("2d");
-        const gradient=ctx.createLinearGradient(0,0,1024,640);
-        gradient.addColorStop(0,colors[index%colors.length]);gradient.addColorStop(1,"#11182b");
-        ctx.fillStyle=gradient;ctx.fillRect(0,0,1024,640);
-        ctx.globalAlpha=.16;ctx.strokeStyle="#fff";ctx.lineWidth=2;
-        for(let i=0;i<8;i++){ctx.beginPath();ctx.arc(830,120,70+i*43,0,Math.PI*2);ctx.stroke();}
-        ctx.globalAlpha=1;ctx.fillStyle="rgba(5,9,20,.25)";ctx.fillRect(0,0,1024,640);
-        ctx.direction="rtl";ctx.textAlign="right";
-        ctx.fillStyle="rgba(255,255,255,.72)";ctx.font="600 32px Tahoma,sans-serif";
-        ctx.fillText("نمره‌یار · مدیریت کلاس",950,88);
-        ctx.fillStyle="#fff";ctx.font="800 116px Tahoma,sans-serif";ctx.fillText(name,950,355);
-        ctx.font="600 34px Tahoma,sans-serif";ctx.fillStyle="rgba(255,255,255,.84)";
-        ctx.fillText("ورود به فضای کلاس",950,430);
-        ctx.direction="ltr";ctx.textAlign="left";ctx.font="700 30px Arial,sans-serif";
-        ctx.fillText("CLASS "+String(index+1).padStart(2,"0"),64,570);
-        ctx.strokeStyle="rgba(255,255,255,.48)";ctx.lineWidth=3;ctx.strokeRect(28,28,968,584);
-        const texture=new THREE.CanvasTexture(art);
-        texture.colorSpace=THREE.SRGBColorSpace;
-        texture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
-        return texture;
-      };
-
-      names.forEach((name,index)=>{
-        const geometry=new THREE.PlaneGeometry(2.5,1.5625,40,1);
-        const material=new THREE.MeshBasicMaterial({map:makeTexture(name,index),side:THREE.DoubleSide,transparent:true,depthWrite:false});
-        const card=new THREE.Mesh(geometry,material);
-        card.userData.index=index;
-        card.userData.basePositions=new Float32Array(geometry.attributes.position.array);
-        scene.add(card);cards.push(card);
-      });
-      const core=new THREE.Mesh(new THREE.SphereGeometry(.11,20,20),new THREE.MeshBasicMaterial({color:0xffe6dc}));
-      const halo=new THREE.Mesh(new THREE.SphereGeometry(.42,24,24),new THREE.MeshBasicMaterial({color:0xff744e,transparent:true,opacity:.2}));
-      const ring=new THREE.Mesh(new THREE.TorusGeometry(.8,.012,8,90),new THREE.MeshBasicMaterial({color:0xffa17f,transparent:true,opacity:.3}));
-      scene.add(core,halo,ring);
-
-      resize=()=>{
-        if(!renderer||!camera)return;
-        const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight);
-        renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=rig().fov;camera.updateProjectionMatrix();
-      };
-      resizeObserver=window.ResizeObserver?new ResizeObserver(resize):null;
-      resizeObserver?.observe(stage);window.addEventListener("resize",resize);resize();
-
-      const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2(2,2);
-      const look=new THREE.Vector2(),lookTarget=new THREE.Vector2();
-      const pick=event=>{
-        const rect=canvas.getBoundingClientRect();
-        pointer.set((event.clientX-rect.left)/Math.max(1,rect.width)*2-1,-((event.clientY-rect.top)/Math.max(1,rect.height)*2-1));
-        raycaster.setFromCamera(pointer,camera);
-        const hit=raycaster.intersectObjects(cards,false)[0];
-        return hit?.object?.userData?.index??-1;
-      };
-      canvas.addEventListener("pointermove",event=>{
-        const rect=canvas.getBoundingClientRect();
-        lookTarget.set(((event.clientX-rect.left)/Math.max(1,rect.width)-.5)*2,-((event.clientY-rect.top)/Math.max(1,rect.height)-.5)*2);
-        hovered=pick(event);canvas.style.cursor=hovered>=0?"pointer":"grab";
-      });
-      canvas.addEventListener("pointerleave",()=>{hovered=-1;lookTarget.set(0,0);});
-      canvas.addEventListener("click",event=>{const hit=pick(event);if(hit>=0){choose(hit);enter();}});
-      canvas.addEventListener("webglcontextlost",event=>{event.preventDefault();fallbackMode(new Error("WebGL context lost"));});
-
-      const place=()=>{
-        const cfg=rig();
-        cards.forEach((card,index)=>{
-          let slot=((index-display)%count+count)%count;
-          if(slot>count/2)slot-=count;
-          const angle=cfg.theta-slot*cfg.step+spin;
-          const z=cfg.z0-slot*cfg.dz;
-          const isHover=hovered===index?1:0;
-          card.position.set(cfg.axisX+cfg.r*Math.cos(angle),cfg.axisY+cfg.r*Math.sin(angle),z);
-          card.position.x+=(cfg.axisX-card.position.x)*.32*isHover;
-          card.position.y+=(cfg.axisY-card.position.y)*.32*isHover;
-          card.position.z+=.3*isHover;
-          const normal=new THREE.Vector3(-Math.cos(angle),-Math.sin(angle),cfg.tilt*(1+isHover*.35)).normalize();
-          const up=new THREE.Vector3(0,1,0).addScaledVector(normal,-normal.y).normalize();
-          const right=up.clone().cross(normal).normalize();
-          card.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(right,up,normal));
-          card.scale.setScalar((index===active?1.06:.92)*(isHover?1.035:1));
-          const back=smoothstep(1.5,11,slot);
-          const front=smoothstep(-.95,-.25,slot)*(1-back*.9)*(1-smoothstep(9.5,11.3,slot));
-          card.material.opacity=front;card.visible=front>.002;card.renderOrder=10-slot;
-          const curve=.42*(1-isHover*.25);
-          const attr=card.geometry.attributes.position,base=card.userData.basePositions;
-          for(let v=0;v<attr.count;v++){
-            const x=base[v*3],y=base[v*3+1];
-            attr.setXYZ(v,Math.sin(x*curve)/curve,y,(1-Math.cos(x*curve))/curve);
-          }
-          attr.needsUpdate=true;card.geometry.computeVertexNormals();
-        });
-        core.position.set(cfg.axisX,cfg.axisY,cfg.z0-cfg.dz*(count+7));
-        halo.position.copy(core.position);ring.position.copy(core.position);ring.rotation.set(1.1,0,spin*.25);
-        keyLight.position.set(cfg.axisX-2,cfg.axisY+3,cfg.z0-2);
-        fillLight.position.set(cfg.axisX+4,cfg.axisY-2,cfg.z0-7);
-      };
-      paint=()=>{if(!renderer||!scene||!camera)return;place();renderer.render(scene,camera);};
-      place();renderer.render(scene,camera);
-      if(raf)cancelAnimationFrame(raf);raf=0;
-      fallback.style.display="none";canvas.style.display="block";stage.classList.remove("is-fallback");
-      last=performance.now();
-      const animate=now=>{
-        if(disposed||root.classList.contains("hidden")){raf=0;return;}
-        raf=requestAnimationFrame(animate);
-        if(document.hidden)return;
-        const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;
-        display+=(active-display)*(1-Math.exp(-(reduced?40:6)*dt));
-        if(!reduced)spin+=dt*.03;
-        look.lerp(lookTarget,1-Math.exp(-3*dt));
-        camera.rotation.x=reduced?0:look.y*.035;
-        camera.rotation.y=reduced?0:-look.x*.05;
-        paint();
-      };
-      raf=requestAnimationFrame(animate);
-    }catch(error){fallbackMode(error);}
-  };
-
-  /* Never show the old 2×2 placeholder grid, even during CDN loading. */
-  stage.classList.add("is-fallback");
-  canvas.style.display="none";fallback.style.display="block";
-  paintFallback();startFallbackLoop();boot();
-  classOrbit.active=active;
+  window.addEventListener("resize",()=>paint(performance.now()),{passive:true});
+  updateCaption();
+  paint(performance.now());
+  classOrbit.initialized=true;
+  startLoop();
 }
+
 
 function render(){
   const titles={students:"مدیریت دانش‌آموزان",grades:"ثبت و مدیریت نمرات",exams:"آزمون‌ها",analytics:"میانگین‌گیر و نمودار",report:"کارنامه‌ساز",teachers:"مدیریت معلمان",classes:"کلاس‌ها و درس‌ها",ai:"هوش مصنوعی آنالیزور"};
