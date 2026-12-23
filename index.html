@@ -2,34 +2,1216 @@
 <html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101a32"><title>نمره‌یار | مدیریت نمرات پایه هشتم</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
-:root{font-family:Vazirmatn,Tahoma,sans-serif;color:#172033;background:#f3f6fc}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer;border:0}.top{background:#101a32;color:white;padding:20px max(20px,calc((100% - 1160px)/2));display:flex;justify-content:space-between;align-items:center}.brand{display:flex;gap:12px;align-items:center}.logo{background:#6b8cff;border-radius:14px;padding:10px 15px;font-size:22px}.brand h1{font-size:19px;margin:0}.brand p{font-size:12px;color:#aebbd4;margin:3px 0}.wrap{max-width:1160px;margin:26px auto;padding:0 18px}.login{max-width:420px;margin:65px auto;background:white;padding:28px;border-radius:20px;box-shadow:0 12px 40px #172b4d12}.field{display:grid;gap:7px;margin:14px 0}.field label,.muted{font-size:13px;color:#718096}.field input,.field select{width:100%;padding:12px;border:1px solid #dbe3f0;border-radius:10px;background:white}.btn{padding:11px 17px;border-radius:10px;background:#496ff0;color:white;font-weight:700}.btn.ghost{background:#edf1f7;color:#334155}.full{width:100%}.error{color:#bd3434;font-size:13px;min-height:20px}.hidden{display:none!important}.notice{padding:12px;background:#fff8e7;color:#7d5a12;border:1px solid #f5e3b2;border-radius:12px;font-size:13px;margin-bottom:16px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:18px}.stat,.panel,.side{background:white;border:1px solid #e8edf5;border-radius:16px;padding:17px}.stat small{color:#718096}.stat strong{display:block;font-size:24px;margin-top:6px}.layout{display:grid;grid-template-columns:210px 1fr;gap:17px}.nav{display:grid;gap:5px}.nav button{text-align:right;padding:12px;border-radius:9px;background:transparent;color:#526078}.nav button.active{background:#edf2ff;color:#3157c9;font-weight:700}.headrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px}.headrow h2{font-size:20px;margin:0}.toolbar,.filters{display:flex;gap:8px;flex-wrap:wrap}.filters{margin-bottom:12px}.filters select{padding:10px;border:1px solid #dbe3f0;border-radius:10px;background:white}.tablewrap{overflow:auto;background:white;border:1px solid #e8edf5;border-radius:14px}table{width:100%;border-collapse:collapse;min-width:580px}th,td{text-align:right;padding:12px;border-bottom:1px solid #edf1f6;font-size:13px}th{background:#f8faff;color:#526078}.empty{text-align:center;padding:28px;color:#8491a5}.pill{display:inline-block;padding:5px 10px;border-radius:20px;background:#edf2ff;color:#3157c9;font-size:12px}.modalback{position:fixed;inset:0;background:#0b173b80;display:grid;place-items:center;padding:15px;z-index:5}.modal{background:white;border-radius:17px;padding:22px;width:min(520px,100%);max-height:90vh;overflow:auto}.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:17px}
+:root{font-family:Vazirmatn,Tahoma,sans-serif;color:#172033;background:#f3f6fc}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer;border:0}.top{background:#101a32;color:white;padding:20px max(20px,calc((100% - 1160px)/2));display:flex;justify-content:space-between;align-items:center}.brand{display:flex;gap:12px;align-items:center}.logo{background:#6b8cff;border-radius:14px;padding:10px 15px;font-size:22px}.brand h1{font-size:19px;margin:0}.brand p{font-size:12px;color:#aebbd4;margin:3px 0}.wrap{max-width:1160px;margin:26px auto;padding:0 18px}.login{max-width:420px;margin:65px auto;background:white;padding:28px;border-radius:20px;box-shadow:0 12px 40px #172b4d12}.field{display:grid;gap:7px;margin:14px 0}.field label,.muted{font-size:13px;color:#718096}.field input,.field select{width:100%;padding:12px;border:1px solid #dbe3f0;border-radius:10px;background:white}.password-wrap{position:relative;direction:ltr}.password-wrap input{padding-left:48px}.password-toggle{position:absolute;left:7px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:8px;background:#edf1f7;color:#334155;display:grid;place-items:center;font-size:17px}.password-toggle:focus-visible{outline:2px solid #496ff0;outline-offset:2px}.btn{padding:11px 17px;border-radius:10px;background:#496ff0;color:white;font-weight:700}.btn.ghost{background:#edf1f7;color:#334155}.full{width:100%}.error{color:#bd3434;font-size:13px;min-height:20px}.hidden{display:none!important}.notice{padding:12px;background:#fff8e7;color:#7d5a12;border:1px solid #f5e3b2;border-radius:12px;font-size:13px;margin-bottom:16px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:18px}.stat,.panel,.side{background:white;border:1px solid #e8edf5;border-radius:16px;padding:17px}.stat small{color:#718096}.stat strong{display:block;font-size:24px;margin-top:6px}.layout{display:grid;grid-template-columns:210px 1fr;gap:17px}.nav{display:grid;gap:5px}.nav button{text-align:right;padding:12px;border-radius:9px;background:transparent;color:#526078}.nav button.active{background:#edf2ff;color:#3157c9;font-weight:700}.headrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px}.headrow h2{font-size:20px;margin:0}.toolbar,.filters{display:flex;gap:8px;flex-wrap:wrap}.filters{margin-bottom:12px}.filters select{padding:10px;border:1px solid #dbe3f0;border-radius:10px;background:white}.tablewrap{overflow:auto;background:white;border:1px solid #e8edf5;border-radius:14px}table{width:100%;border-collapse:collapse;min-width:580px}th,td{text-align:right;padding:12px;border-bottom:1px solid #edf1f6;font-size:13px}th{background:#f8faff;color:#526078}.empty{text-align:center;padding:28px;color:#8491a5}.pill{display:inline-block;padding:5px 10px;border-radius:20px;background:#edf2ff;color:#3157c9;font-size:12px}.modalback{position:fixed;inset:0;background:#0b173b80;display:grid;place-items:center;padding:15px;z-index:5}.modal{background:white;border-radius:17px;padding:22px;width:min(520px,100%);max-height:90vh;overflow:auto}.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:17px}
 @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap}.top{padding:16px}.headrow{align-items:flex-start;flex-direction:column}}
+
+.toast{position:fixed;bottom:20px;left:20px;z-index:20;background:#17345d;color:white;padding:12px 18px;border-radius:12px;box-shadow:0 8px 30px #10204033;opacity:0;transform:translateY(10px);pointer-events:none;transition:.2s;max-width:min(90vw,520px)}.toast.show{opacity:1;transform:translateY(0)}.toast[data-type="error"]{background:#9f2929}.btn:disabled{opacity:.6;cursor:wait}.btn.small{padding:6px 9px;font-size:12px}.btn.danger{background:#b83232;color:white}.filters input,.filters select{padding:10px;border:1px solid #dbe3f0;border-radius:10px;background:white;min-width:150px}.barrow{margin:16px 0}.barrow>div:first-child{display:flex;justify-content:space-between;gap:12px;font-size:13px;margin-bottom:6px}.bartrack{height:12px;border-radius:20px;background:#edf1f7;overflow:hidden}.barfill{height:100%;background:#496ff0;border-radius:20px}.modal .field input:focus,.modal .field select:focus,.filters input:focus,.filters select:focus{outline:2px solid #9bb1ff;border-color:#496ff0}.modal select[multiple]{min-height:110px}.modal .field input[type=number]{direction:ltr;text-align:right}@media(max-width:760px){.filters{display:grid;grid-template-columns:1fr}.filters input,.filters select{width:100%}.stats{gap:8px}.stat strong{font-size:19px}.modal{padding:17px}.tablewrap table{min-width:720px}.toast{left:10px;right:10px;bottom:10px;max-width:none}}
+.line-panel{margin:14px 0}.line-panel h3{margin:0 0 10px}.line-scroll{overflow-x:auto}.line-scroll svg{display:block;width:100%;min-width:440px;height:auto}
+/* Mobile layout: keep the dashboard and navigation full-width and laptop-like */
+@media(max-width:760px){
+  html,body{width:100%;max-width:100%;overflow-x:hidden}
+  .wrap{width:100%;max-width:none;margin:16px auto;padding:0 12px}
+  #app,.layout,.layout>div,.side,.nav{width:100%;min-width:0;max-width:100%}
+  .layout{display:flex;flex-direction:column;gap:12px}
+  .side{padding:10px}
+  .nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;overflow:visible}
+  .nav button{white-space:normal;text-align:center;min-height:44px;padding:10px 7px;line-height:1.4}
+  .layout>div{min-width:0}
+  #page{width:100%;min-width:0}
+  .headrow{width:100%}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat,.panel{min-width:0}
+  .top{width:100%;padding:12px}
+  .brand h1{font-size:17px}
+  .brand p{font-size:11px}
+}
+@media(max-width:420px){
+  .nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nav button{font-size:12px}
+  .stats{gap:7px}
+  .stat{padding:12px}
+}
+.class-context{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;margin-bottom:14px;background:#eaf0ff;border:1px solid #dce5ff;border-radius:13px;color:#29447f;font-size:13px}
+.class-orbit{position:fixed;inset:0;z-index:30;overflow:hidden;color:#f5f7ff;background:radial-gradient(ellipse at 68% 48%,#172b50 0%,#0b1429 42%,#070d1b 100%);font-family:Vazirmatn,Tahoma,sans-serif}
+.class-orbit:before,.class-orbit:after{content:'';position:absolute;pointer-events:none;border:1px solid rgba(151,177,255,.11);border-radius:50%;width:70vw;height:70vw;left:45%;top:48%;transform:translate(-50%,-50%);box-shadow:0 0 90px rgba(76,112,214,.08),inset 0 0 90px rgba(76,112,214,.05)}.class-orbit:after{width:48vw;height:48vw;border-color:rgba(151,177,255,.08)}
+.orbit-top,.orbit-bottom{position:absolute;left:clamp(20px,5vw,72px);right:clamp(20px,5vw,72px);z-index:2;display:flex;justify-content:space-between;align-items:flex-start;gap:20px}.orbit-top{top:clamp(22px,4vh,44px)}
+.orbit-kicker{font:700 11px/1.5 Arial,sans-serif;letter-spacing:.24em;color:#8da9ed;margin-bottom:10px}.orbit-top h1{font-size:clamp(24px,3vw,42px);line-height:1.25;margin:0;font-weight:800;letter-spacing:-.04em}.orbit-top p{font-size:13px;color:#aab8d5;margin:8px 0 0}
+.orbit-count{font:600 13px/1 Arial,sans-serif;color:#aab8d5;border:1px solid rgba(255,255,255,.16);padding:11px 14px;border-radius:30px;background:rgba(255,255,255,.04);direction:ltr}.orbit-stage{position:absolute;inset:12% 0 8%;z-index:1}#orbit-canvas{display:block;width:100%;height:100%;outline:0}
+.orbit-vignette{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(7,13,27,.34),transparent 40%,rgba(7,13,27,.16)),linear-gradient(0deg,#080f20 0%,transparent 25%,transparent 78%,#0b1429 100%)}
+.orbit-bottom{bottom:clamp(24px,5vh,54px);align-items:flex-end}.orbit-number{font:700 12px Arial,sans-serif;letter-spacing:.16em;color:#90a9e8;direction:ltr}.orbit-class-name{font-size:clamp(40px,6.8vw,82px);font-weight:800;line-height:1.12;letter-spacing:-.045em;margin-top:3px;text-shadow:0 5px 35px rgba(0,0,0,.4)}.orbit-hint{font-size:12px;color:#9eacc9;margin-top:8px}
+.orbit-controls{display:flex;gap:9px;align-items:center}.orbit-controls button{height:48px;min-width:48px;border-radius:50%;border:1px solid rgba(255,255,255,.17);background:rgba(255,255,255,.07);color:#fff;font-size:19px;backdrop-filter:blur(12px);transition:transform .2s,background .2s}.orbit-controls button:hover{transform:translateY(-2px);background:rgba(255,255,255,.15)}.orbit-controls .orbit-enter{border-radius:30px;min-width:170px;padding:0 20px;background:#eef3ff;color:#14213c;font-size:13px;font-weight:800}.orbit-enter span{font-size:17px;margin-right:8px}
+.orbit-fallback{display:grid;position:absolute;inset:0;z-index:2;grid-template-columns:repeat(2,minmax(0,1fr));align-content:center;gap:14px;padding:24px}.orbit-fallback-card{min-height:145px;border-radius:20px;text-align:right;padding:18px;color:white;background:linear-gradient(135deg,var(--accent),#182849);box-shadow:0 15px 40px #0005;border:1px solid #ffffff44;display:flex;flex-direction:column;justify-content:space-between}.orbit-fallback-card span{font:700 10px Arial;letter-spacing:.16em;opacity:.8}.orbit-fallback-card strong{font-size:27px}.orbit-fallback-card small{font-size:12px;opacity:.85}
+.orbit-stage.is-fallback #orbit-canvas{display:none}.orbit-stage.is-fallback .orbit-fallback{display:grid}
+@media(max-width:700px){.orbit-top,.orbit-bottom{left:20px;right:20px}.orbit-top{top:22px}.orbit-top p{max-width:230px;line-height:1.8}.orbit-stage{inset:20% 0 19%}.orbit-bottom{bottom:24px;align-items:flex-start;flex-direction:column}.orbit-class-name{font-size:48px}.orbit-controls{width:100%}.orbit-controls .orbit-enter{margin-right:auto;min-width:145px}.orbit-fallback{padding:10px;gap:9px}.orbit-fallback-card{min-height:120px;padding:12px}.orbit-fallback-card strong{font-size:22px}.class-context{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.orbit-controls button{transition:none}}
+/* Real 3D CSS fallback: remains dimensional even when WebGL/CDN is unavailable */
+.orbit-stage.is-fallback{perspective:1200px;transform-style:preserve-3d}
+.orbit-stage.is-fallback .orbit-fallback{display:block!important;position:absolute;inset:0;padding:0;perspective:1200px;transform-style:preserve-3d;overflow:visible}
+.orbit-stage.is-fallback .orbit-fallback-card{position:absolute;left:50%;top:50%;width:min(48vw,560px);height:clamp(150px,25vh,230px);min-height:0;padding:22px 26px;border-radius:22px;transform-style:preserve-3d;backface-visibility:hidden;transition:transform .55s cubic-bezier(.2,.75,.2,1),opacity .45s,filter .45s;box-shadow:0 28px 65px #0008,inset 0 1px #ffffff55;border:1px solid #ffffff55;cursor:pointer}
+.orbit-stage.is-fallback .orbit-fallback-card strong{font-size:clamp(30px,4vw,48px)}
+.orbit-stage.is-fallback .orbit-fallback-card small{font-size:13px}
+@media(max-width:700px){.orbit-stage.is-fallback .orbit-fallback-card{width:min(78vw,430px);height:clamp(125px,21vh,175px);padding:16px;border-radius:18px}.orbit-stage.is-fallback .orbit-fallback-card strong{font-size:30px}}
+@media(prefers-reduced-motion:reduce){.orbit-stage.is-fallback .orbit-fallback-card{transition:none}}
+
+:root{color:#eaf0ff;background:#080f20;color-scheme:dark}body{background:radial-gradient(ellipse at 70% 0%,#14274a 0%,#080f20 52%,#070c18 100%);color:#eaf0ff;min-height:100vh}.top{background:rgba(7,14,29,.86);border-bottom:1px solid rgba(148,173,235,.16);backdrop-filter:blur(18px);box-shadow:0 12px 40px #0003}.wrap{max-width:1320px}.login,.stat,.panel,.side,.modal,.tablewrap{background:linear-gradient(145deg,rgba(21,37,67,.94),rgba(12,23,43,.96));border:1px solid rgba(145,171,231,.18);color:#edf3ff;box-shadow:0 16px 42px rgba(0,0,0,.2)}.muted,.field label,.stat small{color:#a7b7d5}.field input,.field select,.filters input,.filters select,.field textarea{background:#0b1730;color:#edf3ff;border:1px solid #34496f}.field input:focus,.field select:focus,.filters input:focus,.filters select:focus,.field textarea:focus{outline:2px solid #6c91ff;border-color:#6c91ff}.nav button{color:#a9bad8}.nav button.active,.nav button:hover{background:linear-gradient(100deg,rgba(92,128,231,.28),rgba(56,193,195,.12));color:#fff;border:1px solid rgba(125,158,255,.2)}.nav-group{border-top:1px solid rgba(145,171,231,.16);padding-top:10px;margin-top:8px}.nav-group-title{font-size:11px;color:#7f9bd4;padding:5px 12px;letter-spacing:.08em}.btn{background:linear-gradient(110deg,#5b7df0,#397fbd);box-shadow:0 7px 20px #315acb30}.btn.ghost{background:rgba(146,169,215,.12);color:#e3ebff;border:1px solid rgba(150,174,230,.2);box-shadow:none}.btn.danger{background:#a83d55}th{background:#172a4a;color:#c5d5f5}td{border-bottom:1px solid rgba(150,174,230,.12);color:#e4ecff}.class-context{background:rgba(76,111,205,.14);border-color:rgba(122,153,242,.24);color:#d9e5ff}.notice{background:rgba(192,147,58,.12);border-color:rgba(229,183,91,.25);color:#f3d89e}.pill{background:rgba(94,131,227,.2);color:#cbd9ff}.empty{color:#9eafd0}.modalback{background:rgba(2,7,18,.78);backdrop-filter:blur(10px)}.ai-panel{position:relative;overflow:hidden}.ai-panel:before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:#557dff18;filter:blur(28px);top:-140px;left:-80px;pointer-events:none}.ai-head{display:flex;justify-content:space-between;align-items:center;gap:15px}.ai-kicker{font:700 10px Arial;letter-spacing:.22em;color:#82a2ff}.ai-head h3{font-size:23px;margin:8px 0}.ai-orb{width:64px;height:64px;display:grid;place-items:center;border-radius:50%;font:800 21px Arial;color:#eaf1ff;background:radial-gradient(circle at 30% 25%,#8ac9ff,#526de0 50%,#263b78);box-shadow:0 0 35px #587cfb66,inset 0 0 14px #fff5}.ai-result{margin-top:18px}.ai-answer{background:rgba(5,13,28,.55);border:1px solid rgba(137,164,235,.2);border-radius:14px;padding:18px;color:#e8efff;line-height:2.1;white-space:normal}
+@media(max-width:760px){.nav-group{min-width:100%}.ai-head h3{font-size:19px}}
+
+/* Mobile-first hardening */
+html{ -webkit-text-size-adjust:100%;text-size-adjust:100%; }
+img,canvas,svg,video{max-width:100%}
+button,input,select,textarea{max-width:100%;min-width:0}
+@media(max-width:760px){
+  body{overflow-x:hidden}
+  .top{gap:10px;align-items:center;flex-wrap:wrap;padding:12px}
+  #userbar{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap;max-width:100%;font-size:12px}
+  #userbar.hidden{display:none}
+  #userbar .btn{padding:8px 10px;font-size:12px}
+  .wrap{padding:0 10px;margin:12px auto}
+  .login{width:100%;max-width:100%;margin:24px auto;padding:18px}
+  .layout{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+  .side{padding:10px;min-width:0}
+  .nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;overflow:visible}
+  .nav button{width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;text-align:center;padding:10px 6px;min-height:44px;font-size:12px;line-height:1.55}
+  .nav-group{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;min-width:0;margin:3px 0 0;padding-top:8px}
+  .nav-group-title{grid-column:1/-1}
+  .nav-group button{min-width:0}
+  .headrow{display:flex;flex-direction:column;align-items:stretch;gap:9px;margin:8px 0 12px}
+  .headrow h2{font-size:18px}
+  .toolbar{width:100%;flex-wrap:wrap}
+  .toolbar .btn{flex:1 1 auto}
+  .panel,.stat,.side{padding:13px;border-radius:13px}
+  .field{min-width:0}
+  .field input,.field select,.field textarea,.filters input,.filters select{width:100%;min-width:0;font-size:16px}
+  .filters{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+  .tablewrap{width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+  .tablewrap table{width:max-content;min-width:680px}
+  .line-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+  .line-scroll svg{min-width:420px}
+  .modalback{padding:8px;align-items:end}
+  .modal{width:100%;max-width:100%;max-height:88vh;max-height:88dvh;overflow:auto;padding:15px;border-radius:16px 16px 10px 10px}
+  .actions{position:sticky;bottom:-15px;background:inherit;padding:10px 0 2px;flex-wrap:wrap}
+  .actions .btn{flex:1 1 120px}
+  .class-context{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:10px 12px}
+  .class-context .btn{align-self:flex-start}
+  .ai-head{align-items:flex-start}
+  .ai-orb{width:48px;height:48px;flex:0 0 48px}
+  .ai-answer{padding:12px;overflow-wrap:anywhere}
+  .toast{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));max-width:none}
+  .orbit-top,.orbit-bottom{left:12px;right:12px}
+  .orbit-controls{flex-wrap:wrap}
+}
+@media(max-width:420px){
+  .brand{gap:8px}
+  .brand h1{font-size:16px}
+  .brand p{font-size:10px}
+  .logo{padding:8px 11px;font-size:19px}
+  .nav button{font-size:11px;padding:9px 4px}
+  .btn{padding:10px 12px;font-size:13px}
+  .modalback{padding:6px}
+  .modal{padding:12px}
+  .actions{justify-content:stretch}
+}
+
+
+/* Three-dimensional helix for startup and WebGL fallback */
+.orbit-stage{perspective:1250px;transform-style:preserve-3d}
+.orbit-stage.is-fallback #orbit-canvas{display:none!important}
+.orbit-stage.is-fallback .orbit-fallback{display:block!important;position:absolute;inset:0;z-index:2;padding:0;overflow:visible;perspective:1250px;transform-style:preserve-3d}
+.orbit-stage.is-fallback .orbit-vignette{z-index:1}
+.orbit-stage.is-fallback .orbit-fallback-card{position:absolute;left:50%;top:50%;width:clamp(240px,27vw,420px);height:clamp(150px,24vh,225px);min-height:0;padding:20px 24px;border-radius:22px;border:1px solid rgba(255,255,255,.55);box-shadow:0 28px 75px rgba(0,0,0,.62),inset 0 1px rgba(255,255,255,.32);backface-visibility:hidden;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.22,1,.36,1),opacity .5s,filter .5s;will-change:transform,opacity}
+.orbit-stage.is-fallback .orbit-fallback-card strong{font-size:clamp(30px,3.8vw,48px)}
+.orbit-stage.is-fallback .orbit-fallback-card span{font-size:11px;letter-spacing:.18em}
+.orbit-stage.is-fallback .orbit-fallback-card small{font-size:13px}
+@media(max-width:700px){
+ .orbit-stage.is-fallback .orbit-fallback-card{width:min(78vw,360px);height:clamp(125px,20vh,175px);padding:15px;border-radius:18px}
+ .orbit-stage.is-fallback .orbit-fallback-card strong{font-size:30px}
+ .orbit-stage.is-fallback .orbit-fallback-card small{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.orbit-stage.is-fallback .orbit-fallback-card{transition:none}}
+
+
+
+/* ===== NOMREYAR 3D CLASS SPACE — rebuilt ===== */
+#class-orbit.class-orbit{
+  position:fixed;inset:0;z-index:30;isolation:isolate;overflow:hidden;
+  color:#f3f6ff;background:
+    radial-gradient(ellipse at 50% 48%,rgba(35,67,125,.42) 0%,rgba(13,25,51,.24) 38%,transparent 68%),
+    radial-gradient(ellipse at 18% 8%,rgba(53,91,173,.22),transparent 42%),
+    linear-gradient(145deg,#080f20 0%,#0b1530 52%,#070c19 100%);
+  font-family:Vazirmatn,Tahoma,sans-serif;
+}
+#class-orbit *{box-sizing:border-box}
+#class-orbit:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(139,166,224,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(139,166,224,.035) 1px,transparent 1px);background-size:54px 54px;mask-image:radial-gradient(ellipse at center,#000 10%,transparent 82%)}
+#class-orbit .orbit-stars{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+#class-orbit .orbit-stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#c9dcff;box-shadow:0 0 12px 2px #8fb5ff;opacity:.5;animation:nomreyarStar 5s ease-in-out infinite alternate}
+#class-orbit .orbit-stars i:nth-child(1){top:17%;left:13%;animation-delay:-1s}
+#class-orbit .orbit-stars i:nth-child(2){top:28%;left:82%;animation-delay:-3s}
+#class-orbit .orbit-stars i:nth-child(3){top:72%;left:19%;animation-delay:-2s}
+#class-orbit .orbit-stars i:nth-child(4){top:78%;left:77%;animation-delay:-4s}
+#class-orbit .orbit-stars i:nth-child(5){top:48%;left:8%;animation-delay:-.5s}
+#class-orbit .orbit-stars i:nth-child(6){top:12%;left:61%;animation-delay:-2.5s}
+#class-orbit .orbit-stars i:nth-child(7){top:61%;left:91%;animation-delay:-1.5s}
+#class-orbit .orbit-stars i:nth-child(8){top:89%;left:46%;animation-delay:-3.5s}
+#class-orbit .orbit-stars i:nth-child(9){top:37%;left:45%;animation-delay:-4.5s}
+@keyframes nomreyarStar{from{transform:scale(.7);opacity:.2}to{transform:scale(1.45);opacity:.8}}
+#class-orbit .orbit-header{position:absolute;z-index:5;top:clamp(22px,4vh,44px);left:clamp(20px,5vw,76px);right:clamp(20px,5vw,76px);display:flex;align-items:flex-start;justify-content:space-between;gap:20px;direction:rtl}
+#class-orbit .orbit-kicker{display:flex;align-items:center;gap:9px;color:#91a9e3;font:700 10px/1.5 Arial,sans-serif;letter-spacing:.2em}
+#class-orbit .orbit-kicker-mark{display:grid;place-items:center;width:25px;height:25px;border:1px solid rgba(146,177,255,.48);border-radius:8px;color:#dce7ff;font:800 13px Vazirmatn,Tahoma,sans-serif;letter-spacing:0;background:linear-gradient(145deg,rgba(111,145,230,.3),rgba(66,201,194,.12))}
+#class-orbit .orbit-kicker-dot{opacity:.5}
+#class-orbit .orbit-heading h1{margin:13px 0 4px;color:#f8faff;font-size:clamp(25px,3vw,39px);line-height:1.35;font-weight:800;letter-spacing:-.04em}
+#class-orbit .orbit-heading p{margin:0;color:#9eafd1;font-size:13px;line-height:1.8}
+#class-orbit .orbit-counter{display:flex;align-items:center;gap:12px;padding:11px 15px;border:1px solid rgba(151,180,239,.2);border-radius:15px;background:rgba(20,37,70,.46);box-shadow:inset 0 1px rgba(255,255,255,.05);backdrop-filter:blur(14px);color:#9eafd1;font-size:12px}
+#class-orbit .orbit-counter strong{color:#eaf1ff;font:700 13px Arial,sans-serif;direction:ltr;letter-spacing:.12em}
+#class-orbit .orbit-stage{position:absolute;z-index:1;inset:17% 0 20%;perspective:1450px;perspective-origin:50% 46%;transform-style:preserve-3d;overflow:hidden;touch-action:pan-y}
+#class-orbit .orbit-world{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+#class-orbit .orbit-cards{position:absolute;inset:0;transform-style:preserve-3d}
+#class-orbit .orbit-card{
+  position:absolute;left:50%;top:50%;width:clamp(260px,31vw,430px);height:clamp(190px,29vh,255px);
+  display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;padding:25px 27px;
+  color:#fff;text-align:right;direction:rtl;border:1px solid rgba(224,235,255,.36);border-radius:25px;
+  background:radial-gradient(circle at 16% 12%,rgba(255,255,255,.23),transparent 34%),linear-gradient(138deg,var(--card-accent),#172541 88%);
+  box-shadow:0 32px 85px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.26),inset 0 -18px 38px rgba(0,0,0,.18);
+  transform-style:preserve-3d;backface-visibility:hidden;will-change:transform,opacity,filter;
+  cursor:pointer;outline:none;overflow:hidden;transition:border-color .35s,box-shadow .35s,filter .35s;
+}
+#class-orbit .orbit-card:before{content:"";position:absolute;inset:12px;border:1px solid rgba(255,255,255,.13);border-radius:17px;pointer-events:none}
+#class-orbit .orbit-card:after{content:"";position:absolute;width:230px;height:230px;left:-88px;bottom:-142px;border:1px solid rgba(255,255,255,.17);border-radius:50%;box-shadow:0 0 0 20px rgba(255,255,255,.025),0 0 0 42px rgba(255,255,255,.02);pointer-events:none}
+#class-orbit .orbit-card-top,#class-orbit .orbit-card-bottom{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#class-orbit .orbit-card-tag{font:700 10px Arial,sans-serif;letter-spacing:.18em;color:rgba(255,255,255,.82);direction:ltr}
+#class-orbit .orbit-card-mark{display:grid;place-items:center;width:39px;height:39px;border:1px solid rgba(255,255,255,.34);border-radius:13px;background:rgba(255,255,255,.12);font:700 13px Arial,sans-serif;direction:ltr;color:#fff}
+#class-orbit .orbit-card-title{position:relative;z-index:1;margin:0;font-size:clamp(38px,5.2vw,59px);line-height:1.25;font-weight:900;letter-spacing:-.045em;text-shadow:0 5px 22px rgba(0,0,0,.22)}
+#class-orbit .orbit-card-bottom{color:rgba(255,255,255,.78);font-size:12px}
+#class-orbit .orbit-card-bottom b{font:700 17px Arial,sans-serif}
+#class-orbit .orbit-card.is-active{border-color:rgba(255,255,255,.78);box-shadow:0 36px 95px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.14),0 0 48px rgba(107,145,239,.18),inset 0 1px rgba(255,255,255,.35)}
+#class-orbit .orbit-card:focus-visible{outline:3px solid #fff;outline-offset:5px}
+#class-orbit .orbit-core{position:absolute;left:50%;top:50%;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 0 16px 7px rgba(133,182,255,.8),0 0 80px 38px rgba(75,126,255,.2);transform:translate(-50%,-50%) translateZ(-300px);pointer-events:none}
+#class-orbit .orbit-core span{position:absolute;inset:-25px;border:1px solid rgba(155,191,255,.28);border-radius:50%;transform:scaleX(1.9) rotate(-23deg)}
+#class-orbit .orbit-ring{position:absolute;left:50%;top:52%;width:min(74vw,930px);height:min(23vw,255px);border:1px solid rgba(123,163,246,.16);border-radius:50%;transform:translate(-50%,-50%) rotateX(68deg) rotateZ(-13deg);box-shadow:0 0 45px rgba(86,135,238,.08),inset 0 0 35px rgba(86,135,238,.06);pointer-events:none}
+#class-orbit .orbit-ring-b{width:min(57vw,700px);height:min(18vw,195px);border-color:rgba(76,209,204,.12);transform:translate(-50%,-50%) rotateX(72deg) rotateZ(18deg)}
+#class-orbit .orbit-nebula{position:absolute;width:360px;height:360px;border-radius:50%;filter:blur(65px);opacity:.17;pointer-events:none}
+#class-orbit .orbit-nebula-a{left:15%;top:24%;background:#496ff0}
+#class-orbit .orbit-nebula-b{right:14%;bottom:16%;background:#22c9bd}
+#class-orbit .orbit-stage-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(7,13,27,.35),transparent 28%,transparent 72%,rgba(7,13,27,.32)),linear-gradient(0deg,#080f20 0%,transparent 22%,transparent 79%,#0b1429 100%)}
+#class-orbit .orbit-footer{position:absolute;z-index:5;left:clamp(20px,5vw,76px);right:clamp(20px,5vw,76px);bottom:clamp(22px,4vh,42px);display:grid;grid-template-columns:1fr auto;align-items:end;gap:7px 22px;direction:rtl}
+#class-orbit .orbit-selection-label{display:flex;align-items:center;gap:8px;color:#9fb0d1;font-size:12px}
+#class-orbit .orbit-live-dot{width:7px;height:7px;border-radius:50%;background:#4de0be;box-shadow:0 0 12px #4de0be}
+#class-orbit .orbit-class-name{margin:3px 0 0;color:#f7f9ff;font-size:clamp(38px,5vw,60px);font-weight:900;line-height:1.22;letter-spacing:-.04em;text-shadow:0 4px 30px rgba(0,0,0,.25)}
+#class-orbit .orbit-number{margin-top:5px;color:#8298c2;font:700 10px Arial,sans-serif;letter-spacing:.18em;direction:ltr}
+#class-orbit .orbit-controls{display:flex;align-items:center;gap:9px}
+#class-orbit .orbit-arrow{display:grid;place-items:center;width:47px;height:47px;border:1px solid rgba(158,183,238,.26);border-radius:50%;background:rgba(24,43,78,.55);color:#edf3ff;font:400 27px/1 Arial,sans-serif;backdrop-filter:blur(12px);transition:transform .2s,background .2s,border-color .2s}
+#class-orbit .orbit-arrow:hover{transform:translateY(-2px);background:rgba(66,100,170,.42);border-color:rgba(190,211,255,.55)}
+#class-orbit .orbit-enter{height:48px;min-width:170px;padding:0 20px;border:1px solid rgba(255,255,255,.65);border-radius:28px;background:linear-gradient(105deg,#f3f6ff,#cfdbf7);color:#14213c;font-size:13px;font-weight:800;box-shadow:0 10px 28px rgba(9,18,40,.28);transition:transform .2s,box-shadow .2s}
+#class-orbit .orbit-enter:hover{transform:translateY(-2px);box-shadow:0 14px 35px rgba(9,18,40,.38)}
+#class-orbit .orbit-enter span{margin-right:8px;font:700 17px Arial,sans-serif}
+#class-orbit .orbit-hint{grid-column:1/-1;color:#8193b5;font-size:11px}
+@media(max-width:700px){
+  #class-orbit .orbit-header{top:20px;left:18px;right:18px;gap:8px}
+  #class-orbit .orbit-heading h1{font-size:26px;margin-top:10px}
+  #class-orbit .orbit-heading p{max-width:215px;font-size:11px}
+  #class-orbit .orbit-counter{padding:9px 10px;gap:7px;font-size:10px}
+  #class-orbit .orbit-counter strong{font-size:11px}
+  #class-orbit .orbit-stage{inset:18% 0 25%;perspective:950px}
+  #class-orbit .orbit-card{width:min(72vw,330px);height:clamp(175px,25vh,220px);padding:19px;border-radius:20px}
+  #class-orbit .orbit-card-title{font-size:39px}
+  #class-orbit .orbit-card-mark{width:33px;height:33px;border-radius:10px}
+  #class-orbit .orbit-ring{width:105vw;height:34vw}
+  #class-orbit .orbit-ring-b{width:80vw;height:27vw}
+  #class-orbit .orbit-footer{left:18px;right:18px;bottom:19px;grid-template-columns:1fr auto;gap:5px 10px}
+  #class-orbit .orbit-class-name{font-size:39px}
+  #class-orbit .orbit-controls{gap:6px}
+  #class-orbit .orbit-arrow{width:41px;height:41px}
+  #class-orbit .orbit-enter{height:43px;min-width:116px;padding:0 12px;font-size:11px}
+  #class-orbit .orbit-hint{font-size:10px}
+}
+@media(max-width:390px){
+  #class-orbit .orbit-heading p{max-width:185px}
+  #class-orbit .orbit-counter{flex-direction:column;align-items:flex-start}
+  #class-orbit .orbit-card{width:76vw}
+  #class-orbit .orbit-footer{grid-template-columns:1fr}
+  #class-orbit .orbit-controls{justify-self:end}
+}
+@media(prefers-reduced-motion:reduce){
+  #class-orbit .orbit-stars i{animation:none}
+  #class-orbit .orbit-card,#class-orbit .orbit-arrow,#class-orbit .orbit-enter{transition:none}
+}
+
+/* Mobile-first visibility and safe-area correction */
+#class-orbit.class-orbit{height:100vh;height:100dvh;min-height:520px;min-height:100svh;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+#class-orbit .orbit-stage{min-height:250px}
+#class-orbit .orbit-world,#class-orbit .orbit-cards{width:100%;height:100%}
+#class-orbit .orbit-card{appearance:none;-webkit-appearance:none;touch-action:pan-y}
+@media(max-width:700px){
+  #class-orbit.class-orbit{min-height:100svh;overflow:hidden}
+  #class-orbit .orbit-header{top:calc(env(safe-area-inset-top) + 15px);left:14px;right:14px;align-items:flex-start}
+  #class-orbit .orbit-heading{min-width:0}
+  #class-orbit .orbit-heading h1{font-size:clamp(22px,6vw,27px)}
+  #class-orbit .orbit-heading p{max-width:205px;font-size:10px}
+  #class-orbit .orbit-counter{flex-shrink:0}
+  #class-orbit .orbit-stage{inset:145px 0 145px;min-height:0;perspective:1000px;overflow:visible}
+  #class-orbit .orbit-card{width:min(74vw,310px);height:clamp(155px,23svh,205px);padding:17px}
+  #class-orbit .orbit-card-title{font-size:clamp(34px,10vw,43px)}
+  #class-orbit .orbit-card-tag{font-size:8px;letter-spacing:.1em}
+  #class-orbit .orbit-card-bottom{font-size:10px}
+  #class-orbit .orbit-ring{width:112vw;height:37vw}
+  #class-orbit .orbit-ring-b{width:88vw;height:29vw}
+  #class-orbit .orbit-footer{left:15px;right:15px;bottom:calc(env(safe-area-inset-bottom) + 14px);grid-template-columns:1fr auto;align-items:end;gap:7px}
+  #class-orbit .orbit-class-name{font-size:clamp(34px,10vw,43px)}
+  #class-orbit .orbit-controls{gap:6px}
+  #class-orbit .orbit-arrow{width:40px;height:40px;flex-shrink:0}
+  #class-orbit .orbit-enter{height:42px;min-width:112px;padding:0 10px;font-size:11px;white-space:nowrap}
+  #class-orbit .orbit-hint{font-size:9px;line-height:1.6}
+}
+@media(max-width:380px){
+  #class-orbit .orbit-header{left:11px;right:11px}
+  #class-orbit .orbit-heading p{max-width:165px}
+  #class-orbit .orbit-counter{padding:7px 8px;font-size:9px}
+  #class-orbit .orbit-stage{inset:140px 0 155px}
+  #class-orbit .orbit-card{width:78vw}
+  #class-orbit .orbit-footer{left:12px;right:12px;grid-template-columns:1fr}
+  #class-orbit .orbit-controls{justify-self:end}
+}
+@media(max-height:650px) and (max-width:700px){
+  #class-orbit .orbit-stage{inset:125px 0 130px}
+  #class-orbit .orbit-card{height:150px}
+  #class-orbit .orbit-class-name{font-size:32px}
+  #class-orbit .orbit-hint{display:none}
+}
+
+/* ===== Futuristic layer: WebGL helix canvas + ambient aurora ===== */
+#orbit-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;pointer-events:auto;border:0;background:transparent}
+.orbit-stage.is-fallback #orbit-canvas{display:none!important}
+.orbit-aurora{position:absolute;inset:-12%;z-index:0;pointer-events:none;overflow:hidden;filter:blur(70px);opacity:.5}
+.orbit-aurora i{position:absolute;display:block;width:46vmax;height:46vmax;border-radius:50%;mix-blend-mode:screen;animation:nomreyarAurora 26s ease-in-out infinite alternate}
+.orbit-aurora i:nth-child(1){left:-14%;top:-22%;background:radial-gradient(circle,#2b4f9e 0%,transparent 62%)}
+.orbit-aurora i:nth-child(2){right:-18%;bottom:-26%;background:radial-gradient(circle,#1a7f7a 0%,transparent 60%);animation-delay:-9s}
+.orbit-aurora i:nth-child(3){left:38%;bottom:-34%;background:radial-gradient(circle,#5b3fa8 0%,transparent 58%);animation-delay:-16s}
+@keyframes nomreyarAurora{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(5%,4%,0) scale(1.16)}}
+#class-orbit .orbit-world{position:absolute;inset:0;transform-style:preserve-3d;z-index:1}
+#class-orbit .orbit-cards{z-index:2}
+#class-orbit .orbit-fallback{z-index:2}
+.orbit-live-dot{animation:nomreyarPulse 2.4s ease-in-out infinite}
+@keyframes nomreyarPulse{0%,100%{box-shadow:0 0 6px #4de0be}50%{box-shadow:0 0 16px #4de0be,0 0 30px #4de0be55}}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+ radial-gradient(ellipse 60% 40% at 85% -5%,rgba(88,124,246,.14),transparent 60%),
+ radial-gradient(ellipse 50% 35% at 8% 105%,rgba(45,212,191,.10),transparent 60%),
+ radial-gradient(ellipse 40% 30% at 50% 50%,rgba(139,92,246,.06),transparent 65%)}
+.stat,.panel,.side{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.stat:hover,.panel:hover{border-color:rgba(145,190,255,.34);transition:border-color .3s,box-shadow .3s}
+.login{backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.btn{transition:transform .18s,box-shadow .18s,filter .18s}
+.btn:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(64,105,220,.35);filter:brightness(1.06)}
+.btn:not(:disabled):active{transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){
+  .orbit-aurora i,.orbit-live-dot{animation:none}
+  body::before{animation:none}
+  .btn{transition:none}
+}
+@media(max-width:700px){.orbit-aurora{filter:blur(46px);opacity:.42}}
+
 </style></head><body>
-<header class="top"><div class="brand"><div class="logo">ن</div><div><h1>نمره‌یار</h1><p>مدیریت نمرات پایه هشتم · متوسطه اول خیام</p></div></div><div id="userbar" class="hidden"><span id="username"></span> <button class="btn ghost" id="logout">خروج</button></div></header>
+<header class="top"><div class="brand"><div class="logo">ن</div><div><h1>نمره‌یار</h1><p>مدیریت نمرات پایه هشتم · مدرسه هدف برتر</p></div></div><div id="userbar" class="hidden"><span id="username"></span> <button class="btn ghost" id="class-switch" type="button" hidden>تغییر کلاس</button> <button class="btn ghost" id="logout">خروج</button></div></header>
 <main class="wrap">
-<section id="loginbox" class="login"><h2>ورود به سامانه</h2><p class="muted">ورود مدیر و معلمان مجاز</p><form id="loginform"><div class="field"><label>ایمیل</label><input id="email" type="email" required autocomplete="username"></div><div class="field"><label>رمز عبور</label><input id="password" type="password" required autocomplete="current-password"></div><div id="loginerror" class="error"></div><button class="btn full">ورود امن</button></form><p class="muted">حساب معلمان توسط مدیر تعریف می‌شود.</p></section>
-<section id="app" class="hidden"><div class="notice">نام دانش‌آموزان و نمره‌ها فقط توسط مدیر یا معلم مجاز ثبت می‌شوند. پیش از ثبت، کلاس و درس را بررسی کنید.</div>
-<div class="stats"><div class="stat"><small>دانش‌آموزان</small><strong id="s-students">—</strong></div><div class="stat"><small>نمره‌های ثبت‌شده</small><strong id="s-grades">—</strong></div><div class="stat"><small>کلاس‌های فعال</small><strong id="s-classes">۴</strong></div><div class="stat"><small>نقش حساب</small><strong id="s-role">—</strong></div></div>
-<div class="layout"><aside class="side"><nav class="nav" id="nav"><button data-tab="overview" class="active">نمای کلی</button><button data-tab="students">دانش‌آموزان</button><button data-tab="grades">ثبت و مشاهده نمرات</button><button data-tab="exams">آزمون‌ها</button><button data-tab="teachers" class="adminonly">مدیریت معلمان</button><button data-tab="classes">کلاس‌ها و درس‌ها</button></nav></aside><div><div class="headrow"><h2 id="page-title">نمای کلی</h2><div id="page-actions" class="toolbar"></div></div><div id="page"></div></div></div></section>
+<section id="loginbox" class="login"><h2>ورود به نمره‌یار</h2><p class="muted">نوع حساب خود را انتخاب کنید.</p><div class="toolbar" style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:18px 0"><button type="button" class="btn" id="staff-choice">ورود مدیر / معلم</button><button type="button" class="btn ghost" id="student-choice">ورود دانش‌آموز</button></div><form id="loginform" class="hidden"><div class="field"><label>ایمیل</label><input id="email" type="email" required autocomplete="username"></div><div class="field"><label for="password">رمز عبور</label><div class="password-wrap"><input id="password" type="password" required autocomplete="current-password"><button class="password-toggle" id="toggle-password" type="button" aria-label="نمایش رمز عبور" aria-pressed="false" title="نمایش رمز عبور">◉</button></div></div><div id="loginerror" class="error"></div><button class="btn full">ورود امن</button><button type="button" class="btn ghost full" id="back-choice" style="margin-top:8px">بازگشت</button></form><form id="studentloginform" class="hidden"><div class="field"><label for="student-code">کد پنج‌رقمی دانش‌آموزی</label><input id="student-code" inputmode="numeric" autocomplete="off" maxlength="5" pattern="[0-9۰-۹٠-٩]{5}" placeholder="مثلاً ۱۲۳۴۵" required></div><div id="studentloginerror" class="error"></div><button class="btn full">ورود به پنل دانش‌آموز</button><button type="button" class="btn ghost full" id="back-student" style="margin-top:8px">بازگشت</button><p class="muted">کد ورود همان کد پنج‌رقمی اختصاص‌یافته هنگام ثبت دانش‌آموز است.</p></form></section>
+
+<section id="class-orbit" class="class-orbit hidden" aria-label="انتخاب کلاس">
+  <div class="orbit-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="orbit-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <header class="orbit-header">
+    <div class="orbit-heading">
+      <div class="orbit-kicker"><span class="orbit-kicker-mark">N</span> NOMREYAR <span class="orbit-kicker-dot">/</span> CLASS SPACE</div>
+      <h1>فضای کلاس‌ها</h1>
+      <p>یک کلاس را از مدار انتخاب کن و وارد شو.</p>
+    </div>
+    <div class="orbit-counter"><span>کلاس‌ها</span><strong id="orbit-count">۰۱ / ۰۴</strong></div>
+  </header>
+  <div class="orbit-stage" id="orbit-stage" aria-label="مدار سه‌بعدی کلاس‌ها">
+    <div class="orbit-nebula orbit-nebula-a" aria-hidden="true"></div>
+    <div class="orbit-nebula orbit-nebula-b" aria-hidden="true"></div>
+    <div class="orbit-ring orbit-ring-a" aria-hidden="true"></div>
+    <div class="orbit-ring orbit-ring-b" aria-hidden="true"></div>
+    <div class="orbit-world" id="orbit-world">
+      <canvas id="orbit-canvas" aria-hidden="true"></canvas>
+      <div class="orbit-cards" id="orbit-cards"></div>
+      <div class="orbit-fallback" id="orbit-fallback" style="display:none" aria-label="کارت‌های انتخاب کلاس"></div>
+      <div class="orbit-core" aria-hidden="true"><span></span></div>
+    </div>
+    <div class="orbit-stage-shade" aria-hidden="true"></div>
+  </div>
+  <footer class="orbit-footer">
+    <div class="orbit-selection">
+      <div class="orbit-selection-label"><span class="orbit-live-dot"></span> کلاس انتخاب‌شده</div>
+      <div class="orbit-class-name" id="orbit-class-name">خیام</div>
+      <div class="orbit-number" id="orbit-number">۰۱ از ۰۴</div>
+    </div>
+    <div class="orbit-controls">
+      <button type="button" id="orbit-prev" class="orbit-arrow" aria-label="کلاس قبلی">‹</button>
+      <button type="button" id="orbit-next" class="orbit-arrow" aria-label="کلاس بعدی">›</button>
+      <button type="button" id="orbit-enter" class="orbit-enter">ورود به کلاس <span>↗</span></button>
+    </div>
+    <div class="orbit-hint">برای جابه‌جایی، کارت‌ها را لمس کن یا از فلش‌ها استفاده کن.</div>
+  </footer>
+</section>
+<section id="app" class="hidden"><div class="class-context"><span>کلاس فعال: <strong id="active-class-name">—</strong></span><button type="button" id="class-switch-inline" class="btn ghost small">انتخاب کلاس دیگر</button></div><div class="notice">شما در فضای کلاس انتخاب‌شده هستید؛ فهرست دانش‌آموزان، نمره‌ها، آزمون‌ها و میانگین‌ها به همین کلاس محدود شده‌اند.</div>
+
+<div class="layout"><aside class="side"><nav class="nav" id="nav"><button data-tab="students">دانش‌آموزان</button><button data-tab="grades">ثبت و مشاهده نمرات</button><button data-tab="exams">آزمون‌ها</button><button data-tab="analytics">میانگین‌گیر و نمودار</button><button data-tab="report">کارنامه‌ساز</button><button data-tab="classes">کلاس‌ها و درس‌ها</button><div class="nav-group adminonly"><div class="nav-group-title">مدیریت سامانه</div><button data-tab="teachers">مدیریت معلمان</button></div><button data-tab="ai">هوش مصنوعی آنالیزور</button></nav></aside><div><div class="headrow"><h2 id="page-title">نمای کلی</h2><div id="page-actions" class="toolbar"></div></div><div id="page"></div></div></div></section>
 </main><div id="modalroot"></div>
 <script>
-const $=s=>document.querySelector(s),state={user:null,tab:"overview",classes:["خیام","فردوسی","حافظ","مولانا"],subjects:[],students:[],grades:[]};
-const api=async(path,opts={})=>{const r=await fetch("/api/"+path,{...opts,headers:{"Content-Type":"application/json",...(opts.headers||{})},credentials:"same-origin"});const d=await r.json().catch(()=>({error:"پاسخ نامعتبر"}));if(!r.ok)throw Error(d.error||"خطا");return d};
+const $=s=>document.querySelector(s);
+const state={user:null,tab:"students",classes:[],subjects:[],students:[],grades:[],exams:[],onlineExams:[],teachers:[],studentDashboard:null,selectedClass:null,allStudents:[],allGrades:[],allExams:[],allOnlineExams:[]};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function modal(title,body,save){$("#modalroot").innerHTML='<div class="modalback"><div class="modal"><h3>'+title+'</h3>'+body+'<div class="actions"><button class="btn ghost" id="cancel">انصراف</button><button class="btn" id="save">ذخیره</button></div></div></div>';$("#cancel").onclick=()=>$("#modalroot").innerHTML="";$("#save").onclick=async()=>{try{await save();$("#modalroot").innerHTML="";await load();render()}catch(e){alert(e.message)}}}
-$("#loginform").onsubmit=async e=>{e.preventDefault();$("#loginerror").textContent="";try{state.user=(await api("login",{method:"POST",body:JSON.stringify({email:$("#email").value,password:$("#password").value})})).user;await start()}catch(e){$("#loginerror").textContent=e.message}};
-$("#logout").onclick=async()=>{await api("logout",{method:"POST"}).catch(()=>{});location.reload()};
-async function start(){$("#loginbox").classList.add("hidden");$("#app").classList.remove("hidden");$("#userbar").classList.remove("hidden");$("#username").textContent=state.user.name||state.user.email;$("#s-role").textContent=state.user.role==="admin"?"مدیر":"معلم";document.querySelectorAll(".adminonly").forEach(x=>x.classList.toggle("hidden",state.user.role!=="admin"));await load();render()}
-async function load(){const [c,s,st,g]=await Promise.all([api("classes"),api("subjects"),api("students"),api("grades")]);if(c.items?.length)state.classes=c.items.map(x=>x.name);state.subjects=s.items||[];state.students=st.items||[];state.grades=g.items||[];$("#s-students").textContent=state.students.length;$("#s-grades").textContent=state.grades.length;$("#s-classes").textContent=state.classes.length}
-$("#nav").onclick=e=>{const b=e.target.closest("button[data-tab]");if(!b)return;state.tab=b.dataset.tab;document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("active",x===b));render()};
-function sel(label,items){return '<div class="field"><label>'+label+'</label><select name="'+label+'" required><option value="">انتخاب کنید</option>'+items.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join("")+'</select></div>'}
-function table(head,rows){return '<div class="tablewrap"><table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join("")+'</tr></thead><tbody>'+(rows.length?rows.join(""):'<tr><td class="empty" colspan="'+head.length+'">هنوز اطلاعاتی ثبت نشده است.</td></tr>')+'</tbody></table></div>'}
-function render(){const t=state.tab,titles={overview:"نمای کلی",students:"مدیریت دانش‌آموزان",grades:"ثبت و مشاهده نمرات",exams:"آزمون‌ها",teachers:"مدیریت معلمان",classes:"کلاس‌ها و درس‌ها"};$("#page-title").textContent=titles[t];$("#page-actions").innerHTML="";
-if(t==="overview"){$("#page").innerHTML='<div class="panel"><h3>به نمره‌یار خوش آمدید</h3><p class="muted">از منوی کناری کلاس را انتخاب کنید، نام دانش‌آموزان را ثبت کنید و نمره‌ها را وارد کنید.</p>'+state.classes.map(x=>'<span class="pill">'+esc(x)+'</span> ').join("")+'<p class="muted">هیچ نام یا نمره فرضی ساخته نشده است.</p></div>';return}
-if(t==="students"){$("#page-actions").innerHTML=state.user.role==="admin"?'<button class="btn" id="addstudent">+ افزودن دانش‌آموز</button>':"";const rows=state.students.map(s=>'<tr><td>'+esc(s.name)+'</td><td>'+esc(s.className)+'</td><td>'+esc(s.code||"—")+'</td></tr>');$("#page").innerHTML=sel("فیلتر کلاس",state.classes)+table(["نام و نام خانوادگی","کلاس","کد دانش‌آموزی"],rows);$("#page select").onchange=e=>{$("#page tbody").innerHTML=state.students.filter(s=>!e.target.value||s.className===e.target.value).map(s=>'<tr><td>'+esc(s.name)+'</td><td>'+esc(s.className)+'</td><td>'+esc(s.code||"—")+'</td></tr>').join("")||'<tr><td colspan="3" class="empty">موردی یافت نشد.</td></tr>'};$("#addstudent")?.addEventListener("click",()=>modal("افزودن دانش‌آموز",'<div class="field"><label>نام</label><input name="first" required></div><div class="field"><label>نام خانوادگی</label><input name="last" required></div>'+sel("کلاس",state.classes)+'<div class="field"><label>کد دانش‌آموزی (اختیاری)</label><input name="code"></div>',async()=>{const m=$("#modalroot"),v=n=>m.querySelector('[name="'+n+'"]').value;await api("students",{method:"POST",body:JSON.stringify({firstName:v("first"),lastName:v("last"),className:v("کلاس"),code:v("code")})})}));return}
-if(t==="grades"){$("#page-actions").innerHTML=state.user.role==="admin"?'<button class="btn" id="addgrade">+ ثبت نمره</button>':"";const rows=state.grades.map(g=>'<tr><td>'+esc(g.studentName)+'</td><td>'+esc(g.className)+'</td><td>'+esc(g.subject)+'</td><td>'+esc(g.score)+'</td><td>'+esc(g.examName||"—")+'</td></tr>');$("#page").innerHTML='<div class="filters"><select id="gc"><option value="">همه کلاس‌ها</option>'+state.classes.map(x=>'<option>'+esc(x)+'</option>').join("")+'</select><select id="gs"><option value="">همه درس‌ها</option>'+state.subjects.map(x=>'<option>'+esc(x.name)+'</option>').join("")+'</select></div>'+table(["دانش‌آموز","کلاس","درس","نمره","آزمون"],rows);const filter=()=>{$("#page tbody").innerHTML=state.grades.filter(g=>(!$("#gc").value||g.className===$("#gc").value)&&(!$("#gs").value||g.subject===$("#gs").value)).map(g=>'<tr><td>'+esc(g.studentName)+'</td><td>'+esc(g.className)+'</td><td>'+esc(g.subject)+'</td><td>'+esc(g.score)+'</td><td>'+esc(g.examName||"—")+'</td></tr>').join("")||'<tr><td colspan="5" class="empty">نمره‌ای یافت نشد.</td></tr>'};$("#gc").onchange=filter;$("#gs").onchange=filter;$("#addgrade")?.addEventListener("click",()=>modal("ثبت نمره",sel("کلاس",state.classes)+sel("درس",state.subjects.map(x=>x.name))+sel("دانش‌آموز",state.students.map(x=>x.name+" · "+x.className))+'<div class="field"><label>نمره (۰ تا ۲۰)</label><input name="score" type="number" min="0" max="20" step=".25" required></div><div class="field"><label>نام آزمون</label><input name="exam" required></div><div class="field"><label>تاریخ آزمون</label><input name="date" type="date"></div>',async()=>{const m=$("#modalroot"),v=n=>m.querySelector('[name="'+n+'"]').value,chosen=v("دانش‌آموز"),st=state.students.find(x=>chosen===x.name+" · "+x.className&&x.className===v("کلاس"));if(!st)throw Error("دانش‌آموز معتبر انتخاب نشده است.");await api("grades",{method:"POST",body:JSON.stringify({studentCode:st.code,studentName:st.name,className:st.className,subject:v("درس"),score:Number(v("score")),examName:v("exam"),examDate:v("date")})})}));return}
-if(t==="classes"){$("#page").innerHTML='<div class="panel"><h3>کلاس‌های پایه هشتم</h3>'+state.classes.map(x=>'<span class="pill">'+esc(x)+'</span> ').join("")+'<h3>درس‌های تعریف‌شده</h3>'+table(["نام درس","گروه"],state.subjects.map(x=>'<tr><td>'+esc(x.name)+'</td><td>'+esc(x.category||"عمومی")+'</td></tr>'))+'</div>';return}
-if(t==="exams"){$("#page").innerHTML='<div class="panel"><h3>آزمون‌ها</h3><p class="muted">فعلاً نام آزمون هنگام ثبت نمره ثبت می‌شود؛ مدیریت مستقل آزمون‌ها در گام بعدی تکمیل می‌شود.</p></div>';return}
-if(t==="teachers"){$("#page").innerHTML='<div class="panel"><h3>مدیریت معلمان</h3><p class="muted">بخش ایجاد حساب و تعیین دسترسی معلمان در گام بعدی تکمیل می‌شود.</p></div>';return}}
-(async()=>{try{state.user=(await api("me")).user;await start()}catch{} })();
+const faDigits=s=>String(s??"").replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
+function jalaliParts(date){
+ const d=date instanceof Date?date:new Date(String(date).slice(0,10)+"T12:00:00Z");
+ const p=new Intl.DateTimeFormat("en-US-u-ca-persian-nu-latn",{year:"numeric",month:"numeric",day:"numeric",timeZone:"UTC"}).formatToParts(d),v={};
+ p.forEach(x=>{if(x.type!=="literal")v[x.type]=Number(x.value);});
+ return {y:v.year,m:v.month,d:v.day};
+}
+function toJalali(iso){
+ if(!iso)return "";
+ const p=jalaliParts(iso);
+ return [p.y,String(p.m).padStart(2,"0"),String(p.d).padStart(2,"0")].join("/");
+}
+function jalaliToISO(value){
+ const raw=faDigits(value).trim().replace(/[.-]/g,"/");
+ const m=raw.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);
+ if(!m)throw new Error("تاریخ را به شکل شمسی سال/ماه/روز وارد کنید؛ نمونه: ۱۴۰۵/۰۸/۰۲");
+ const jy=+m[1],jm=+m[2],jd=+m[3];
+ if(jm<1||jm>12||jd<1||jd>(jm<=6?31:jm<=11?30:30))throw new Error("روز یا ماه تاریخ شمسی معتبر نیست.");
+ const start=Date.UTC(jy+621,2,18);
+ for(let i=0;i<370;i++){
+  const dt=new Date(start+i*86400000),p=jalaliParts(dt);
+  if(p.y===jy&&p.m===jm&&p.d===jd)return dt.toISOString().slice(0,10);
+ }
+ throw new Error("تبدیل تاریخ شمسی انجام نشد؛ تاریخ را بررسی کنید.");
+}
+function lineChart(title,items){
+ const data=items.filter(x=>Number.isFinite(Number(x.value))).sort((a,b)=>String(a.sort||a.label).localeCompare(String(b.sort||b.label)));
+ if(!data.length)return '<div class="empty">هنوز نمره‌ای برای نمایش نمودار ثبت نشده است.</div>';
+ const W=680,H=245,L=42,R=18,T=20,B=48,iw=W-L-R,ih=H-T-B;
+ const pts=data.map((x,i)=>({x:L+(data.length===1?iw/2:i*iw/(data.length-1)),y:T+ih-(Math.max(0,Math.min(20,Number(x.value)))/20)*ih,...x}));
+ const poly=pts.map(p=>p.x+","+p.y).join(" ");
+ const grid=[0,5,10,15,20].map(v=>{const y=T+ih-(v/20)*ih;return '<line x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'" stroke="#e7edf6"/><text x="'+(L-9)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="#718096">'+v+'</text>';}).join("");
+ const marks=pts.map(p=>'<circle cx="'+p.x+'" cy="'+p.y+'" r="4.5" fill="#496ff0"><title>'+esc(p.label)+': '+Number(p.value).toFixed(2)+'</title></circle><text x="'+p.x+'" y="'+(H-22)+'" text-anchor="middle" font-size="10" fill="#64748b">'+esc(String(p.label).slice(0,12))+'</text>').join("");
+ return '<div class="panel line-panel"><h3>'+esc(title)+'</h3><div class="line-scroll"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(title)+'">'+grid+'<polyline points="'+poly+'" fill="none" stroke="#496ff0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+marks+'</svg></div></div>';
+}
+
+const api=async(path,opts={})=>{
+  let response;
+  try{response=await fetch("/api/"+path,{...opts,headers:{"Content-Type":"application/json",...(opts.headers||{})},credentials:"same-origin",cache:"no-store"});}
+  catch{throw new Error("ارتباط با سرور برقرار نشد؛ اتصال اینترنت را بررسی کنید.");}
+  const type=response.headers.get("content-type")||"";
+  const data=type.includes("application/json")?await response.json().catch(()=>({error:"پاسخ JSON نامعتبر از سرور"})):{error:"سرور پاسخ غیرقابل‌خواندن فرستاد."};
+  if(!response.ok)throw new Error(data.error||("خطای سرور ("+response.status+")"));
+  return data;
+};
+function notify(message,type="success"){
+  let node=$("#toast");if(!node){node=document.createElement("div");node.id="toast";node.className="toast";document.body.appendChild(node);}
+  node.textContent=message;node.dataset.type=type;node.classList.add("show");
+  clearTimeout(notify.timer);notify.timer=setTimeout(()=>node.classList.remove("show"),3800);
+}
+function setBusy(button,busy,label="در حال انجام..."){
+  if(!button)return;
+  if(busy){button.dataset.oldText=button.textContent;button.textContent=label;button.disabled=true;}
+  else{button.textContent=button.dataset.oldText||button.textContent;button.disabled=false;}
+}
+async function startStudent(){
+ const d=await api("student/dashboard");state.studentDashboard=d;
+ const [goalsData,examData]=await Promise.all([api("student/goals"),api("online-exams")]);
+ const goals=goalsData.goals||{subjectTargets:{},averageTarget:null},online=examData.items||[],attempts=examData.attempts||[];
+ $("#loginbox").classList.add("hidden");$("#app").classList.add("hidden");$("#userbar").classList.remove("hidden");$("#username").textContent=d.student.name+" · "+d.student.className;
+ $("#student-portal")?.remove();
+ const portal=document.createElement("section");portal.id="student-portal";portal.className="wrap";
+ portal.innerHTML='<div class="stats"><div class="stat"><small>معدل کل</small><strong>'+Number(d.average||0).toFixed(2)+'</strong></div><div class="stat"><small>رتبه کلاس</small><strong>'+(d.classRank||"—")+'</strong></div><div class="stat"><small>رتبه مدرسه</small><strong>'+(d.schoolRank||"—")+'</strong></div><div class="stat"><small>تعداد نمرات</small><strong>'+d.grades.length+'</strong></div></div><div class="panel"><h2>پنل دانش‌آموز</h2><p class="muted">سوابق و عملکرد تحصیلی شما</p><div class="toolbar"><button class="btn ghost" data-studenttab="summary">کارنامه و نمرات</button><button class="btn ghost" data-studenttab="goals">اهداف من</button><button class="btn ghost" data-studenttab="online">امتحانات</button></div><div id="student-section" style="margin-top:16px"></div></div>';
+ $("#app").insertAdjacentElement("afterend",portal);
+ const section=$("#student-section");
+ function summary(){
+  section.innerHTML='<h3>میانگین هر درس</h3><div id="student-subjects"></div><h3>سوابق نمرات</h3><div id="student-grades"></div>';
+  $("#student-subjects").innerHTML=d.subjectAverages.length?d.subjectAverages.map(x=>'<div class="barrow"><div><span>'+esc(x.subject)+'</span><strong>'+Number(x.average).toFixed(2)+'</strong></div><div class="bartrack"><div class="barfill" style="width:'+Math.max(0,Math.min(100,Number(x.average)*5))+'%"></div></div></div>').join(""):'<p class="empty">هنوز نمره‌ای ثبت نشده است.</p>';
+  $("#student-grades").innerHTML=table(["درس","نوع ارزیابی","آزمون","نمره","تاریخ"],d.grades.slice().sort((x,y)=>String(y.examDate).localeCompare(String(x.examDate))).map(x=>'<tr><td>'+esc(x.subject)+'</td><td>'+esc(x.assessmentType)+'</td><td>'+esc(x.examName)+'</td><td><strong>'+esc(x.score)+'</strong></td><td>'+esc(x.examDate?toJalali(x.examDate):"—")+'</td></tr>'));
+ }
+ function goalsView(){
+  const subjectTargets=goals.subjectTargets||{};
+  section.innerHTML='<h3>هدف معدل کل</h3><div class="field"><label>معدل هدف (از ۲۰)</label><input id="goal-average" type="number" min="0" max="20" step="0.1" value="'+esc(goals.averageTarget??"")+'"></div><h3>هدف هر درس</h3>'+d.subjectAverages.map(x=>'<div class="field"><label>'+esc(x.subject)+' · میانگین فعلی '+Number(x.average).toFixed(2)+'</label><input class="goal-sub" data-subject="'+esc(x.subject)+'" type="number" min="0" max="20" step="0.1" value="'+esc(subjectTargets[x.subject]??"")+'"></div>').join("")+'<button class="btn" id="save-goals">ذخیره اهداف</button>';
+  $("#save-goals").onclick=async()=>{try{const targets={};document.querySelectorAll(".goal-sub").forEach(i=>{if(i.value!=="")targets[i.dataset.subject]=Number(i.value)});await api("student/goals",{method:"PUT",body:JSON.stringify({subjectTargets:targets,averageTarget:Number($("#goal-average").value)})});notify("اهداف شما ذخیره شد.");}catch(e){notify(e.message,"error")}};
+ }
+ function examView(){
+  const done=new Set(attempts.map(x=>x.examId));
+  const rows=online.map(x=>'<tr><td>'+esc(x.name)+'</td><td>'+esc(x.subject)+'</td><td>'+esc(x.duration)+' دقیقه</td><td>'+ (done.has(x.id)?'<span class="pill">ثبت‌شده</span>':'<button class="btn small" data-take="'+esc(x.id)+'">شروع آزمون</button>')+'</td></tr>');
+  section.innerHTML='<h3>امتحانات منتشرشده برای کلاس شما</h3><p class="muted">هر آزمون پس از انتشار معلم در این فهرست ظاهر می‌شود.</p>'+table(["آزمون","درس","مدت","وضعیت"],rows,"هنوز آزمون منتشرشده‌ای برای کلاس شما نیست.")+'<div id="exam-take" style="margin-top:14px"></div>';
+  section.querySelectorAll("[data-take]").forEach(btn=>btn.onclick=()=>takeExam(online.find(x=>x.id===btn.dataset.take)));
+ }
+ function takeExam(ex){
+  const holder=$("#exam-take");if(!holder)return;
+  const qs=ex.questions||[];let remaining=ex.duration*60,interval;
+  holder.innerHTML='<div class="panel"><h3>'+esc(ex.name)+' · '+esc(ex.subject)+'</h3><p class="pill" id="exam-clock">زمان: '+Math.floor(remaining/60)+':'+String(remaining%60).padStart(2,"0")+'</p><form id="take-form">'+qs.map((q,i)=>'<div class="panel"><h4>'+ (i+1)+'. '+esc(q.text)+'</h4>'+q.options.map((o,j)=>'<label style="display:block;padding:8px"><input type="radio" name="'+esc(q.id)+'" value="'+j+'"> '+esc(o)+'</label>').join("")+'</div>').join("")+'<button class="btn" id="submit-online">ثبت پاسخ‌ها</button></form></div>';
+  const submit=async()=>{clearInterval(interval);const answers={};qs.forEach(q=>{const selected=holder.querySelector('input[name="'+q.id+'"]:checked');if(selected)answers[q.id]=Number(selected.value)});try{const result=await api("online-exams/"+encodeURIComponent(ex.id)+"/submit",{method:"POST",body:JSON.stringify({answers})});holder.innerHTML='<div class="panel"><h3>آزمون ثبت شد</h3><p>نمره شما: '+result.score+' از '+result.total+' ('+result.percent+'٪)</p></div>';notify("پاسخ‌ها ثبت شدند.");}catch(err){notify(err.message,"error")}};
+  $("#take-form").onsubmit=e=>{e.preventDefault();submit()};
+  interval=setInterval(()=>{remaining--;const clock=$("#exam-clock");if(!clock){clearInterval(interval);return;}clock.textContent="زمان: "+Math.floor(remaining/60)+":"+String(remaining%60).padStart(2,"0");if(remaining<=0)submit()},1000);
+ }
+ portal.querySelectorAll("[data-studenttab]").forEach(b=>b.onclick=()=>({summary,goals:goalsView,online:examView}[b.dataset.studenttab])());
+ summary();
+}
+async function load(){
+  const [c,s,st,g,e,oe]=await Promise.all([api("classes"),api("subjects"),api("students"),api("grades"),api("exams"),api("online-exams")]);state.allOnlineExams=oe.items||[];
+  state.classes=(c.items||[]).map(x=>x.name);
+  state.subjects=s.items||[];state.allStudents=st.items||[];state.allGrades=g.items||[];state.allExams=e.items||[];
+  filterClassData();
+  if(state.user.role==="admin"){const t=await api("teachers");state.teachers=t.items||[];}
+  updateClassStats();
+}
+async function start(){
+  if(state.user.role==="student"){await startStudent();$("#class-switch").hidden=true;return;}
+  await load();
+  $("#loginbox").classList.add("hidden");$("#app").classList.add("hidden");$("#class-orbit").classList.remove("hidden");$("#userbar").classList.remove("hidden");
+  $("#username").textContent=state.user.name||state.user.email;
+  const roleLabel=$("#s-role");if(roleLabel)roleLabel.textContent=state.user.role==="admin"?"مدیر":"معلم";
+  $("#class-switch").hidden=false;
+  document.querySelectorAll(".adminonly").forEach(x=>x.classList.toggle("hidden",state.user.role!=="admin"));
+  initClassOrbit();
+}
+$("#staff-choice").onclick=()=>{$("#loginform").classList.remove("hidden");$("#studentloginform").classList.add("hidden");$("#staff-choice").classList.add("hidden");$("#student-choice").classList.add("hidden");};
+$("#student-choice").onclick=()=>{$("#studentloginform").classList.remove("hidden");$("#loginform").classList.add("hidden");$("#staff-choice").classList.add("hidden");$("#student-choice").classList.add("hidden");};
+$("#back-choice").onclick=$("#back-student").onclick=()=>{$("#loginform").classList.add("hidden");$("#studentloginform").classList.add("hidden");$("#staff-choice").classList.remove("hidden");$("#student-choice").classList.remove("hidden");$("#loginerror").textContent="";$("#studentloginerror").textContent="";};
+$("#studentloginform").onsubmit=async e=>{e.preventDefault();const b=e.submitter;setBusy(b,true,"در حال ورود...");$("#studentloginerror").textContent="";try{const code=faDigits($("#student-code").value).replace(/\D/g,"");const r=await api("student/login",{method:"POST",body:JSON.stringify({code})});state.user=r.user;await start();}catch(err){$("#studentloginerror").textContent=err.message;}finally{setBusy(b,false);}};
+$("#toggle-password").onclick=()=>{
+  const p=$("#password"),b=$("#toggle-password"),show=p.type==="password";
+  p.type=show?"text":"password";b.textContent=show?"◎":"◉";
+  b.setAttribute("aria-label",show?"پنهان کردن رمز عبور":"نمایش رمز عبور");
+  b.setAttribute("title",show?"پنهان کردن رمز عبور":"نمایش رمز عبور");b.setAttribute("aria-pressed",String(show));
+};
+$("#loginform").onsubmit=async e=>{
+  e.preventDefault();const button=e.submitter||e.target.querySelector("button[type=submit],button");
+  setBusy(button,true,"در حال ورود...");$("#loginerror").textContent="در حال بررسی اطلاعات ورود...";
+  try{
+    const result=await api("login",{method:"POST",body:JSON.stringify({email:$("#email").value.trim(),password:$("#password").value})});
+    state.user=result.user;await start();$("#loginerror").textContent="";
+  }catch(error){state.user=null;$("#app").classList.add("hidden");$("#userbar").classList.add("hidden");$("#loginbox").classList.remove("hidden");$("#loginerror").textContent=error.message;}
+  finally{setBusy(button,false);}
+};
+$("#logout").onclick=async()=>{
+  const button=$("#logout");setBusy(button,true,"...");
+  try{await api("logout",{method:"POST"});}catch{}
+  location.reload();
+};
+$("#nav").onclick=e=>{
+  const button=e.target.closest("button[data-tab]");if(!button||button.classList.contains("hidden"))return;
+  state.tab=button.dataset.tab;document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("active",x===button));render();
+};
+function selectField(label,items,name=label,required=true,selected=""){
+  return '<div class="field"><label>'+esc(label)+'</label><select name="'+esc(name)+'" '+(required?"required":"")+'><option value="">'+(required?"انتخاب کنید":"بدون انتخاب")+'</option>'+items.map(x=>'<option value="'+esc(x.value??x)+'" '+((x.value??x)===selected?"selected":"")+'>'+esc(x.label??x)+'</option>').join("")+'</select></div>';
+}
+function textField(label,name,value="",type="text",attrs=""){
+  return '<div class="field"><label>'+esc(label)+'</label><input name="'+esc(name)+'" type="'+type+'" value="'+esc(value)+'" '+attrs+'></div>';
+}
+function table(headers,rows,empty="اطلاعاتی ثبت نشده است."){
+  return '<div class="tablewrap"><table><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join("")+'</tr></thead><tbody>'+(rows.length?rows.join(""):'<tr><td class="empty" colspan="'+headers.length+'">'+esc(empty)+'</td></tr>')+'</tbody></table></div>';
+}
+function modal(title,body,save,saveLabel="ذخیره"){
+  $("#modalroot").innerHTML='<div class="modalback"><form class="modal" id="modalform"><h3>'+esc(title)+'</h3>'+body+'<div class="actions"><button class="btn ghost" type="button" id="cancel">انصراف</button><button class="btn" type="submit" id="save">'+esc(saveLabel)+'</button></div></form></div>';
+  $("#cancel").onclick=()=>$("#modalroot").innerHTML="";
+  $("#modalform").onsubmit=async e=>{
+    e.preventDefault();const button=$("#save");setBusy(button,true,"در حال ذخیره...");
+    try{await save($("#modalform"));$("#modalroot").innerHTML="";await load();render();notify("عملیات با موفقیت انجام شد.");}
+    catch(error){notify(error.message,"error");}
+    finally{if($("#save"))setBusy($("#save"),false);}
+  };
+}
+function filteredStudents(){
+  const q=($("#student-search")?.value||"").trim().toLocaleLowerCase("fa");
+  return state.students.filter(s=>s.className===state.selectedClass&&(!q||[s.name,s.firstName,s.lastName,s.code].some(v=>String(v||"").toLocaleLowerCase("fa").includes(q))));
+}
+function studentRows(items){
+  return items.map(s=>'<tr><td>'+esc(s.name)+'</td><td>'+esc(s.className)+'</td><td><span class="pill">'+esc(s.code)+'</span></td><td>'+(state.user.role==="admin"?'<button class="btn small ghost" data-edit-student="'+esc(s.id)+'">ویرایش</button> <button class="btn small danger" data-delete-student="'+esc(s.id)+'">حذف</button>':"—")+'</td></tr>');
+}
+function openStudentForm(student=null){
+  const isEdit=!!student;
+  modal(isEdit?"ویرایش دانش‌آموز":"افزودن دانش‌آموز",
+    textField("نام","first",student?.firstName||"","text",'required maxlength="60"')+
+    textField("نام خانوادگی","last",student?.lastName||"","text",'required maxlength="60"')+
+    (isEdit?'<p class="muted">کد دانش‌آموزی تغییر نمی‌کند: '+esc(student.code)+'</p>':'<p class="muted">کد دانش‌آموزی پنج‌رقمی به‌صورت خودکار ساخته می‌شود.</p>'),
+    async form=>{
+      const data={firstName:form.elements.first.value,lastName:form.elements.last.value,className:student?.className||state.selectedClass};
+      if(!data.firstName.trim()||!data.lastName.trim())throw new Error("نام و نام خانوادگی اجباری است.");
+      await api(isEdit?"students/"+student.id:"students",{method:isEdit?"PATCH":"POST",body:JSON.stringify(data)});
+    });
+}
+function renderStudents(){
+  $("#page-actions").innerHTML=state.user.role==="admin"?'<button class="btn" id="addstudent">+ افزودن دانش‌آموز</button>':"";
+  $("#page").innerHTML='<div class="panel"><div class="class-context"><span>فهرست دانش‌آموزان کلاس <strong>'+esc(state.selectedClass)+'</strong></span><span class="muted">'+state.students.length+' دانش‌آموز</span></div><div class="filters"><input id="student-search" placeholder="جست‌وجوی نام، نام خانوادگی یا کد..." aria-label="جست‌وجوی دانش‌آموز"></div><div id="student-table"></div></div>';
+  const draw=()=>$("#student-table").innerHTML=table(["نام و نام خانوادگی","کلاس","کد دانش‌آموزی","عملیات"],studentRows(filteredStudents()),"دانش‌آموزی پیدا نشد.");
+  $("#student-search").oninput=draw;draw();
+  $("#addstudent")?.addEventListener("click",()=>openStudentForm());
+  $("#student-table").onclick=async e=>{
+    const edit=e.target.closest("[data-edit-student]"),del=e.target.closest("[data-delete-student]");
+    if(edit){const s=state.students.find(x=>x.id===edit.dataset.editStudent);if(s)openStudentForm(s);}
+    if(del){
+      const s=state.students.find(x=>x.id===del.dataset.deleteStudent);
+      if(!s||!confirm("آیا از حذف قطعی دانش‌آموز «"+s.name+"» مطمئن هستید؟ این کار قابل بازگشت نیست. سوابق نمرات قبلی او حفظ می‌شوند."))return;
+      del.disabled=true;del.textContent="در حال حذف...";
+      try{
+        const result=await api("students/"+encodeURIComponent(s.id),{method:"DELETE"});
+        if(!result.deleted)throw new Error(result.message||"حذف دانش‌آموز تأیید نشد.");
+        state.students=state.students.filter(x=>x.id!==s.id);
+        await load();render();notify("دانش‌آموز حذف شد؛ سوابق نمرات قبلی حفظ شدند.");
+      }catch(error){notify(error.message,"error");del.disabled=false;del.textContent="حذف";}
+    }
+  };
+}
+function gradeRow(g,admin){
+  const canEdit=admin||g.recordedBy===state.user.email;
+  return '<tr>'+(admin?'<td><input type="checkbox" class="grade-check" value="'+esc(g.id)+'" aria-label="انتخاب نمره"></td>':"")+
+    '<td>'+esc(g.studentName)+'</td><td>'+esc(g.className)+'</td><td>'+esc(g.subject)+(g.scienceBranch?' · '+esc(g.scienceBranch):"")+'</td><td>'+esc(g.score)+'</td><td>'+esc(g.assessmentType||"—")+'</td><td>'+esc(g.examName)+'</td><td>'+(canEdit?'<button class="btn small ghost" data-edit-grade="'+esc(g.id)+'">ویرایش</button>':"—")+(admin?' <button class="btn small danger" data-void-grade="'+esc(g.id)+'">حذف</button>':"")+'</td></tr>';
+}
+function gradeFilters(){
+  const sub=$("#grade-subject")?.value||"",student=$("#grade-student")?.value||"";
+  return state.grades.filter(g=>g.className===state.selectedClass&&(!sub||g.subject===sub)&&(!student||g.studentCode===student));
+}
+
+function openGradeForm(grade=null){
+ const edit=!!grade;
+ const studentPicker=edit?"":'<div class="field"><label>جست‌وجوی دانش‌آموز</label><input name="studentSearch" type="search" placeholder="نام یا نام خانوادگی را بنویسید..." autocomplete="off"></div><div class="field"><label>انتخاب دانش‌آموز از فهرست</label><select name="studentCode" required><option value="">ابتدا جست‌وجو یا انتخاب کنید</option>'+state.students.map(s=>'<option value="'+esc(s.code)+'">'+esc(s.name+" · "+s.className)+'</option>').join("")+'</select></div>';
+ const body=(edit?'<p class="muted">'+esc(grade.studentName)+' · '+esc(grade.className)+' · '+esc(grade.subject)+'</p>':'<p class="muted">می‌توانید نام دانش‌آموز را جست‌وجو کنید یا از فهرست انتخاب کنید.</p>'+selectField("درس",state.subjects.map(s=>s.name),"subject"))+
+ studentPicker+
+ textField("نمره از ۲۰","score",grade?.score??"","number",'required min="0" max="20" step="0.01"')+
+ textField("نام آزمون","examName",grade?.examName||"","text",'required maxlength="120"')+
+ selectField("نوع ارزیابی",["مستمر","آزمون کتبی","آزمون شفاهی","فعالیت کلاسی","پروژه","امتحان پایانی"],"assessmentType",true,grade?.assessmentType||"آزمون کتبی")+
+ (edit?textField("ضریب","coefficient",grade.coefficient||1,"number",'required min="0.1" max="100" step="0.1"'):textField("ضریب","coefficient","1","number",'required min="0.1" max="100" step="0.1"'))+
+ textField("تاریخ آزمون (شمسی)","examDate",toJalali(grade?.examDate||new Date().toISOString().slice(0,10)),"text",'required inputmode="numeric" placeholder="۱۴۰۵/۰۸/۰۲"')+
+ '<div class="field"><label>شاخه علوم (فقط برای علوم تجربی)</label><select name="scienceBranch"><option value="">ندارد</option>'+["زیست‌شناسی","فیزیک","شیمی","زمین‌شناسی"].map(x=>'<option '+(x===(grade?.scienceBranch||"")?"selected":"")+'>'+x+'</option>').join("")+'</select></div>';
+ modal(edit?"ویرایش نمره":"ثبت نمره",body,async form=>{
+  const data={score:Number(form.elements.score.value),examName:form.elements.examName.value,assessmentType:form.elements.assessmentType.value,coefficient:Number(form.elements.coefficient.value||grade?.coefficient||1),examDate:jalaliToISO(form.elements.examDate.value),scienceBranch:form.elements.scienceBranch.value};
+  if(!Number.isFinite(data.score)||data.score<0||data.score>20)throw new Error("نمره باید بین ۰ تا ۲۰ باشد.");
+  if(edit)await api("grades/"+grade.id,{method:"PATCH",body:JSON.stringify(data)});
+  else{
+   const st=state.students.find(x=>x.code===form.elements.studentCode.value);
+   if(!st)throw new Error("دانش‌آموز انتخاب‌شده معتبر نیست.");
+   data.studentCode=st.code;data.studentName=st.name;data.className=state.selectedClass;data.subject=form.elements.subject.value;
+   await api("grades",{method:"POST",body:JSON.stringify(data)});
+  }
+ });
+ if(!edit){
+  const search=document.querySelector('#modalroot input[name="studentSearch"]');
+  const select=document.querySelector('#modalroot select[name="studentCode"]');
+  search?.addEventListener("input",()=>{
+   const q=search.value.trim().toLocaleLowerCase("fa");
+   const matches=state.students.filter(s=>(s.name+" "+s.className+" "+s.code).toLocaleLowerCase("fa").includes(q));
+   const previous=select.value;
+   select.innerHTML='<option value="">'+(matches.length?"دانش‌آموز را انتخاب کنید":"نتیجه‌ای پیدا نشد")+'</option>'+matches.map(s=>'<option value="'+esc(s.code)+'">'+esc(s.name+" · "+s.className)+'</option>').join("");
+   if(matches.some(s=>s.code===previous))select.value=previous;
+  });
+ }
+}
+function renderGrades(){
+  const admin=state.user.role==="admin";
+  $("#page-actions").innerHTML='<button class="btn" id="addgrade">+ ثبت نمره</button>'+(admin?' <button class="btn danger" id="resetgrades">ریست نمرات انتخاب‌شده</button>':"");
+  $("#page").innerHTML='<div class="panel"><div class="class-context"><span>ثبت نمره برای کلاس <strong>'+esc(state.selectedClass)+'</strong></span></div><div class="filters"><select id="grade-subject"><option value="">همه درس‌ها</option>'+state.subjects.map(s=>'<option>'+esc(s.name)+'</option>').join("")+'</select><select id="grade-student"><option value="">همه دانش‌آموزان</option>'+state.students.map(s=>'<option value="'+esc(s.code)+'">'+esc(s.name+" · "+s.className)+'</option>').join("")+'</select></div><div id="grades-table"></div></div>';
+  const draw=()=>$("#grades-table").innerHTML=table([...(admin?["انتخاب"] : []),"دانش‌آموز","کلاس","درس","نمره","نوع ارزیابی","آزمون","عملیات"],gradeFilters().map(g=>gradeRow(g,admin)),"نمره‌ای پیدا نشد.");
+  ["grade-subject","grade-student"].forEach(id=>$("#"+id).onchange=draw);draw();
+  $("#addgrade").onclick=()=>openGradeForm();
+  $("#grades-table").onclick=async e=>{
+    const edit=e.target.closest("[data-edit-grade]"),del=e.target.closest("[data-void-grade]");
+    if(edit){const g=state.grades.find(x=>x.id===edit.dataset.editGrade);if(g)openGradeForm(g);}
+    if(del){const g=state.grades.find(x=>x.id===del.dataset.voidGrade);if(!g||!confirm("این نمره باطل شود؟ از میانگین و گزارش فعال کنار می‌رود ولی سابقه آن حفظ می‌شود."))return;
+      try{await api("grades/"+g.id,{method:"DELETE"});await load();render();notify("نمره باطل شد.");}catch(error){notify(error.message,"error");}}
+  };
+  $("#resetgrades")?.addEventListener("click",()=>{
+    const ids=[...document.querySelectorAll(".grade-check:checked")].map(x=>x.value);
+    if(!ids.length){notify("ابتدا حداقل یک نمره را انتخاب کنید.","error");return;}
+    if(ids.length>500){notify("در هر مرحله حداکثر ۵۰۰ نمره قابل ریست است.","error");return;}
+    modal("تأیید ریست انتخابی نمرات",'<p>تعداد نمرات انتخاب‌شده: <b>'+ids.length+'</b></p>'+textField("رمز مدیر","password","","password",'required autocomplete="current-password"')+textField('برای تأیید، عبارت «باطل کردن» را وارد کنید',"confirmText","","text",'required autocomplete="off"')+'<p class="muted">این عملیات نمره‌ها را باطل می‌کند؛ اطلاعات دانش‌آموزان و سوابق حذف نمی‌شوند.</p>',async form=>{
+      await api("grades/reset",{method:"POST",body:JSON.stringify({ids,password:form.elements.password.value,confirmText:form.elements.confirmText.value})});
+    },"باطل کردن نمرات");
+  });
+}
+
+function weightedAverage(items){
+ const valid=items.filter(g=>Number.isFinite(Number(g.score))&&Number.isFinite(Number(g.coefficient))&&Number(g.coefficient)>0);
+ const total=valid.reduce((n,g)=>n+Number(g.coefficient),0);
+ return total?valid.reduce((n,g)=>n+Number(g.score)*Number(g.coefficient),0)/total:null;
+}
+function rankingTable(title,items){
+  const rows=items.slice().sort((a,b)=>b.value-a.value).slice(0,10).map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(x.name)+'</td><td>'+esc(x.className)+'</td><td>'+x.value.toFixed(2)+'</td></tr>').join("");
+  return '<div class="panel" style="margin-top:12px"><h4>'+esc(title)+'</h4>'+table(["رتبه","دانش‌آموز","کلاس","معدل"],rows,"هنوز نمره‌ای برای رتبه‌بندی ثبت نشده است.")+'</div>';
+ }
+ function renderAnalytics(){
+ $("#page-actions").innerHTML="";
+ $("#page").innerHTML='<div class="panel"><div class="class-context"><span>تحلیل و میانگین‌گیری کلاس <strong>'+esc(state.selectedClass)+'</strong></span></div><div class="filters"><select id="analytics-subject"><option value="">همه درس‌ها</option>'+state.subjects.map(s=>'<option>'+esc(s.name)+'</option>').join("")+'</select><select id="analytics-student"><option value="">انتخاب دانش‌آموز برای نمودار پیشرفت</option>'+state.students.map(s=>'<option value="'+esc(s.code)+'">'+esc(s.name+" · "+s.className)+'</option>').join("")+'</select></div><div id="analytics-content"></div></div>';
+ const draw=()=>{
+  const cl=state.selectedClass,sub=$("#analytics-subject").value,studentCode=$("#analytics-student").value;
+  const grades=state.grades.filter(g=>(!cl||g.className===cl)&&(!sub||g.subject===sub));
+  const avg=weightedAverage(grades),scoredCodes=new Set(grades.map(g=>g.studentCode));
+  const students=state.students.filter(s=>!cl||s.className===cl);
+  const withGrades=students.filter(s=>scoredCodes.has(s.code)).length,without=students.length-withGrades;
+  const best=grades.filter(g=>Number.isFinite(Number(g.score))).sort((a,b)=>Number(b.score)-Number(a.score))[0]||null;
+  const worst=grades.filter(g=>Number.isFinite(Number(g.score))).sort((a,b)=>Number(a.score)-Number(b.score))[0]||null;
+  const classA=state.classes.filter(x=>!cl||x===cl).map(name=>({name,value:weightedAverage(grades.filter(g=>g.className===name))})).filter(x=>x.value!==null);
+  const subjects=state.subjects.filter(x=>!sub||x.name===sub).map(x=>({name:x.name,value:weightedAverage(grades.filter(g=>g.subject===x.name))})).filter(x=>x.value!==null);
+  const studentA=students.map(s=>({name:s.name,className:s.className,code:s.code,value:weightedAverage(grades.filter(g=>g.studentCode===s.code)),count:grades.filter(g=>g.studentCode===s.code).length})).sort((a,b)=>(b.value??-1)-(a.value??-1));
+  const studentSubjectRows=students.flatMap(s=>state.subjects.filter(x=>!sub||x.name===sub).map(x=>{
+   const list=grades.filter(g=>g.studentCode===s.code&&g.subject===x.name),value=weightedAverage(list);
+   return value===null?null:'<tr><td>'+esc(s.name)+'</td><td>'+esc(s.className)+'</td><td>'+esc(x.name)+'</td><td>'+value.toFixed(2)+'</td><td>'+list.length+'</td></tr>';
+  }).filter(Boolean));
+  const selected=state.students.find(s=>s.code===studentCode);
+  const individualCharts=selected?state.subjects.filter(x=>!sub||x.name===sub).map(x=>{
+   const list=state.grades.filter(g=>g.studentCode===selected.code&&g.subject===x.name).sort((a,b)=>String(a.examDate||"").localeCompare(String(b.examDate||"")));
+   return list.length?lineChart(x.name,list.map((g,i)=>({label:g.examDate?toJalali(g.examDate):"نمره "+(i+1),sort:(g.examDate||"")+"-"+String(i).padStart(3,"0"),value:Number(g.score)}))):"";
+  }).join(""):'<div class="empty">برای مشاهده نمودار پیشرفت، یک دانش‌آموز را انتخاب کنید.</div>';
+  const overall=state.students.map(s=>({name:s.name,className:s.className,value:weightedAverage(state.grades.filter(g=>g.studentCode===s.code))})).filter(x=>x.value!==null);
+   const examGroups=new Map();
+   state.grades.forEach(g=>{const k=[g.examName||"بدون نام آزمون",g.subject||"",g.examDate||""].join("||");if(!examGroups.has(k))examGroups.set(k,[]);examGroups.get(k).push(g);});
+   const examRanking=[...examGroups.entries()].map(([key,list])=>{
+    const [name,subject,date]=key.split("||");
+    const ranked=state.students.map(s=>({name:s.name,className:s.className,value:weightedAverage(list.filter(g=>g.studentCode===s.code))})).filter(x=>x.value!==null);
+    return '<div class="panel" style="margin-top:16px"><h3>رتبه‌بندی آزمون: '+esc(name)+'</h3><p class="muted">'+esc(subject||"همه درس‌ها")+(date?" · "+esc(toJalali(date)):"")+'</p>'+rankingTable("۱۰ نفر برتر مدرسه",ranked)+state.classes.map(cls=>rankingTable("۱۰ نفر برتر کلاس "+cls,ranked.filter(x=>x.className===cls))).join("")+'</div>';
+   }).join("");
+   const rankings='<section class="panel" style="margin-top:16px"><h3>رتبه‌بندی معدل کلی</h3><p class="muted">بر اساس میانگین وزنی تمام نمرات ثبت‌شده.</p>'+rankingTable("۱۰ دانش‌آموز برتر کل مدرسه",overall)+state.classes.map(cls=>rankingTable("۱۰ دانش‌آموز برتر کلاس "+cls,overall.filter(x=>x.className===cls))).join("")+'</section><section class="panel" style="margin-top:16px"><h3>رتبه‌بندی آزمون‌ها</h3><p class="muted">برای هر آزمون، ۱۰ نفر برتر مدرسه و ۱۰ نفر برتر هر کلاس.</p>'+(examRanking||'<div class="empty">هنوز آزمونی نمره‌گذاری نشده است.</div>')+'</section>';
+   $("#analytics-content").innerHTML=rankings+'<div class="stats"><div class="stat"><small>میانگین وزنی</small><strong>'+(avg===null?"—":avg.toFixed(2)+" / ۲۰")+'</strong></div><div class="stat"><small>دانش‌آموز دارای نمره</small><strong>'+withGrades+'</strong></div><div class="stat"><small>بدون نمره</small><strong>'+without+'</strong></div><div class="stat"><small>بالاترین / پایین‌ترین</small><strong>'+(best===null?"—":Number(best.score).toFixed(2)+" / "+Number(worst.score).toFixed(2))+'</strong><small>'+(best?esc(best.studentName):"")+(worst?" · "+esc(worst.studentName):"")+'</small></div></div>'+'<div class="panel" style="margin-top:14px"><h3>میانگین‌گیر و نمودار کل کلاس</h3><p class="muted">'+(cl?"کلاس "+esc(cl):"مجموع همه کلاس‌ها")+' · میانگین با درنظرگرفتن ضریب نمره‌ها محاسبه می‌شود.</p><div class="stats"><div class="stat"><small>میانگین کل کلاس</small><strong>'+(avg===null?"—":avg.toFixed(2)+" از ۲۰")+'</strong></div><div class="stat"><small>تعداد دانش‌آموزان کلاس</small><strong>'+students.length+'</strong></div><div class="stat"><small>دانش‌آموزان دارای نمره</small><strong>'+withGrades+'</strong></div></div>'+lineChart("نمودار میانگین دانش‌آموزان کلاس",studentA.filter(x=>x.value!==null).map(x=>({label:x.name,value:x.value})))+lineChart("میانگین درس‌های کلاس",subjects.map(x=>({label:x.name,value:x.value})))+'</div>'+lineChart("میانگین کلاس‌ها",classA.map(x=>({label:x.name,value:x.value})))+lineChart("مقایسه میانگین درس‌ها",subjects.map(x=>({label:x.name,value:x.value})))+lineChart("میانگین کلی دانش‌آموزان",studentA.filter(x=>x.value!==null).map(x=>({label:x.name,value:x.value})))+'<div class="panel" style="margin-top:14px"><h3>پیشرفت درسی دانش‌آموز</h3><p class="muted">'+(selected?esc(selected.name+" · "+selected.className):"هنوز دانش‌آموزی انتخاب نشده است")+'</p>'+individualCharts+'</div><div class="panel" style="margin-top:14px"><h3>میانگین هر دانش‌آموز در هر درس</h3>'+table(["دانش‌آموز","کلاس","درس","میانگین","تعداد نمره"],studentSubjectRows,"برای این فیلتر نمره‌ای وجود ندارد.")+'</div>';
+ };
+ ["analytics-subject","analytics-student"].forEach(id=>$("#"+id).onchange=draw);draw();
+}
+function renderExams(){
+  $("#page-actions").innerHTML='<button class="btn" id="add-online-exam">+ تعریف آزمون آنلاین</button>';
+  const regular=table(["نام آزمون","کلاس","درس","نوع","شاخه علوم","تاریخ","ضریب"],state.exams.map(x=>'<tr><td>'+esc(x.name)+'</td><td>'+esc(x.className)+'</td><td>'+esc(x.subject)+'</td><td>'+esc(x.assessmentType)+'</td><td>'+esc(x.scienceBranch||"—")+'</td><td>'+esc(x.examDate)+'</td><td>'+esc(x.coefficient)+'</td></tr>'));
+  const onlineRows=state.onlineExams.map(x=>'<tr><td>'+esc(x.name)+'</td><td>'+esc(x.className)+'</td><td>'+esc(x.subject)+'</td><td>'+esc(x.duration)+' دقیقه</td><td>'+(x.published?'منتشر شده':'پیش‌نویس')+'</td><td>'+(x.published?'—':'<button class="btn small" data-publish="'+esc(x.id)+'">انتشار</button>')+'</td></tr>');
+  $("#page").innerHTML='<div class="class-context"><span>آزمون‌های کلاس <strong>'+esc(state.selectedClass)+'</strong></span></div><section class="panel"><h3>آزمون‌های آنلاین</h3><p class="muted">سوالات، چهار گزینه و پاسخ درست را خودتان وارد کنید. آزمون فقط پس از انتشار برای دانش‌آموزان کلاس قابل مشاهده می‌شود.</p>'+table(["نام","کلاس","درس","مدت","وضعیت","عملیات"],onlineRows,"هنوز آزمون آنلاین تعریف نشده است.")+'<button class="btn ghost" id="online-results" style="margin-top:12px">مشاهده نتایج دانش‌آموزان</button><div id="online-result-view" style="margin-top:12px"></div></section><section class="panel" style="margin-top:14px"><h3>آزمون‌های معمولی / ثبت نمره</h3>'+regular+'</section>';
+  $("#online-results").onclick=async()=>{try{const r=await api("online-exams/results");$("#online-result-view").innerHTML=table(["نام آزمون","دانش‌آموز","کد","درس","نمره","زمان ثبت"],(r.items||[]).map(x=>'<tr><td>'+esc(x.examName)+'</td><td>'+esc(x.studentName)+'</td><td>'+esc(x.studentCode)+'</td><td>'+esc(x.subject)+'</td><td>'+esc(x.score)+' / '+esc(x.total)+'</td><td>'+esc(x.submittedAt?new Date(x.submittedAt).toLocaleString("fa-IR"):"—")+'</td></tr>'));}catch(e){notify(e.message,"error")}};
+  $("#add-online-exam").onclick=()=>{
+    const base=textField("نام آزمون","name","","text",'required maxlength="120"')+selectField("درس",state.subjects.map(s=>s.name),"subject")+textField("مدت آزمون (دقیقه)","duration","20","number",'required min="1" max="240"')+
+    '<div class="field"><label for="question-count">تعداد سؤال‌های آزمون</label><input id="question-count" name="questionCount" type="number" min="1" max="100" step="1" value="1" required><small class="muted">با تعیین تعداد، دقیقاً به همان تعداد فرم سؤال ساخته می‌شود (حداکثر ۱۰۰ سؤال).</small></div><div id="question-editor"></div>';
+    modal("تعریف آزمون آنلاین",base,async form=>{
+      const count=Number(form.elements.questionCount.value);
+      if(!Number.isInteger(count)||count<1||count>100)throw new Error("تعداد سؤال باید بین ۱ تا ۱۰۰ باشد.");
+      const questions=[];
+      for(let i=0;i<count;i++){
+        const text=form.querySelector('[name="qtext-'+i+'"]').value.trim();
+        const options=[0,1,2,3].map(j=>form.querySelector('[name="qopt-'+i+'-'+j+'"]').value.trim());
+        const correct=Number(form.querySelector('[name="qcorrect-'+i+'"]').value);
+        if(!text||options.some(x=>!x))throw new Error("متن سؤال و هر چهار گزینه برای همه سؤال‌ها باید تکمیل شود.");
+        if(!Number.isInteger(correct)||correct<0||correct>3)throw new Error("گزینه پاسخ صحیح نامعتبر است.");
+        questions.push({text,options,correct});
+      }
+      await api("online-exams",{method:"POST",body:JSON.stringify({name:form.elements.name.value,className:state.selectedClass,subject:form.elements.subject.value,duration:Number(form.elements.duration.value),questions})});
+    });
+    const form=$("#modalform"),editor=$("#question-editor"),countInput=$("#question-count");
+    const saved=[];
+    const readCurrent=()=>{
+      const n=Number(countInput.value)||0;
+      for(let i=0;i<n;i++){
+        const t=form.querySelector('[name="qtext-'+i+'"]');
+        if(t)saved[i]={text:t.value,options:[0,1,2,3].map(j=>form.querySelector('[name="qopt-'+i+'-'+j+'"]')?.value||""),correct:form.querySelector('[name="qcorrect-'+i+'"]')?.value||"0"};
+      }
+    };
+    const renderQuestionForms=()=>{
+      readCurrent();
+      const n=Math.max(0,Math.min(100,Number(countInput.value)||0));
+      editor.innerHTML=Array.from({length:n},(_,i)=>{
+        const q=saved[i]||{text:"",options:["","","",""],correct:"0"};
+        return '<section class="panel" style="margin:12px 0"><h3>سؤال '+(i+1)+'</h3><div class="field"><label>صورت سؤال '+(i+1)+'</label><textarea name="qtext-'+i+'" rows="3" required placeholder="متن صورت سؤال را وارد کنید">'+esc(q.text)+'</textarea></div>'+[0,1,2,3].map(j=>'<div class="field"><label>گزینه '+["۱","۲","۳","۴"][j]+'</label><input name="qopt-'+i+'-'+j+'" type="text" required value="'+esc(q.options[j])+'" placeholder="متن گزینه '+["۱","۲","۳","۴"][j]+'"></div>').join("")+'<div class="field"><label>شماره پاسخ صحیح</label><select name="qcorrect-'+i+'" required><option value="0" '+(q.correct==="0"?"selected":"")+'>۱</option><option value="1" '+(q.correct==="1"?"selected":"")+'>۲</option><option value="2" '+(q.correct==="2"?"selected":"")+'>۳</option><option value="3" '+(q.correct==="3"?"selected":"")+'>۴</option></select><small class="muted">فقط شماره گزینه صحیح را انتخاب کنید.</small></div></section>';
+      }).join("");
+    };
+    countInput.addEventListener("input",renderQuestionForms);
+    renderQuestionForms();
+  };
+  $("#page").querySelectorAll("[data-publish]").forEach(btn=>btn.onclick=async()=>{try{await api("online-exams/"+encodeURIComponent(btn.dataset.publish)+"/publish",{method:"PATCH"});await load();render();notify("آزمون منتشر شد و برای دانش‌آموزان کلاس نمایش داده می‌شود.");}catch(e){notify(e.message,"error")}});
+}
+function renderAIAnalyzer(){
+ $("#page-actions").innerHTML="";
+ const studentOptions=state.students.filter(s=>s.className===state.selectedClass).map(s=>'<option value="'+esc(s.code)+'">'+esc(s.name)+'</option>').join("");
+ $("#page").innerHTML='<section class="panel ai-panel"><div class="ai-head"><div><span class="ai-kicker">NOMREYAR INTELLIGENCE</span><h3>آنالیزور هوشمند</h3><p class="muted">تحلیل عملکرد کلاس یا بررسی فردی نقاط قوت و درس‌های نیازمند تقویت</p></div><span class="ai-orb">AI</span></div><div class="class-context"><span>کلاس فعال: <strong>'+esc(state.selectedClass)+'</strong></span><span class="muted">اطلاعات هویتی دانش‌آموز برای Gemini ارسال نمی‌شود.</span></div><div class="field"><label for="ai-student">نوع تحلیل</label><select id="ai-student"><option value="">تحلیل کلی کلاس</option>'+studentOptions+'</select><small class="muted">برای گزارش فردی، نام دانش‌آموز را انتخاب کن.</small></div><div class="field"><label for="ai-question">درخواست تحلیل</label><textarea id="ai-question" rows="3" maxlength="1000" placeholder="مثلاً نقاط قوت و ضعف درسی، درس‌های نیازمند تمرین و پیشنهادهای بهبود را بررسی کن."></textarea></div><button class="btn" id="run-ai-analysis">شروع تحلیل هوشمند</button><div id="ai-result" class="ai-result"><div class="empty">پس از ارسال درخواست، گزارش تحلیلی اینجا نمایش داده می‌شود.</div></div></section>';
+ $("#run-ai-analysis").onclick=async()=>{
+  const button=$("#run-ai-analysis"),question=$("#ai-question").value.trim(),studentCode=$("#ai-student").value;
+  if(!question){notify("لطفاً موضوع تحلیل را بنویس.","error");return;}
+  setBusy(button,true,studentCode?"در حال تحلیل عملکرد دانش‌آموز...":"در حال تحلیل داده‌های کلاس...");
+  $("#ai-result").innerHTML='<div class="empty">در حال بررسی نمره‌ها و آماده‌سازی گزارش…</div>';
+  try{
+   const result=await api("ai/analyze",{method:"POST",body:JSON.stringify({className:state.selectedClass,question,studentCode})});
+   $("#ai-result").innerHTML='<h4>'+esc(result.reportTitle||"گزارش هوشمند")+'</h4><div class="ai-answer">'+esc(result.analysis).replace(/\\n/g,"<br>")+'</div>';
+  }catch(error){$("#ai-result").innerHTML='<div class="notice">'+esc(error.message)+'</div>';}
+  finally{setBusy(button,false);}
+ };
+}
+function renderTeachers(){
+  $("#page-actions").innerHTML='<button class="btn" id="addteacher">+ افزودن معلم</button>';
+  $("#page").innerHTML='<section class="panel"><div class="class-context"><span>مدیریت مستقل حساب‌های معلمان</span><span class="muted">فقط مدیر سامانه</span></div>'+table(["نام","ایمیل","کلاس‌های مجاز","درس‌های مجاز","وضعیت"],state.teachers.map(t=>'<tr><td>'+esc(t.name)+'</td><td>'+esc(t.email)+'</td><td>'+esc(t.classes.join("، "))+'</td><td>'+esc(t.subjects.join("، "))+'</td><td>'+(t.active?"فعال":"غیرفعال")+"</td></tr>"))+"</section>";
+  $("#addteacher").onclick=()=>modal("ایجاد حساب معلم",textField("نام معلم","name","","text",'required maxlength="80"')+textField("ایمیل","email","","email","required")+textField("رمز اولیه (حداقل ۸ کاراکتر)","password","","password",'required minlength="8"')+'<div class="field"><label>کلاس‌های مجاز (انتخاب چندگانه)</label><select name="classes" multiple size="4" required>'+state.classes.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join("")+'</select></div><div class="field"><label>درس‌های مجاز (انتخاب چندگانه)</label><select name="subjects" multiple size="8" required>'+state.subjects.map(x=>'<option value="'+esc(x.name)+'">'+esc(x.name)+'</option>').join("")+'</select></div>',async form=>{
+    const classes=[...form.elements.classes.selectedOptions].map(x=>x.value),subjects=[...form.elements.subjects.selectedOptions].map(x=>x.value);
+    await api("teachers",{method:"POST",body:JSON.stringify({name:form.elements.name.value,email:form.elements.email.value,password:form.elements.password.value,classes,subjects})});
+  });
+}
+function renderReportCard(){
+ $("#page-actions").innerHTML='<button class="btn" id="download-report">دریافت تصویر کارنامه</button>';
+ const list=state.subjects.filter(s=>s.category!=="زیرشاخه علوم");
+ $("#page").innerHTML='<div class="panel"><div class="filters"><select id="report-student"><option value="">انتخاب دانش‌آموز</option>'+state.students.map(s=>'<option value="'+esc(s.code)+'">'+esc(s.name+' · '+s.className)+'</option>').join("")+'</select></div><p class="muted">کارنامه با نمرات ثبت‌شده ساخته می‌شود. تصویر فقط روی دستگاه شما تولید و دانلود می‌شود و روی هاست ذخیره نمی‌شود.</p><div style="overflow:auto;text-align:center"><canvas id="report-canvas" width="1024" height="1448" style="width:min(100%,720px);height:auto;border-radius:12px;border:1px solid #d8deea;background:#fff"></canvas></div></div>';
+ const canvas=$("#report-canvas"),ctx=canvas.getContext("2d");
+ const draw=()=>{
+  const code=$("#report-student").value,s=state.students.find(x=>x.code===code);
+  ctx.clearRect(0,0,1024,1448);
+  const bg=ctx.createLinearGradient(0,0,1024,1448);bg.addColorStop(0,"#f9fbff");bg.addColorStop(1,"#e9f0ff");ctx.fillStyle=bg;ctx.fillRect(0,0,1024,1448);
+  ctx.strokeStyle="#c18a24";ctx.lineWidth=12;ctx.strokeRect(20,20,984,1408);ctx.strokeStyle="#10254b";ctx.lineWidth=4;ctx.strokeRect(34,34,956,1380);
+  ctx.textAlign="center";ctx.fillStyle="#10254b";ctx.font="bold 34px Vazirmatn,Tahoma";ctx.fillText("کارنامه تحصیلی",512,105);
+  ctx.font="bold 22px Vazirmatn,Tahoma";ctx.fillText("مدرسه هدف برتر · دوره متوسطه",512,148);
+  ctx.font="18px Vazirmatn,Tahoma";ctx.fillText("سال تحصیلی ۱۴۰۵–۱۴۰۶",512,184);
+  ctx.textAlign="right";ctx.font="bold 21px Vazirmatn,Tahoma";ctx.fillText("نام دانش‌آموز: "+(s?s.name:"—"),950,248);ctx.fillText("کلاس: "+(s?s.className:"—"),480,248);
+  ctx.font="16px Vazirmatn,Tahoma";ctx.fillStyle="#46536b";ctx.fillText("کد دانش‌آموزی: "+(s?s.code:"—"),950,285);
+  const top=330,headerH=58,rowH=Math.min(49,760/Math.max(list.length,1)),cols=[940,690,490,290,70],widths=[0,250,200,200,220];
+  ctx.fillStyle="#10254b";ctx.fillRect(48,top,928,headerH);ctx.fillStyle="#fff";ctx.font="bold 18px Vazirmatn,Tahoma";ctx.textAlign="center";
+  ["ردیف","نام درس","نمره مستمر","نمره پایانی","معدل درس"].forEach((t,i)=>ctx.fillText(t,(cols[i]+(i===0?0:cols[i-1]))/2,top+37));
+  const grades=s?state.grades.filter(g=>g.studentCode===s.code):[];
+  const avgFor=arr=>{let sum=0,w=0;arr.forEach(g=>{const v=Number(g.score),k=Number(g.coefficient)||1;if(Number.isFinite(v)){sum+=v*k;w+=k;}});return w?sum/w:null;};
+  list.forEach((sub,i)=>{
+   const y=top+headerH+i*rowH;ctx.fillStyle=i%2?"#edf2fb":"#fff";ctx.fillRect(48,y,928,rowH);ctx.strokeStyle="#aab8cf";ctx.lineWidth=1;ctx.strokeRect(48,y,928,rowH);
+   const gs=grades.filter(g=>g.subject===sub.name),cont=gs.filter(g=>/مستمر|فعالیت کلاسی/i.test(g.assessmentType||"")),finals=gs.filter(g=>/پایانی|کتبی|امتحان/i.test(g.assessmentType||""));
+   const vals=[String(i+1),sub.name,avgFor(cont),avgFor(finals),avgFor(gs)];
+   ctx.fillStyle="#172b50";ctx.font="bold 17px Vazirmatn,Tahoma";ctx.textAlign="center";
+   const centers=[940,800,590,390,160];vals.forEach((v,j)=>ctx.fillText(j<2?v:(v===null?"—":v.toFixed(2)),centers[j],y+rowH/2+7));
+  });
+  const tableEnd=top+headerH+list.length*rowH+22,overall=avgFor(grades),same=state.students.filter(st=>!s||st.className===s.className).map(st=>({code:st.code,avg:avgFor(state.grades.filter(g=>g.studentCode===st.code))})).filter(x=>x.avg!==null).sort((a,b)=>b.avg-a.avg),rank=s?same.findIndex(x=>x.code===s.code)+1:0;
+  const boxY=Math.min(tableEnd,1120);
+  ctx.fillStyle="#10254b";ctx.font="bold 20px Vazirmatn,Tahoma";ctx.textAlign="center";
+  const summary=[["معدل کل",overall===null?"—":overall.toFixed(2)+" از ۲۰"],["رتبه در کلاس",rank?rank+" از "+same.length:"—"],["وضعیت قبولی",overall===null?"بدون نمره":overall>=10?"قبول":"نیازمند بررسی"]];
+  summary.forEach((x,i)=>{const x0=60+i*305;ctx.fillStyle="#fff";ctx.strokeStyle="#c18a24";ctx.lineWidth=4;ctx.fillRect(x0,boxY,285,105);ctx.strokeRect(x0,boxY,285,105);ctx.fillStyle="#10254b";ctx.fillText(x[0],x0+142,boxY+35);ctx.font="bold 23px Vazirmatn,Tahoma";ctx.fillText(x[1],x0+142,boxY+75);ctx.font="bold 20px Vazirmatn,Tahoma";});
+  ctx.fillStyle="#10254b";ctx.textAlign="right";ctx.font="bold 20px Vazirmatn,Tahoma";ctx.fillText("توضیحات:",950,Math.min(boxY+165,1320));ctx.strokeStyle="#9eacc1";ctx.beginPath();ctx.moveTo(70,Math.min(boxY+205,1360));ctx.lineTo(950,Math.min(boxY+205,1360));ctx.stroke();
+  ctx.font="bold 19px Vazirmatn,Tahoma";ctx.textAlign="center";ctx.fillText("امضای مدیر مدرسه",760,Math.min(boxY+270,1400));ctx.fillText("امضای معلم",260,Math.min(boxY+270,1400));
+  if(!s){ctx.fillStyle="#66758d";ctx.font="24px Vazirmatn,Tahoma";ctx.fillText("برای مشاهده کارنامه، یک دانش‌آموز انتخاب کنید",512,800);}
+ };
+ $("#report-student").onchange=draw;draw();
+ $("#download-report").onclick=()=>{if(!$("#report-student").value){notify("ابتدا دانش‌آموز را انتخاب کنید.","error");return;}const a=document.createElement("a");a.download="کارنامه-"+($("#report-student").selectedOptions[0]?.textContent||"دانش‌آموز")+".png";a.href=canvas.toDataURL("image/png");a.click();};
+}
+function filterClassData(){
+  const cl=state.selectedClass;
+  state.students=cl?state.allStudents.filter(x=>x.className===cl):state.allStudents.slice();
+  state.grades=cl?state.allGrades.filter(x=>x.className===cl):state.allGrades.slice();
+  state.exams=cl?state.allExams.filter(x=>x.className===cl):state.allExams.slice();
+  state.onlineExams=cl?state.allOnlineExams.filter(x=>x.className===cl):state.allOnlineExams.slice();
+}
+function updateClassStats(){
+  const students=$("#s-students"),grades=$("#s-grades"),classes=$("#s-classes");
+  if(students)students.textContent=state.students.length;
+  if(grades)grades.textContent=state.grades.length;
+  if(classes)classes.textContent=state.selectedClass?"۱":state.classes.length;
+}
+
+let classOrbit={initialized:false,active:0,show:null};
+
+/* ===== Three.js WebGL helix loader (progressive enhancement) ===== */
+const threeLoader=(()=>{
+  let pending=null;
+  return function loadThree(){
+    if(window.THREE&&window.THREE.Revision)return Promise.resolve(window.THREE);
+    if(pending)return pending;
+    const sources=[
+      "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js",
+      "https://unpkg.com/three@0.160.0/build/three.min.js"
+    ];
+    pending=new Promise((resolve,reject)=>{
+      let index=0;
+      const attempt=()=>{
+        if(index>=sources.length){pending=null;reject(new Error("three-load-failed"));return;}
+        const script=document.createElement("script");
+        script.src=sources[index++];
+        script.async=true;
+        script.onload=()=>{(window.THREE&&window.THREE.Revision)?resolve(window.THREE):attempt();};
+        script.onerror=()=>attempt();
+        document.head.appendChild(script);
+      };
+      attempt();
+    });
+    return pending;
+  };
+})();
+
+async function createWebGLHelix(canvas,names,colors,getActive,onSelect){
+  const THREE=await threeLoader();
+  const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+  renderer.setClearColor(0x000000,0);
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure=1.15;
+  const scene=new THREE.Scene();
+  scene.fog=new THREE.FogExp2(0x080f20,.032);
+  const camera=new THREE.PerspectiveCamera(46,1,.1,120);
+  camera.position.set(0,1.15,9.4);
+
+  /* lighting */
+  scene.add(new THREE.AmbientLight(0x3a4d7e,.9));
+  const key=new THREE.PointLight(0x6c8cff,95,42,2);key.position.set(-3.4,3.6,6.4);scene.add(key);
+  const fill=new THREE.PointLight(0x2fd8cd,55,36,2);fill.position.set(4.2,-2.4,5.2);scene.add(fill);
+  const rim=new THREE.DirectionalLight(0xbccfff,.75);rim.position.set(0,6,-8);scene.add(rim);
+
+  /* glowing core + spiral ribbon */
+  const core=new THREE.Mesh(new THREE.SphereGeometry(.34,32,32),new THREE.MeshBasicMaterial({color:0xcfe2ff}));
+  const halo=new THREE.Mesh(new THREE.SphereGeometry(.62,32,32),new THREE.MeshBasicMaterial({color:0x5b7df0,transparent:true,opacity:.18}));
+  const coreGroup=new THREE.Group();coreGroup.add(core,halo);scene.add(coreGroup);
+  const spiralPts=[];
+  for(let i=0;i<=220;i++){const t=i/220,a=t*Math.PI*7,r=.6+t*2.5;spiralPts.push(new THREE.Vector3(Math.cos(a)*r,(t-.5)*6.6,Math.sin(a)*r));}
+  const spiral=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(spiralPts),240,.026,6,false),
+    new THREE.MeshStandardMaterial({color:0x6f9bff,emissive:0x274a9e,emissiveIntensity:1.15,metalness:.65,roughness:.3,transparent:true,opacity:.6}));
+  scene.add(spiral);
+  const spiralPts2=[];
+  for(let i=0;i<=220;i++){const t=i/220,a=t*Math.PI*7+Math.PI,r=.6+t*2.5;spiralPts2.push(new THREE.Vector3(Math.cos(a)*r,(t-.5)*-6.6,Math.sin(a)*r));}
+  const spiral2=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(spiralPts2),240,.018,6,false),
+    new THREE.MeshStandardMaterial({color:0x2fd8cd,emissive:0x0c6a66,emissiveIntensity:1.1,metalness:.6,roughness:.35,transparent:true,opacity:.42}));
+  scene.add(spiral2);
+
+  /* floating math glyphs */
+  const glyphCanvas=document.createElement("canvas");glyphCanvas.width=glyphCanvas.height=128;
+  const gctx=glyphCanvas.getContext("2d");
+  const makeGlyph=text=>{
+    gctx.clearRect(0,0,128,128);gctx.fillStyle="#bcd4ff";gctx.font="bold 92px Arial";gctx.textAlign="center";gctx.textBaseline="middle";gctx.fillText(text,64,70);
+    const texture=new THREE.CanvasTexture(glyphCanvas);texture.needsUpdate=true;
+    const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:texture.clone(),transparent:true,opacity:.34,depthWrite:false}));
+    texture.dispose();sprite.scale.setScalar(.85);return sprite;
+  };
+  const glyphs=["π","√","∑","∞","Δ","±","≈","∫"].map(makeGlyph);
+  glyphs.forEach((g,i)=>{const a=i/glyphs.length*Math.PI*2,r=5.6+((i*7)%3);g.position.set(Math.cos(a)*r,(i%4-1.5)*2.2,Math.sin(a)*r*.6-2);scene.add(g);});
+
+  /* particle field */
+  const starCount=420,positions=new Float32Array(starCount*3);
+  for(let i=0;i<starCount;i++){positions[i*3]=(Math.random()-.5)*42;positions[i*3+1]=(Math.random()-.5)*24;positions[i*3+2]=(Math.random()-.5)*30-4;}
+  const starGeo=new THREE.BufferGeometry();starGeo.setAttribute("position",new THREE.BufferAttribute(positions,3));
+  const stars=new THREE.Points(starGeo,new THREE.PointsMaterial({color:0x9fc0ff,size:.055,transparent:true,opacity:.75,sizeAttenuation:true}));
+  scene.add(stars);
+
+  /* glassy class crystals on the orbit ring */
+  const count=Math.max(names.length,1),ringRadius=3.35;
+  const crystals=names.map((name,index)=>{
+    const group=new THREE.Group();
+    const color=new THREE.Color(colors[index%colors.length]);
+    const body=new THREE.Mesh(new THREE.IcosahedronGeometry(.62,0),new THREE.MeshPhysicalMaterial({color,metalness:.4,roughness:.16,clearcoat:1,clearcoatRoughness:.22,emissive:color.clone().multiplyScalar(.22),transparent:true,opacity:.94}));
+    const cage=new THREE.Mesh(new THREE.IcosahedronGeometry(.86,0),new THREE.MeshBasicMaterial({color,wireframe:true,transparent:true,opacity:.3}));
+    const glow=new THREE.Sprite(new THREE.SpriteMaterial({color,map:(()=>{const c=document.createElement("canvas");c.width=c.height=128;const x=c.getContext("2d");const grad=x.createRadialGradient(64,64,4,64,64,64);grad.addColorStop(0,"rgba(255,255,255,.85)");grad.addColorStop(.35,"rgba(255,255,255,.22)");grad.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=grad;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c);})(),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));
+    glow.scale.setScalar(2.6);
+    group.add(body,cage,glow);
+    const angle=index/count*Math.PI*2;
+    group.userData={index,angle,body,cage,glow};
+    group.position.set(Math.sin(angle)*ringRadius,0,Math.cos(angle)*ringRadius);
+    scene.add(group);
+    return group;
+  });
+
+  let raf=0,pointerTX=0,pointerTY=0,pointerX=0,pointerY=0,time=0,last=performance.now(),rendered=false,disposed=false;
+  const ease=v=>v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2;
+  let transition=null;
+
+  function layout(now){
+    const active=getActive();
+    crystals.forEach(group=>{
+      const {index,angle,body,cage}=group.userData;
+      let delta=((index-active)%count+count*1.5)%count;if(delta>count/2)delta-=count;
+      let target=angle+delta*(Math.PI*2/count);
+      if(transition&&transition.to===index){const k=ease(Math.min(1,(now-transition.start)/transition.ms));target=transition.from+(target-transition.from)*k;}
+      const spin=reduced?0:now*.0004;
+      group.position.set(Math.sin(target)*ringRadius,Math.sin(now*.0011+index*1.7)*.16,Math.cos(target)*ringRadius);
+      const front=Math.max(0,Math.cos(target));
+      const s=index===active?1.22:.72+front*.4;
+      group.scale.setScalar(s);
+      body.rotation.y=spin+index;body.rotation.x=spin*.6;
+      cage.rotation.y=-spin*.8;cage.rotation.z=spin*.5;
+      group.userData.glow.material.opacity=index===active?.85:.25+front*.3;
+    });
+    if(transition&&now-transition.start>=transition.ms)transition=null;
+  }
+
+  function renderFrame(now){
+    if(disposed)return;
+    time+=reduced?0:(now-last)*.001;last=now;
+    pointerX+=(pointerTX-pointerX)*.06;pointerY+=(pointerTY-pointerY)*.06;
+    spiral.rotation.y=time*(reduced?0:.12);spiral2.rotation.y=-time*(reduced?0:.09);
+    coreGroup.rotation.y=time*.4;halo.scale.setScalar(1+Math.sin(time*1.6)*(reduced?0:.08));
+    stars.rotation.y=time*.012;
+    glyphs.forEach((g,i)=>{if(!reduced)g.position.y+=Math.sin(time*.8+i*1.3)*.0016;});
+    camera.position.x=pointerX*1.1;camera.position.y=1.15-pointerY*.7;camera.lookAt(0,0,0);
+    layout(now);
+    renderer.render(scene,camera);
+    rendered=true;
+  }
+
+  function tick(now){if(disposed)return;raf=requestAnimationFrame(tick);if(document.hidden)return;renderFrame(now);}
+
+  function resize(){
+    const parent=canvas.parentElement,rect=parent.getBoundingClientRect();
+    const width=Math.max(280,rect.width),height=Math.max(220,rect.height);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.8));
+    renderer.setSize(width,height,false);
+    camera.aspect=width/height;camera.updateProjectionMatrix();
+    if(!raf||reduced)renderFrame(performance.now());
+  }
+
+  function pick(clientX,clientY){
+    const rect=canvas.getBoundingClientRect();
+    const ndc=new THREE.Vector2(((clientX-rect.left)/rect.width)*2-1,-((clientY-rect.top)/rect.height)*2+1);
+    const raycaster=new THREE.Raycaster();raycaster.setFromCamera(ndc,camera);
+    const hits=raycaster.intersectObjects(crystals.map(g=>g.userData.body));
+    if(hits.length){const group=crystals.find(g=>g.userData.body===hits[0].object);if(group){onSelect(group.userData.index,true);return true;}}
+    return false;
+  }
+  canvas.addEventListener("click",event=>{pick(event.clientX,event.clientY);});
+
+  resize();
+  window.addEventListener("resize",resize,{passive:true});
+  raf=requestAnimationFrame(tick);
+
+  return {
+    ok:true,
+    get rendered(){return rendered;},
+    animateTo(index){const current=getActive();if(index===current)return;const fromAngle=crystals[index]?crystals[index].userData.angle:0;transition={to:index,from:fromAngle,start:performance.now(),ms:650};},
+    renderOnce(){renderFrame(performance.now());},
+    setPointer(x,y){pointerTX=Math.max(-1,Math.min(1,x));pointerTY=Math.max(-1,Math.min(1,y));},
+    dispose(){disposed=true;cancelAnimationFrame(raf);window.removeEventListener("resize",resize);renderer.dispose();}
+  };
+}
+
+function initClassOrbit(){
+  if(classOrbit.initialized){classOrbit.show?.();return;}
+  const root=$("#class-orbit"),stage=$("#orbit-stage"),world=$("#orbit-world"),cardsHost=$("#orbit-cards");
+  if(!root||!stage||!world||!cardsHost)return;
+  const stored=(state.classes||[]).filter(Boolean).map(String);
+  const preferred=["خیام","فردوسی","حافظ","مولانا"];
+  const names=stored.length?preferred.filter(name=>stored.includes(name)).concat(stored.filter(name=>!preferred.includes(name))):preferred.slice();
+  const colors=["#6687ef","#25aaa9","#9574e6","#d39b45"];
+  const count=names.length;
+  if(!count)return;
+  const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let active=Math.max(0,names.indexOf(state.selectedClass));
+  let frame=0,wheelLock=0,pointerX=0,pointerY=0,targetX=0,targetY=0,touchStart=null;
+  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+  const fa=n=>Number(n).toLocaleString("fa-IR");
+  cardsHost.innerHTML=names.map((name,index)=>{
+    const number=String(index+1).padStart(2,"0");
+    return '<button type="button" class="orbit-card" data-class-index="'+index+'" aria-pressed="false" aria-label="انتخاب کلاس '+esc(name)+'" style="--card-accent:'+colors[index%colors.length]+'">'+
+      '<span class="orbit-card-top"><span class="orbit-card-tag">NOMREYAR · CLASS '+number+'</span><span class="orbit-card-mark">'+number+'</span></span>'+
+      '<strong class="orbit-card-title">'+esc(name)+'</strong>'+
+      '<span class="orbit-card-bottom"><span>ورود به فضای کلاس</span><b>↗</b></span>'+
+      '</button>';
+  }).join("");
+  const cards=[...cardsHost.querySelectorAll(".orbit-card")];
+
+  function updateCaption(){
+    const counter=$("#orbit-count"),number=$("#orbit-number"),name=$("#orbit-class-name");
+    if(counter)counter.textContent=fa(active+1)+" / "+fa(count);
+    if(number)number.textContent=fa(active+1)+" از "+fa(count);
+    if(name)name.textContent=names[active]||"کلاس";
+    cards.forEach((card,index)=>{
+      const selected=index===active;
+      card.classList.toggle("is-active",selected);
+      card.setAttribute("aria-pressed",String(selected));
+    });
+  }
+
+  function paint(now){
+    const w=Math.max(280,stage.clientWidth||window.innerWidth);
+    const mobile=w<700;
+    const rx=Math.min(w*(mobile?.43:.37),mobile?235:520);
+    const rz=mobile?142:230;
+    const pitch=mobile?27:38;
+    const drift=reduced?0:Math.sin(now*.00042)*1.8;
+    cards.forEach((card,index)=>{
+      let slot=(index-active+count)%count;
+      if(slot>count/2)slot-=count;
+      const angle=slot*(360/count)+drift;
+      const rad=angle*Math.PI/180;
+      const depth=Math.cos(rad);
+      const x=Math.sin(rad)*rx;
+      const z=depth*rz;
+      const y=(-slot*pitch)-(Math.sin(rad)*10)+(reduced?0:Math.sin(now*.00065+index)*4);
+      const yaw=-Math.sin(rad)*20;
+      const scale=index===active?1.035:(.83+((depth+1)/2)*.15);
+      const opacity=.24+((depth+1)/2)*.76;
+      card.style.transform="translate(-50%,-50%) translate3d("+x.toFixed(2)+"px,"+y.toFixed(2)+"px,"+z.toFixed(2)+"px) rotateY("+yaw.toFixed(2)+"deg) scale("+scale.toFixed(3)+")";
+      card.style.opacity=String(opacity);
+      card.style.zIndex=String(30+Math.round(z));
+      card.style.filter=index===active?"saturate(1.12) brightness(1.06)":"saturate(.82) brightness(.9)";
+      card.style.pointerEvents=opacity<.3?"none":"auto";
+    });
+    pointerX+=(targetX-pointerX)*.055;
+    pointerY+=(targetY-pointerY)*.055;
+    world.style.transform="rotateX("+(pointerY*3.2).toFixed(2)+"deg) rotateY("+(pointerX*4.5).toFixed(2)+"deg)";
+  }
+
+  function choose(index,fromScene){
+    active=(index+count)%count;
+    classOrbit.active=active;
+    updateCaption();
+    if(webgl){if(!fromScene)webgl.animateTo(active);if(!frame)webgl.renderOnce();}
+    else{paint(performance.now());layoutFallbackCards();}
+  }
+
+  /* Reliable HTML class cards: built immediately so the picker works even without WebGL or CDN */
+  const fallbackHost=$("#orbit-fallback");
+  function buildFallbackCards(){
+    if(!fallbackHost||fallbackHost.childElementCount)return;
+    fallbackHost.innerHTML=names.map((name,index)=>{
+      const number=String(index+1).padStart(2,"0");
+      return '<button type="button" class="orbit-fallback-card" data-class-index="'+index+'" aria-label="انتخاب کلاس '+esc(name)+'" style="--accent:'+colors[index%colors.length]+'">'+
+        '<span>NOMREYAR · CLASS '+number+'</span><strong>'+esc(name)+'</strong><small>ورود به فضای کلاس ↗</small></button>';
+    }).join("");
+    layoutFallbackCards();
+  }
+  function layoutFallbackCards(){
+    if(!fallbackHost)return;
+    const items=[...fallbackHost.querySelectorAll(".orbit-fallback-card")];
+    const w=Math.max(280,stage.clientWidth||window.innerWidth),mobile=w<700;
+    const rx=mobile?w*.36:Math.min(w*.34,470),rz=mobile?150:250,pitch=mobile?26:36;
+    items.forEach((card,index)=>{
+      let slot=(index-active+count)%count;if(slot>count/2)slot-=count;
+      const angle=slot*(360/count)*Math.PI/180;
+      const depth=Math.cos(angle),x=Math.sin(angle)*rx,z=depth*rz;
+      const y=(-slot*pitch)-Math.sin(angle)*10;
+      const selected=index===active;
+      card.style.transform="translate(-50%,-50%) translate3d("+x.toFixed(1)+"px,"+y.toFixed(1)+"px,"+z.toFixed(1)+"px) rotateY("+(-Math.sin(angle)*22).toFixed(1)+"deg) scale("+(selected?1.04:.8+((depth+1)/2)*.14).toFixed(3)+")";
+      card.style.opacity=String(.3+((depth+1)/2)*.7);
+      card.style.zIndex=String(30+Math.round(z));
+      card.style.filter=selected?"saturate(1.15) brightness(1.06)":"saturate(.8) brightness(.88)";
+    });
+  }
+  function fallbackMode(error){
+    stage.classList.add("is-fallback");
+    buildFallbackCards();
+    if(fallbackHost)fallbackHost.style.display="grid";
+    layoutFallbackCards();
+    void error;
+  }
+  buildFallbackCards();
+  if(reduced)fallbackMode(new Error("reduced-motion"));
+
+  function enter(){
+    state.selectedClass=names[active];
+    filterClassData();
+    updateClassStats();
+    const activeName=$("#active-class-name");
+    if(activeName)activeName.textContent=state.selectedClass;
+    root.classList.add("hidden");
+    $("#app").classList.remove("hidden");
+    state.tab="students";
+    document.querySelectorAll("#nav button").forEach(button=>button.classList.toggle("active",button.dataset.tab==="students"));
+    render();
+  }
+
+  let webgl=null,webglFailed=reduced;
+
+  function startLoop(){
+    if(frame||reduced||root.classList.contains("hidden"))return;
+    const tick=now=>{
+      if(root.classList.contains("hidden")){frame=0;return;}
+      frame=requestAnimationFrame(tick);
+      if(!document.hidden){paint(now);layoutFallbackCards();}
+    };
+    frame=requestAnimationFrame(tick);
+  }
+
+  function bootWebGL(){
+    if(webgl||webglFailed)return;
+    const canvas=$("#orbit-canvas");
+    if(!canvas){fallbackMode(new Error("no-canvas"));return;}
+    Promise.resolve()
+      .then(()=>createWebGLHelix(canvas,names,colors,()=>active,(index)=>choose(index,true)))
+      .then(scene=>{
+        webgl=scene;
+        /* Keep the HTML cards visible until the first successful WebGL frame is on screen. */
+        setTimeout(()=>{
+          if(webgl&&webgl.rendered){
+            stage.classList.remove("is-fallback");
+            if(fallbackHost)fallbackHost.style.display="none";
+            if(cardsHost)cardsHost.style.display="none";
+          }else if(webgl){
+            webgl.dispose();webgl=null;fallbackMode(new Error("no-frame"));
+          }
+        },450);
+      })
+      .catch(error=>{webglFailed=true;fallbackMode(error);});
+  }
+
+  function show(){
+    $("#app").classList.add("hidden");
+    root.classList.remove("hidden");
+    const saved=names.indexOf(state.selectedClass);
+    active=saved>=0?saved:0;
+    classOrbit.active=active;
+    updateCaption();
+    paint(performance.now());
+    layoutFallbackCards();
+    startLoop();
+    bootWebGL();
+  }
+  classOrbit.show=show;
+
+  $("#orbit-prev").onclick=()=>choose(active-1);
+  $("#orbit-next").onclick=()=>choose(active+1);
+  $("#orbit-enter").onclick=enter;
+  $("#class-switch").onclick=show;
+  $("#class-switch-inline").onclick=show;
+  [cardsHost,fallbackHost].forEach(host=>host?.addEventListener("click",event=>{
+    const card=event.target.closest("[data-class-index]");
+    if(card)choose(Number(card.dataset.classIndex));
+  }));
+
+  root.addEventListener("wheel",event=>{
+    if(root.classList.contains("hidden"))return;
+    const delta=Math.abs(event.deltaY)>Math.abs(event.deltaX)?event.deltaY:event.deltaX;
+    if(Math.abs(delta)<12)return;
+    event.preventDefault();
+    const now=performance.now();
+    if(now-wheelLock<260)return;
+    wheelLock=now;
+    choose(active+(delta>0?1:-1));
+  },{passive:false});
+
+  stage.addEventListener("pointermove",event=>{
+    const rect=stage.getBoundingClientRect();
+    const nx=clamp(((event.clientX-rect.left)/rect.width-.5)*2,-1,1);
+    const ny=clamp(((event.clientY-rect.top)/rect.height-.5)*2,-1,1);
+    if(event.pointerType==="mouse"){targetX=nx;targetY=ny;}
+    webgl?.setPointer(nx,ny);
+  });
+  stage.addEventListener("pointerleave",()=>{targetX=0;targetY=0;webgl?.setPointer(0,0);});
+  stage.addEventListener("pointerdown",event=>{touchStart={x:event.clientX,y:event.clientY,id:event.pointerId};});
+  stage.addEventListener("pointerup",event=>{
+    if(!touchStart||touchStart.id!==event.pointerId)return;
+    const dx=event.clientX-touchStart.x,dy=event.clientY-touchStart.y;
+    touchStart=null;
+    if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy))choose(active+(dx<0?1:-1));
+  });
+  stage.addEventListener("pointercancel",()=>{touchStart=null;});
+
+  const onKey=event=>{
+    if(root.classList.contains("hidden"))return;
+    if(["ArrowRight","ArrowDown","PageDown"].includes(event.key)){event.preventDefault();choose(active+1);}
+    else if(["ArrowLeft","ArrowUp","PageUp"].includes(event.key)){event.preventDefault();choose(active-1);}
+    else if(event.key==="Home"){event.preventDefault();choose(0);}
+    else if(event.key==="End"){event.preventDefault();choose(count-1);}
+    else if(event.key==="Enter"||event.key===" "){
+      if(document.activeElement===root||document.activeElement===stage){event.preventDefault();enter();}
+    }
+  };
+  window.addEventListener("keydown",onKey);
+  window.addEventListener("resize",()=>{paint(performance.now());layoutFallbackCards();},{passive:true});
+  updateCaption();
+  paint(performance.now());
+  classOrbit.initialized=true;
+  startLoop();
+  if(!root.classList.contains("hidden"))bootWebGL();
+}
+
+
+function render(){
+  const titles={students:"مدیریت دانش‌آموزان",grades:"ثبت و مدیریت نمرات",exams:"آزمون‌ها",analytics:"میانگین‌گیر و نمودار",report:"کارنامه‌ساز",teachers:"مدیریت معلمان",classes:"کلاس‌ها و درس‌ها",ai:"هوش مصنوعی آنالیزور"};
+  $("#page-title").textContent=titles[state.tab]||"نمره‌یار";$("#page-actions").innerHTML="";
+  if(state.tab==="students")return renderStudents();
+  if(state.tab==="grades")return renderGrades();
+  if(state.tab==="analytics")return renderAnalytics();
+   if(state.tab==="report")return renderReportCard();
+  if(state.tab==="exams")return renderExams();
+  if(state.tab==="teachers")return renderTeachers();
+  if(state.tab==="ai")return renderAIAnalyzer();
+  if(state.tab==="classes"){
+    $("#page").innerHTML='<div class="panel"><h3>کلاس‌های فعال</h3>'+state.classes.map(x=>'<span class="pill">'+esc(x)+'</span> ').join("")+'<h3>درس‌های فعال</h3>'+table(["نام درس","گروه","درس مادر"],state.subjects.map(x=>'<tr><td>'+esc(x.name)+'</td><td>'+esc(x.category||"عمومی")+'</td><td>'+esc(x.parentSubject||"—")+'</td></tr>'))+'</div>';return;
+  }
+}
+// همیشه صفحه ورود نمایش داده شود؛ نشست قبلی خودکار وارد پنل نمی‌شود.
+state.user=null;
+$("#app").classList.add("hidden");
+$("#student-portal")?.remove();
+$("#userbar").classList.add("hidden");
+$("#loginbox").classList.remove("hidden");
+api("logout",{method:"POST"}).catch(()=>{});
 </script></body></html>

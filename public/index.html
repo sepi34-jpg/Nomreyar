@@ -277,6 +277,37 @@ button,input,select,textarea{max-width:100%;min-width:0}
   #class-orbit .orbit-hint{display:none}
 }
 
+/* ===== Futuristic layer: WebGL helix canvas + ambient aurora ===== */
+#orbit-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;pointer-events:auto;border:0;background:transparent}
+.orbit-stage.is-fallback #orbit-canvas{display:none!important}
+.orbit-aurora{position:absolute;inset:-12%;z-index:0;pointer-events:none;overflow:hidden;filter:blur(70px);opacity:.5}
+.orbit-aurora i{position:absolute;display:block;width:46vmax;height:46vmax;border-radius:50%;mix-blend-mode:screen;animation:nomreyarAurora 26s ease-in-out infinite alternate}
+.orbit-aurora i:nth-child(1){left:-14%;top:-22%;background:radial-gradient(circle,#2b4f9e 0%,transparent 62%)}
+.orbit-aurora i:nth-child(2){right:-18%;bottom:-26%;background:radial-gradient(circle,#1a7f7a 0%,transparent 60%);animation-delay:-9s}
+.orbit-aurora i:nth-child(3){left:38%;bottom:-34%;background:radial-gradient(circle,#5b3fa8 0%,transparent 58%);animation-delay:-16s}
+@keyframes nomreyarAurora{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(5%,4%,0) scale(1.16)}}
+#class-orbit .orbit-world{position:absolute;inset:0;transform-style:preserve-3d;z-index:1}
+#class-orbit .orbit-cards{z-index:2}
+#class-orbit .orbit-fallback{z-index:2}
+.orbit-live-dot{animation:nomreyarPulse 2.4s ease-in-out infinite}
+@keyframes nomreyarPulse{0%,100%{box-shadow:0 0 6px #4de0be}50%{box-shadow:0 0 16px #4de0be,0 0 30px #4de0be55}}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+ radial-gradient(ellipse 60% 40% at 85% -5%,rgba(88,124,246,.14),transparent 60%),
+ radial-gradient(ellipse 50% 35% at 8% 105%,rgba(45,212,191,.10),transparent 60%),
+ radial-gradient(ellipse 40% 30% at 50% 50%,rgba(139,92,246,.06),transparent 65%)}
+.stat,.panel,.side{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.stat:hover,.panel:hover{border-color:rgba(145,190,255,.34);transition:border-color .3s,box-shadow .3s}
+.login{backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.btn{transition:transform .18s,box-shadow .18s,filter .18s}
+.btn:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(64,105,220,.35);filter:brightness(1.06)}
+.btn:not(:disabled):active{transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){
+  .orbit-aurora i,.orbit-live-dot{animation:none}
+  body::before{animation:none}
+  .btn{transition:none}
+}
+@media(max-width:700px){.orbit-aurora{filter:blur(46px);opacity:.42}}
+
 </style></head><body>
 <header class="top"><div class="brand"><div class="logo">ن</div><div><h1>نمره‌یار</h1><p>مدیریت نمرات پایه هشتم · مدرسه هدف برتر</p></div></div><div id="userbar" class="hidden"><span id="username"></span> <button class="btn ghost" id="class-switch" type="button" hidden>تغییر کلاس</button> <button class="btn ghost" id="logout">خروج</button></div></header>
 <main class="wrap">
@@ -284,6 +315,7 @@ button,input,select,textarea{max-width:100%;min-width:0}
 
 <section id="class-orbit" class="class-orbit hidden" aria-label="انتخاب کلاس">
   <div class="orbit-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="orbit-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
   <header class="orbit-header">
     <div class="orbit-heading">
       <div class="orbit-kicker"><span class="orbit-kicker-mark">N</span> NOMREYAR <span class="orbit-kicker-dot">/</span> CLASS SPACE</div>
@@ -298,7 +330,9 @@ button,input,select,textarea{max-width:100%;min-width:0}
     <div class="orbit-ring orbit-ring-a" aria-hidden="true"></div>
     <div class="orbit-ring orbit-ring-b" aria-hidden="true"></div>
     <div class="orbit-world" id="orbit-world">
+      <canvas id="orbit-canvas" aria-hidden="true"></canvas>
       <div class="orbit-cards" id="orbit-cards"></div>
+      <div class="orbit-fallback" id="orbit-fallback" style="display:none" aria-label="کارت‌های انتخاب کلاس"></div>
       <div class="orbit-core" aria-hidden="true"><span></span></div>
     </div>
     <div class="orbit-stage-shade" aria-hidden="true"></div>
@@ -758,6 +792,175 @@ function updateClassStats(){
 }
 
 let classOrbit={initialized:false,active:0,show:null};
+
+/* ===== Three.js WebGL helix loader (progressive enhancement) ===== */
+const threeLoader=(()=>{
+  let pending=null;
+  return function loadThree(){
+    if(window.THREE&&window.THREE.Revision)return Promise.resolve(window.THREE);
+    if(pending)return pending;
+    const sources=[
+      "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js",
+      "https://unpkg.com/three@0.160.0/build/three.min.js"
+    ];
+    pending=new Promise((resolve,reject)=>{
+      let index=0;
+      const attempt=()=>{
+        if(index>=sources.length){pending=null;reject(new Error("three-load-failed"));return;}
+        const script=document.createElement("script");
+        script.src=sources[index++];
+        script.async=true;
+        script.onload=()=>{(window.THREE&&window.THREE.Revision)?resolve(window.THREE):attempt();};
+        script.onerror=()=>attempt();
+        document.head.appendChild(script);
+      };
+      attempt();
+    });
+    return pending;
+  };
+})();
+
+async function createWebGLHelix(canvas,names,colors,getActive,onSelect){
+  const THREE=await threeLoader();
+  const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+  renderer.setClearColor(0x000000,0);
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure=1.15;
+  const scene=new THREE.Scene();
+  scene.fog=new THREE.FogExp2(0x080f20,.032);
+  const camera=new THREE.PerspectiveCamera(46,1,.1,120);
+  camera.position.set(0,1.15,9.4);
+
+  /* lighting */
+  scene.add(new THREE.AmbientLight(0x3a4d7e,.9));
+  const key=new THREE.PointLight(0x6c8cff,95,42,2);key.position.set(-3.4,3.6,6.4);scene.add(key);
+  const fill=new THREE.PointLight(0x2fd8cd,55,36,2);fill.position.set(4.2,-2.4,5.2);scene.add(fill);
+  const rim=new THREE.DirectionalLight(0xbccfff,.75);rim.position.set(0,6,-8);scene.add(rim);
+
+  /* glowing core + spiral ribbon */
+  const core=new THREE.Mesh(new THREE.SphereGeometry(.34,32,32),new THREE.MeshBasicMaterial({color:0xcfe2ff}));
+  const halo=new THREE.Mesh(new THREE.SphereGeometry(.62,32,32),new THREE.MeshBasicMaterial({color:0x5b7df0,transparent:true,opacity:.18}));
+  const coreGroup=new THREE.Group();coreGroup.add(core,halo);scene.add(coreGroup);
+  const spiralPts=[];
+  for(let i=0;i<=220;i++){const t=i/220,a=t*Math.PI*7,r=.6+t*2.5;spiralPts.push(new THREE.Vector3(Math.cos(a)*r,(t-.5)*6.6,Math.sin(a)*r));}
+  const spiral=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(spiralPts),240,.026,6,false),
+    new THREE.MeshStandardMaterial({color:0x6f9bff,emissive:0x274a9e,emissiveIntensity:1.15,metalness:.65,roughness:.3,transparent:true,opacity:.6}));
+  scene.add(spiral);
+  const spiralPts2=[];
+  for(let i=0;i<=220;i++){const t=i/220,a=t*Math.PI*7+Math.PI,r=.6+t*2.5;spiralPts2.push(new THREE.Vector3(Math.cos(a)*r,(t-.5)*-6.6,Math.sin(a)*r));}
+  const spiral2=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(spiralPts2),240,.018,6,false),
+    new THREE.MeshStandardMaterial({color:0x2fd8cd,emissive:0x0c6a66,emissiveIntensity:1.1,metalness:.6,roughness:.35,transparent:true,opacity:.42}));
+  scene.add(spiral2);
+
+  /* floating math glyphs */
+  const glyphCanvas=document.createElement("canvas");glyphCanvas.width=glyphCanvas.height=128;
+  const gctx=glyphCanvas.getContext("2d");
+  const makeGlyph=text=>{
+    gctx.clearRect(0,0,128,128);gctx.fillStyle="#bcd4ff";gctx.font="bold 92px Arial";gctx.textAlign="center";gctx.textBaseline="middle";gctx.fillText(text,64,70);
+    const texture=new THREE.CanvasTexture(glyphCanvas);texture.needsUpdate=true;
+    const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:texture.clone(),transparent:true,opacity:.34,depthWrite:false}));
+    texture.dispose();sprite.scale.setScalar(.85);return sprite;
+  };
+  const glyphs=["π","√","∑","∞","Δ","±","≈","∫"].map(makeGlyph);
+  glyphs.forEach((g,i)=>{const a=i/glyphs.length*Math.PI*2,r=5.6+((i*7)%3);g.position.set(Math.cos(a)*r,(i%4-1.5)*2.2,Math.sin(a)*r*.6-2);scene.add(g);});
+
+  /* particle field */
+  const starCount=420,positions=new Float32Array(starCount*3);
+  for(let i=0;i<starCount;i++){positions[i*3]=(Math.random()-.5)*42;positions[i*3+1]=(Math.random()-.5)*24;positions[i*3+2]=(Math.random()-.5)*30-4;}
+  const starGeo=new THREE.BufferGeometry();starGeo.setAttribute("position",new THREE.BufferAttribute(positions,3));
+  const stars=new THREE.Points(starGeo,new THREE.PointsMaterial({color:0x9fc0ff,size:.055,transparent:true,opacity:.75,sizeAttenuation:true}));
+  scene.add(stars);
+
+  /* glassy class crystals on the orbit ring */
+  const count=Math.max(names.length,1),ringRadius=3.35;
+  const crystals=names.map((name,index)=>{
+    const group=new THREE.Group();
+    const color=new THREE.Color(colors[index%colors.length]);
+    const body=new THREE.Mesh(new THREE.IcosahedronGeometry(.62,0),new THREE.MeshPhysicalMaterial({color,metalness:.4,roughness:.16,clearcoat:1,clearcoatRoughness:.22,emissive:color.clone().multiplyScalar(.22),transparent:true,opacity:.94}));
+    const cage=new THREE.Mesh(new THREE.IcosahedronGeometry(.86,0),new THREE.MeshBasicMaterial({color,wireframe:true,transparent:true,opacity:.3}));
+    const glow=new THREE.Sprite(new THREE.SpriteMaterial({color,map:(()=>{const c=document.createElement("canvas");c.width=c.height=128;const x=c.getContext("2d");const grad=x.createRadialGradient(64,64,4,64,64,64);grad.addColorStop(0,"rgba(255,255,255,.85)");grad.addColorStop(.35,"rgba(255,255,255,.22)");grad.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=grad;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c);})(),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));
+    glow.scale.setScalar(2.6);
+    group.add(body,cage,glow);
+    const angle=index/count*Math.PI*2;
+    group.userData={index,angle,body,cage,glow};
+    group.position.set(Math.sin(angle)*ringRadius,0,Math.cos(angle)*ringRadius);
+    scene.add(group);
+    return group;
+  });
+
+  let raf=0,pointerTX=0,pointerTY=0,pointerX=0,pointerY=0,time=0,last=performance.now(),rendered=false,disposed=false;
+  const ease=v=>v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2;
+  let transition=null;
+
+  function layout(now){
+    const active=getActive();
+    crystals.forEach(group=>{
+      const {index,angle,body,cage}=group.userData;
+      let delta=((index-active)%count+count*1.5)%count;if(delta>count/2)delta-=count;
+      let target=angle+delta*(Math.PI*2/count);
+      if(transition&&transition.to===index){const k=ease(Math.min(1,(now-transition.start)/transition.ms));target=transition.from+(target-transition.from)*k;}
+      const spin=reduced?0:now*.0004;
+      group.position.set(Math.sin(target)*ringRadius,Math.sin(now*.0011+index*1.7)*.16,Math.cos(target)*ringRadius);
+      const front=Math.max(0,Math.cos(target));
+      const s=index===active?1.22:.72+front*.4;
+      group.scale.setScalar(s);
+      body.rotation.y=spin+index;body.rotation.x=spin*.6;
+      cage.rotation.y=-spin*.8;cage.rotation.z=spin*.5;
+      group.userData.glow.material.opacity=index===active?.85:.25+front*.3;
+    });
+    if(transition&&now-transition.start>=transition.ms)transition=null;
+  }
+
+  function renderFrame(now){
+    if(disposed)return;
+    time+=reduced?0:(now-last)*.001;last=now;
+    pointerX+=(pointerTX-pointerX)*.06;pointerY+=(pointerTY-pointerY)*.06;
+    spiral.rotation.y=time*(reduced?0:.12);spiral2.rotation.y=-time*(reduced?0:.09);
+    coreGroup.rotation.y=time*.4;halo.scale.setScalar(1+Math.sin(time*1.6)*(reduced?0:.08));
+    stars.rotation.y=time*.012;
+    glyphs.forEach((g,i)=>{if(!reduced)g.position.y+=Math.sin(time*.8+i*1.3)*.0016;});
+    camera.position.x=pointerX*1.1;camera.position.y=1.15-pointerY*.7;camera.lookAt(0,0,0);
+    layout(now);
+    renderer.render(scene,camera);
+    rendered=true;
+  }
+
+  function tick(now){if(disposed)return;raf=requestAnimationFrame(tick);if(document.hidden)return;renderFrame(now);}
+
+  function resize(){
+    const parent=canvas.parentElement,rect=parent.getBoundingClientRect();
+    const width=Math.max(280,rect.width),height=Math.max(220,rect.height);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.8));
+    renderer.setSize(width,height,false);
+    camera.aspect=width/height;camera.updateProjectionMatrix();
+    if(!raf||reduced)renderFrame(performance.now());
+  }
+
+  function pick(clientX,clientY){
+    const rect=canvas.getBoundingClientRect();
+    const ndc=new THREE.Vector2(((clientX-rect.left)/rect.width)*2-1,-((clientY-rect.top)/rect.height)*2+1);
+    const raycaster=new THREE.Raycaster();raycaster.setFromCamera(ndc,camera);
+    const hits=raycaster.intersectObjects(crystals.map(g=>g.userData.body));
+    if(hits.length){const group=crystals.find(g=>g.userData.body===hits[0].object);if(group){onSelect(group.userData.index,true);return true;}}
+    return false;
+  }
+  canvas.addEventListener("click",event=>{pick(event.clientX,event.clientY);});
+
+  resize();
+  window.addEventListener("resize",resize,{passive:true});
+  raf=requestAnimationFrame(tick);
+
+  return {
+    ok:true,
+    get rendered(){return rendered;},
+    animateTo(index){const current=getActive();if(index===current)return;const fromAngle=crystals[index]?crystals[index].userData.angle:0;transition={to:index,from:fromAngle,start:performance.now(),ms:650};},
+    renderOnce(){renderFrame(performance.now());},
+    setPointer(x,y){pointerTX=Math.max(-1,Math.min(1,x));pointerTY=Math.max(-1,Math.min(1,y));},
+    dispose(){disposed=true;cancelAnimationFrame(raf);window.removeEventListener("resize",resize);renderer.dispose();}
+  };
+}
+
 function initClassOrbit(){
   if(classOrbit.initialized){classOrbit.show?.();return;}
   const root=$("#class-orbit"),stage=$("#orbit-stage"),world=$("#orbit-world"),cardsHost=$("#orbit-cards");
@@ -825,12 +1028,51 @@ function initClassOrbit(){
     world.style.transform="rotateX("+(pointerY*3.2).toFixed(2)+"deg) rotateY("+(pointerX*4.5).toFixed(2)+"deg)";
   }
 
-  function choose(index){
+  function choose(index,fromScene){
     active=(index+count)%count;
     classOrbit.active=active;
     updateCaption();
-    paint(performance.now());
+    if(webgl){if(!fromScene)webgl.animateTo(active);if(!frame)webgl.renderOnce();}
+    else{paint(performance.now());layoutFallbackCards();}
   }
+
+  /* Reliable HTML class cards: built immediately so the picker works even without WebGL or CDN */
+  const fallback=$("#orbit-fallback");
+  function buildFallbackCards(){
+    if(!fallback||fallback.childElementCount)return;
+    fallback.innerHTML=names.map((name,index)=>{
+      const number=String(index+1).padStart(2,"0");
+      return '<button type="button" class="orbit-fallback-card" data-class-index="'+index+'" aria-label="انتخاب کلاس '+esc(name)+'" style="--accent:'+colors[index%colors.length]+'">'+
+        '<span>NOMREYAR · CLASS '+number+'</span><strong>'+esc(name)+'</strong><small>ورود به فضای کلاس ↗</small></button>';
+    }).join("");
+    layoutFallbackCards();
+  }
+  function layoutFallbackCards(){
+    if(!fallback)return;
+    const items=[...fallback.querySelectorAll(".orbit-fallback-card")];
+    const w=Math.max(280,stage.clientWidth||window.innerWidth),mobile=w<700;
+    const rx=mobile?w*.36:Math.min(w*.34,470),rz=mobile?150:250,pitch=mobile?26:36;
+    items.forEach((card,index)=>{
+      let slot=(index-active+count)%count;if(slot>count/2)slot-=count;
+      const angle=slot*(360/count)*Math.PI/180;
+      const depth=Math.cos(angle),x=Math.sin(angle)*rx,z=depth*rz;
+      const y=(-slot*pitch)-Math.sin(angle)*10;
+      const selected=index===active;
+      card.style.transform="translate(-50%,-50%) translate3d("+x.toFixed(1)+"px,"+y.toFixed(1)+"px,"+z.toFixed(1)+"px) rotateY("+(-Math.sin(angle)*22).toFixed(1)+"deg) scale("+(selected?1.04:.8+((depth+1)/2)*.14).toFixed(3)+")";
+      card.style.opacity=String(.3+((depth+1)/2)*.7);
+      card.style.zIndex=String(30+Math.round(z));
+      card.style.filter=selected?"saturate(1.15) brightness(1.06)":"saturate(.8) brightness(.88)";
+    });
+  }
+  function fallbackMode(error){
+    stage.classList.add("is-fallback");
+    buildFallbackCards();
+    if(fallback)fallback.style.display="grid";
+    layoutFallbackCards();
+    void error;
+  }
+  buildFallbackCards();
+  if(reduced)fallbackMode(new Error("reduced-motion"));
 
   function enter(){
     state.selectedClass=names[active];
@@ -845,14 +1087,38 @@ function initClassOrbit(){
     render();
   }
 
+  let webgl=null,webglFailed=reduced;
+
   function startLoop(){
     if(frame||reduced||root.classList.contains("hidden"))return;
     const tick=now=>{
       if(root.classList.contains("hidden")){frame=0;return;}
       frame=requestAnimationFrame(tick);
-      if(!document.hidden)paint(now);
+      if(!document.hidden){paint(now);layoutFallbackCards();}
     };
     frame=requestAnimationFrame(tick);
+  }
+
+  function bootWebGL(){
+    if(webgl||webglFailed)return;
+    const canvas=$("#orbit-canvas");
+    if(!canvas){fallbackMode(new Error("no-canvas"));return;}
+    Promise.resolve()
+      .then(()=>createWebGLHelix(canvas,names,colors,()=>active,(index)=>choose(index,true)))
+      .then(scene=>{
+        webgl=scene;
+        /* Keep the HTML cards visible until the first successful WebGL frame is on screen. */
+        setTimeout(()=>{
+          if(webgl&&webgl.rendered){
+            stage.classList.remove("is-fallback");
+            if(fallbackHost)fallbackHost.style.display="none";
+            if(cardsHost)cardsHost.style.display="none";
+          }else if(webgl){
+            webgl.dispose();webgl=null;fallbackMode(new Error("no-frame"));
+          }
+        },450);
+      })
+      .catch(error=>{webglFailed=true;fallbackMode(error);});
   }
 
   function show(){
@@ -863,7 +1129,9 @@ function initClassOrbit(){
     classOrbit.active=active;
     updateCaption();
     paint(performance.now());
+    layoutFallbackCards();
     startLoop();
+    bootWebGL();
   }
   classOrbit.show=show;
 
@@ -872,10 +1140,10 @@ function initClassOrbit(){
   $("#orbit-enter").onclick=enter;
   $("#class-switch").onclick=show;
   $("#class-switch-inline").onclick=show;
-  cardsHost.addEventListener("click",event=>{
+  [cardsHost,fallbackHost].forEach(host=>host?.addEventListener("click",event=>{
     const card=event.target.closest("[data-class-index]");
     if(card)choose(Number(card.dataset.classIndex));
-  });
+  }));
 
   root.addEventListener("wheel",event=>{
     if(root.classList.contains("hidden"))return;
@@ -889,12 +1157,13 @@ function initClassOrbit(){
   },{passive:false});
 
   stage.addEventListener("pointermove",event=>{
-    if(event.pointerType!=="mouse")return;
     const rect=stage.getBoundingClientRect();
-    targetX=clamp(((event.clientX-rect.left)/rect.width-.5)*2,-1,1);
-    targetY=clamp(((event.clientY-rect.top)/rect.height-.5)*2,-1,1);
+    const nx=clamp(((event.clientX-rect.left)/rect.width-.5)*2,-1,1);
+    const ny=clamp(((event.clientY-rect.top)/rect.height-.5)*2,-1,1);
+    if(event.pointerType==="mouse"){targetX=nx;targetY=ny;}
+    webgl?.setPointer(nx,ny);
   });
-  stage.addEventListener("pointerleave",()=>{targetX=0;targetY=0;});
+  stage.addEventListener("pointerleave",()=>{targetX=0;targetY=0;webgl?.setPointer(0,0);});
   stage.addEventListener("pointerdown",event=>{touchStart={x:event.clientX,y:event.clientY,id:event.pointerId};});
   stage.addEventListener("pointerup",event=>{
     if(!touchStart||touchStart.id!==event.pointerId)return;
@@ -915,11 +1184,12 @@ function initClassOrbit(){
     }
   };
   window.addEventListener("keydown",onKey);
-  window.addEventListener("resize",()=>paint(performance.now()),{passive:true});
+  window.addEventListener("resize",()=>{paint(performance.now());layoutFallbackCards();},{passive:true});
   updateCaption();
   paint(performance.now());
   classOrbit.initialized=true;
   startLoop();
+  if(!root.classList.contains("hidden"))bootWebGL();
 }
 
 
