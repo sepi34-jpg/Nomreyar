@@ -4,7 +4,7 @@ services:
     runtime: node
     plan: free
     region: frankfurt
-    branch: remove-cloudflare-render-preview
+    branch: render-preview
     buildCommand: npm install
     startCommand: npm start
     healthCheckPath: /api/health
