@@ -2,7 +2,7 @@ import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { readFile, stat } from "node:fs/promises";
-import { onRequest } from "./api.js";
+import { handleApiRequest } from "./api.js";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC = path.join(ROOT, "public");
@@ -45,18 +45,15 @@ const server = http.createServer(async (req, res) => {
       const init = { method, headers };
       if (!["GET", "HEAD"].includes(method)) init.body = await readBody(req);
       const request = new Request(url, init);
-      const response = await onRequest({
-        request,
-        env: {
-          ADMIN_PASSWORD: process.env.ADMIN_PASSWORD,
-          ADMIN_EMAIL: process.env.ADMIN_EMAIL,
-          AIRTABLE_TOKEN: process.env.AIRTABLE_TOKEN,
-          GEMINI_API_KEY: process.env.GEMINI_API_KEY,
-          GEMINI_MODEL: process.env.GEMINI_MODEL,
-          SESSION_SECRET: process.env.SESSION_SECRET
-        },
-        ctx: { waitUntil() {} }
-      });
+      const env = {
+        ADMIN_PASSWORD: process.env.ADMIN_PASSWORD,
+        ADMIN_EMAIL: process.env.ADMIN_EMAIL,
+        AIRTABLE_TOKEN: process.env.AIRTABLE_TOKEN,
+        GEMINI_API_KEY: process.env.GEMINI_API_KEY,
+        GEMINI_MODEL: process.env.GEMINI_MODEL,
+        SESSION_SECRET: process.env.SESSION_SECRET
+      };
+      const response = await handleApiRequest(request, env);
       res.statusCode = response.status;
       response.headers.forEach((value, key) => {
         if (key.toLowerCase() !== "set-cookie") res.setHeader(key, value);
