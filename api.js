@@ -104,7 +104,7 @@ async function findStudentByCode(env, code) {
 async function updateMany(env, table, records) {
   for (let i=0;i<records.length;i+=10) await airtable(env,table,"PATCH",{records:records.slice(i,i+10)});
 }
-export async function onRequest({request,env}) {
+export async function handleApiRequest(request, env) {
   try {
     const url = new URL(request.url);
     if (url.pathname === "/api/health" && request.method.toUpperCase() === "GET") {
