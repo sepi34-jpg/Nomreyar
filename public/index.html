@@ -1,383 +1,177 @@
 <!doctype html>
-<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101a32"><title>نمره‌یار | مدیریت نمرات پایه هشتم</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
-:root{font-family:Vazirmatn,Tahoma,sans-serif;color:#172033;background:#f3f6fc}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer;border:0}.top{background:#101a32;color:white;padding:20px max(20px,calc((100% - 1160px)/2));display:flex;justify-content:space-between;align-items:center}.brand{display:flex;gap:12px;align-items:center}.logo{background:#6b8cff;border-radius:14px;padding:10px 15px;font-size:22px}.brand h1{font-size:19px;margin:0}.brand p{font-size:12px;color:#aebbd4;margin:3px 0}.wrap{max-width:1160px;margin:26px auto;padding:0 18px}.login{max-width:420px;margin:65px auto;background:white;padding:28px;border-radius:20px;box-shadow:0 12px 40px #172b4d12}.field{display:grid;gap:7px;margin:14px 0}.field label,.muted{font-size:13px;color:#718096}.field input,.field select{width:100%;padding:12px;border:1px solid #dbe3f0;border-radius:10px;background:white}.password-wrap{position:relative;direction:ltr}.password-wrap input{padding-left:48px}.password-toggle{position:absolute;left:7px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:8px;background:#edf1f7;color:#334155;display:grid;place-items:center;font-size:17px}.password-toggle:focus-visible{outline:2px solid #496ff0;outline-offset:2px}.btn{padding:11px 17px;border-radius:10px;background:#496ff0;color:white;font-weight:700}.btn.ghost{background:#edf1f7;color:#334155}.full{width:100%}.error{color:#bd3434;font-size:13px;min-height:20px}.hidden{display:none!important}.notice{padding:12px;background:#fff8e7;color:#7d5a12;border:1px solid #f5e3b2;border-radius:12px;font-size:13px;margin-bottom:16px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:18px}.stat,.panel,.side{background:white;border:1px solid #e8edf5;border-radius:16px;padding:17px}.stat small{color:#718096}.stat strong{display:block;font-size:24px;margin-top:6px}.layout{display:grid;grid-template-columns:210px 1fr;gap:17px}.nav{display:grid;gap:5px}.nav button{text-align:right;padding:12px;border-radius:9px;background:transparent;color:#526078}.nav button.active{background:#edf2ff;color:#3157c9;font-weight:700}.headrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px}.headrow h2{font-size:20px;margin:0}.toolbar,.filters{display:flex;gap:8px;flex-wrap:wrap}.filters{margin-bottom:12px}.filters select{padding:10px;border:1px solid #dbe3f0;border-radius:10px;background:white}.tablewrap{overflow:auto;background:white;border:1px solid #e8edf5;border-radius:14px}table{width:100%;border-collapse:collapse;min-width:580px}th,td{text-align:right;padding:12px;border-bottom:1px solid #edf1f6;font-size:13px}th{background:#f8faff;color:#526078}.empty{text-align:center;padding:28px;color:#8491a5}.pill{display:inline-block;padding:5px 10px;border-radius:20px;background:#edf2ff;color:#3157c9;font-size:12px}.modalback{position:fixed;inset:0;background:#0b173b80;display:grid;place-items:center;padding:15px;z-index:5}.modal{background:white;border-radius:17px;padding:22px;width:min(520px,100%);max-height:90vh;overflow:auto}.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:17px}
-@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap}.top{padding:16px}.headrow{align-items:flex-start;flex-direction:column}}
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050a1c">
+<meta name="description" content="نمره‌یار؛ سامانه هوشمند مدیریت نمرات پایه هشتم">
+<title>نمره‌یار | مدیریت نمرات پایه هشتم</title>
+<link rel="preload" href="fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="scene-layer" aria-hidden="true">
+  <div class="aurora aurora-blue"></div>
+  <div class="aurora aurora-purple"></div>
+  <div class="aurora aurora-cyan"></div>
+  <div class="grid-overlay"></div>
+  <canvas id="bg-canvas"></canvas>
+  <div class="vignette"></div>
+</div>
 
-.toast{position:fixed;bottom:20px;left:20px;z-index:20;background:#17345d;color:white;padding:12px 18px;border-radius:12px;box-shadow:0 8px 30px #10204033;opacity:0;transform:translateY(10px);pointer-events:none;transition:.2s;max-width:min(90vw,520px)}.toast.show{opacity:1;transform:translateY(0)}.toast[data-type="error"]{background:#9f2929}.btn:disabled{opacity:.6;cursor:wait}.btn.small{padding:6px 9px;font-size:12px}.btn.danger{background:#b83232;color:white}.filters input,.filters select{padding:10px;border:1px solid #dbe3f0;border-radius:10px;background:white;min-width:150px}.barrow{margin:16px 0}.barrow>div:first-child{display:flex;justify-content:space-between;gap:12px;font-size:13px;margin-bottom:6px}.bartrack{height:12px;border-radius:20px;background:#edf1f7;overflow:hidden}.barfill{height:100%;background:#496ff0;border-radius:20px}.modal .field input:focus,.modal .field select:focus,.filters input:focus,.filters select:focus{outline:2px solid #9bb1ff;border-color:#496ff0}.modal select[multiple]{min-height:110px}.modal .field input[type=number]{direction:ltr;text-align:right}@media(max-width:760px){.filters{display:grid;grid-template-columns:1fr}.filters input,.filters select{width:100%}.stats{gap:8px}.stat strong{font-size:19px}.modal{padding:17px}.tablewrap table{min-width:720px}.toast{left:10px;right:10px;bottom:10px;max-width:none}}
-.line-panel{margin:14px 0}.line-panel h3{margin:0 0 10px}.line-scroll{overflow-x:auto}.line-scroll svg{display:block;width:100%;min-width:440px;height:auto}</style></head><body>
-<header class="top"><div class="brand"><div class="logo">ن</div><div><h1>نمره‌یار</h1><p>مدیریت نمرات پایه هشتم · مدرسه هدف برتر</p></div></div><div id="userbar" class="hidden"><span id="username"></span> <button class="btn ghost" id="logout">خروج</button></div></header>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true"><span>ن</span></div>
+    <div class="brand-text">
+      <h1>نمره‌یار</h1>
+      <p>مدیریت نمرات پایه هشتم · مدرسه هدف برتر</p>
+    </div>
+  </div>
+  <div id="userbar" class="userbar hidden">
+    <span class="user-chip"><i class="pulse-dot"></i><span id="username"></span></span>
+    <button class="btn ghost small" id="logout" type="button">خروج</button>
+  </div>
+</header>
+
 <main class="wrap">
-<section id="loginbox" class="login"><h2>ورود به نمره‌یار</h2><p class="muted">نوع حساب خود را انتخاب کنید.</p><div class="toolbar" style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:18px 0"><button type="button" class="btn" id="staff-choice">ورود مدیر / معلم</button><button type="button" class="btn ghost" id="student-choice">ورود دانش‌آموز</button></div><form id="loginform" class="hidden"><div class="field"><label>ایمیل</label><input id="email" type="email" required autocomplete="username"></div><div class="field"><label for="password">رمز عبور</label><div class="password-wrap"><input id="password" type="password" required autocomplete="current-password"><button class="password-toggle" id="toggle-password" type="button" aria-label="نمایش رمز عبور" aria-pressed="false" title="نمایش رمز عبور">◉</button></div></div><div id="loginerror" class="error"></div><button class="btn full">ورود امن</button><button type="button" class="btn ghost full" id="back-choice" style="margin-top:8px">بازگشت</button></form><form id="studentloginform" class="hidden"><div class="field"><label for="student-code">کد پنج‌رقمی دانش‌آموزی</label><input id="student-code" inputmode="numeric" autocomplete="off" maxlength="5" pattern="[0-9۰-۹٠-٩]{5}" placeholder="مثلاً ۱۲۳۴۵" required></div><div id="studentloginerror" class="error"></div><button class="btn full">ورود به پنل دانش‌آموز</button><button type="button" class="btn ghost full" id="back-student" style="margin-top:8px">بازگشت</button><p class="muted">کد ورود همان کد پنج‌رقمی اختصاص‌یافته هنگام ثبت دانش‌آموز است.</p></form></section>
-<section id="app" class="hidden"><div class="notice">نام دانش‌آموزان و نمره‌ها فقط توسط مدیر یا معلم مجاز ثبت می‌شوند. پیش از ثبت، کلاس و درس را بررسی کنید.</div>
-<div class="stats"><div class="stat"><small>دانش‌آموزان</small><strong id="s-students">—</strong></div><div class="stat"><small>نمره‌های ثبت‌شده</small><strong id="s-grades">—</strong></div><div class="stat"><small>کلاس‌های فعال</small><strong id="s-classes">۴</strong></div><div class="stat"><small>نقش حساب</small><strong id="s-role">—</strong></div></div>
-<div class="layout"><aside class="side"><nav class="nav" id="nav"><button data-tab="overview" class="active">نمای کلی</button><button data-tab="students">دانش‌آموزان</button><button data-tab="grades">ثبت و مشاهده نمرات</button><button data-tab="exams">آزمون‌ها</button><button data-tab="analytics">میانگین‌گیر و نمودار</button><button data-tab="report">کارنامه‌ساز</button><button data-tab="teachers" class="adminonly">مدیریت معلمان</button><button data-tab="classes">کلاس‌ها و درس‌ها</button></nav></aside><div><div class="headrow"><h2 id="page-title">نمای کلی</h2><div id="page-actions" class="toolbar"></div></div><div id="page"></div></div></div></section>
-</main><div id="modalroot"></div>
-<script>
-const $=s=>document.querySelector(s);
-const state={user:null,tab:"overview",classes:[],subjects:[],students:[],grades:[],exams:[],teachers:[],studentDashboard:null};
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const faDigits=s=>String(s??"").replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
-function jalaliParts(date){
- const d=date instanceof Date?date:new Date(String(date).slice(0,10)+"T12:00:00Z");
- const p=new Intl.DateTimeFormat("en-US-u-ca-persian-nu-latn",{year:"numeric",month:"numeric",day:"numeric",timeZone:"UTC"}).formatToParts(d),v={};
- p.forEach(x=>{if(x.type!=="literal")v[x.type]=Number(x.value);});
- return {y:v.year,m:v.month,d:v.day};
-}
-function toJalali(iso){
- if(!iso)return "";
- const p=jalaliParts(iso);
- return [p.y,String(p.m).padStart(2,"0"),String(p.d).padStart(2,"0")].join("/");
-}
-function jalaliToISO(value){
- const raw=faDigits(value).trim().replace(/[.-]/g,"/");
- const m=raw.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);
- if(!m)throw new Error("تاریخ را به شکل شمسی سال/ماه/روز وارد کنید؛ نمونه: ۱۴۰۵/۰۸/۰۲");
- const jy=+m[1],jm=+m[2],jd=+m[3];
- if(jm<1||jm>12||jd<1||jd>(jm<=6?31:jm<=11?30:30))throw new Error("روز یا ماه تاریخ شمسی معتبر نیست.");
- const start=Date.UTC(jy+621,2,18);
- for(let i=0;i<370;i++){
-  const dt=new Date(start+i*86400000),p=jalaliParts(dt);
-  if(p.y===jy&&p.m===jm&&p.d===jd)return dt.toISOString().slice(0,10);
- }
- throw new Error("تبدیل تاریخ شمسی انجام نشد؛ تاریخ را بررسی کنید.");
-}
-function lineChart(title,items){
- const data=items.filter(x=>Number.isFinite(Number(x.value))).sort((a,b)=>String(a.sort||a.label).localeCompare(String(b.sort||b.label)));
- if(!data.length)return '<div class="empty">هنوز نمره‌ای برای نمایش نمودار ثبت نشده است.</div>';
- const W=680,H=245,L=42,R=18,T=20,B=48,iw=W-L-R,ih=H-T-B;
- const pts=data.map((x,i)=>({x:L+(data.length===1?iw/2:i*iw/(data.length-1)),y:T+ih-(Math.max(0,Math.min(20,Number(x.value)))/20)*ih,...x}));
- const poly=pts.map(p=>p.x+","+p.y).join(" ");
- const grid=[0,5,10,15,20].map(v=>{const y=T+ih-(v/20)*ih;return '<line x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'" stroke="#e7edf6"/><text x="'+(L-9)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="#718096">'+v+'</text>';}).join("");
- const marks=pts.map(p=>'<circle cx="'+p.x+'" cy="'+p.y+'" r="4.5" fill="#496ff0"><title>'+esc(p.label)+': '+Number(p.value).toFixed(2)+'</title></circle><text x="'+p.x+'" y="'+(H-22)+'" text-anchor="middle" font-size="10" fill="#64748b">'+esc(String(p.label).slice(0,12))+'</text>').join("");
- return '<div class="panel line-panel"><h3>'+esc(title)+'</h3><div class="line-scroll"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(title)+'">'+grid+'<polyline points="'+poly+'" fill="none" stroke="#496ff0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+marks+'</svg></div></div>';
-}
+  <section id="loginbox" class="login-shell">
+    <div class="login-hero">
+      <span class="eyebrow"><i class="pulse-dot"></i>سامانه هوشمند مدیریت نمرات پایه هشتم</span>
+      <h2 class="hero-title">آینده‌ی <span class="grad">ارزشیابی تحصیلی</span> از اینجا شروع می‌شود</h2>
+      <p class="hero-sub">چهار کلاس، یک سامانه‌ی یکپارچه. نمره‌ها را ثبت کنید، میانگین وزنی را ببینید، نمودار پیشرفت بسازید و کارنامه‌ی تصویری بگیرید.</p>
+      <div class="class-deck" id="login-classes" aria-label="کلاس‌های پایه هشتم">
+        <div class="class-card" data-accent="blue" data-class="خیام">
+          <div class="card-stage"><canvas class="spiral-canvas" aria-hidden="true"></canvas><div class="spiral-fallback" aria-hidden="true"><i></i><i></i><i></i><b></b></div></div>
+          <div class="card-body"><span class="card-kicker">کلاس</span><strong>خیام</strong><span class="card-meta">پایه هشتم</span></div>
+        </div>
+        <div class="class-card" data-accent="turquoise" data-class="فردوسی">
+          <div class="card-stage"><canvas class="spiral-canvas" aria-hidden="true"></canvas><div class="spiral-fallback" aria-hidden="true"><i></i><i></i><i></i><b></b></div></div>
+          <div class="card-body"><span class="card-kicker">کلاس</span><strong>فردوسی</strong><span class="card-meta">پایه هشتم</span></div>
+        </div>
+        <div class="class-card" data-accent="purple" data-class="حافظ">
+          <div class="card-stage"><canvas class="spiral-canvas" aria-hidden="true"></canvas><div class="spiral-fallback" aria-hidden="true"><i></i><i></i><i></i><b></b></div></div>
+          <div class="card-body"><span class="card-kicker">کلاس</span><strong>حافظ</strong><span class="card-meta">پایه هشتم</span></div>
+        </div>
+        <div class="class-card" data-accent="violet" data-class="مولانا">
+          <div class="card-stage"><canvas class="spiral-canvas" aria-hidden="true"></canvas><div class="spiral-fallback" aria-hidden="true"><i></i><i></i><i></i><b></b></div></div>
+          <div class="card-body"><span class="card-kicker">کلاس</span><strong>مولانا</strong><span class="card-meta">پایه هشتم</span></div>
+        </div>
+      </div>
+      <ul class="hero-points">
+        <li><i></i>میانگین وزنی دقیق با ضریب نمره‌ها</li>
+        <li><i></i>نمودار پیشرفت و رتبه‌بندی کلاس و مدرسه</li>
+        <li><i></i>کارنامه‌ی تصویری و پنل اختصاصی دانش‌آموز</li>
+      </ul>
+    </div>
 
-const api=async(path,opts={})=>{
-  let response;
-  try{response=await fetch("/api/"+path,{...opts,headers:{"Content-Type":"application/json",...(opts.headers||{})},credentials:"same-origin",cache:"no-store"});}
-  catch{throw new Error("ارتباط با سرور برقرار نشد؛ اتصال اینترنت را بررسی کنید.");}
-  const type=response.headers.get("content-type")||"";
-  const data=type.includes("application/json")?await response.json().catch(()=>({error:"پاسخ JSON نامعتبر از سرور"})):{error:"سرور پاسخ غیرقابل‌خواندن فرستاد."};
-  if(!response.ok)throw new Error(data.error||("خطای سرور ("+response.status+")"));
-  return data;
-};
-function notify(message,type="success"){
-  let node=$("#toast");if(!node){node=document.createElement("div");node.id="toast";node.className="toast";document.body.appendChild(node);}
-  node.textContent=message;node.dataset.type=type;node.classList.add("show");
-  clearTimeout(notify.timer);notify.timer=setTimeout(()=>node.classList.remove("show"),3800);
-}
-function setBusy(button,busy,label="در حال انجام..."){
-  if(!button)return;
-  if(busy){button.dataset.oldText=button.textContent;button.textContent=label;button.disabled=true;}
-  else{button.textContent=button.dataset.oldText||button.textContent;button.disabled=false;}
-}
-async function startStudent(){
- const d=await api("student/dashboard");state.studentDashboard=d;
- $("#loginbox").classList.add("hidden");$("#app").classList.add("hidden");$("#userbar").classList.remove("hidden");$("#username").textContent=d.student.name+" · "+d.student.className;
- $("#student-portal")?.remove();
- const portal=document.createElement("section");portal.id="student-portal";portal.className="wrap";
- portal.innerHTML='<div class="stats"><div class="stat"><small>معدل کل</small><strong>'+Number(d.average||0).toFixed(2)+'</strong></div><div class="stat"><small>رتبه کلاس</small><strong>'+(d.classRank||"—")+'</strong></div><div class="stat"><small>رتبه مدرسه</small><strong>'+(d.schoolRank||"—")+'</strong></div><div class="stat"><small>تعداد نمرات</small><strong>'+d.grades.length+'</strong></div></div><div class="panel"><h2>پنل دانش‌آموز</h2><p class="muted">سوابق و عملکرد تحصیلی شما</p><h3>میانگین هر درس</h3><div id="student-subjects"></div><h3>سوابق نمرات</h3><div id="student-grades"></div></div>';
- $("#app").insertAdjacentElement("afterend",portal);
- $("#student-subjects").innerHTML=d.subjectAverages.length?d.subjectAverages.map(x=>'<div class="barrow"><div><span>'+esc(x.subject)+'</span><strong>'+Number(x.average).toFixed(2)+'</strong></div><div class="bartrack"><div class="barfill" style="width:'+Math.max(0,Math.min(100,Number(x.average)*5))+'%"></div></div></div>').join(""):'<p class="empty">هنوز نمره‌ای ثبت نشده است.</p>';
- $("#student-grades").innerHTML=table(["درس","نوع ارزیابی","آزمون","نمره","تاریخ"],d.grades.slice().sort((x,y)=>String(y.examDate).localeCompare(String(x.examDate))).map(x=>'<tr><td>'+esc(x.subject)+'</td><td>'+esc(x.assessmentType)+'</td><td>'+esc(x.examName)+'</td><td><strong>'+esc(x.score)+'</strong></td><td>'+esc(x.examDate?toJalali(x.examDate):"—")+'</td></tr>'));
-}
-async function load(){
-  const [c,s,st,g,e]=await Promise.all([api("classes"),api("subjects"),api("students"),api("grades"),api("exams")]);
-  state.classes=(c.items||[]).map(x=>x.name);
-  state.subjects=s.items||[];state.students=st.items||[];state.grades=g.items||[];state.exams=e.items||[];
-  if(state.user.role==="admin"){const t=await api("teachers");state.teachers=t.items||[];}
-  $("#s-students").textContent=state.students.length;
-  $("#s-grades").textContent=state.grades.length;
-  $("#s-classes").textContent=state.classes.length;
-}
-async function start(){
-  if(state.user.role==="student"){await startStudent();return;}
-  await load();
-  $("#loginbox").classList.add("hidden");$("#app").classList.remove("hidden");$("#userbar").classList.remove("hidden");
-  $("#username").textContent=state.user.name||state.user.email;
-  $("#s-role").textContent=state.user.role==="admin"?"مدیر":"معلم";
-  document.querySelectorAll(".adminonly").forEach(x=>x.classList.toggle("hidden",state.user.role!=="admin"));
-  render();
-}
-$("#staff-choice").onclick=()=>{$("#loginform").classList.remove("hidden");$("#studentloginform").classList.add("hidden");$("#staff-choice").classList.add("hidden");$("#student-choice").classList.add("hidden");};
-$("#student-choice").onclick=()=>{$("#studentloginform").classList.remove("hidden");$("#loginform").classList.add("hidden");$("#staff-choice").classList.add("hidden");$("#student-choice").classList.add("hidden");};
-$("#back-choice").onclick=$("#back-student").onclick=()=>{$("#loginform").classList.add("hidden");$("#studentloginform").classList.add("hidden");$("#staff-choice").classList.remove("hidden");$("#student-choice").classList.remove("hidden");$("#loginerror").textContent="";$("#studentloginerror").textContent="";};
-$("#studentloginform").onsubmit=async e=>{e.preventDefault();const b=e.submitter;setBusy(b,true,"در حال ورود...");$("#studentloginerror").textContent="";try{const code=faDigits($("#student-code").value).replace(/\D/g,"");const r=await api("student/login",{method:"POST",body:JSON.stringify({code})});state.user=r.user;await start();}catch(err){$("#studentloginerror").textContent=err.message;}finally{setBusy(b,false);}};
-$("#toggle-password").onclick=()=>{
-  const p=$("#password"),b=$("#toggle-password"),show=p.type==="password";
-  p.type=show?"text":"password";b.textContent=show?"◎":"◉";
-  b.setAttribute("aria-label",show?"پنهان کردن رمز عبور":"نمایش رمز عبور");
-  b.setAttribute("title",show?"پنهان کردن رمز عبور":"نمایش رمز عبور");b.setAttribute("aria-pressed",String(show));
-};
-$("#loginform").onsubmit=async e=>{
-  e.preventDefault();const button=e.submitter||e.target.querySelector("button[type=submit],button");
-  setBusy(button,true,"در حال ورود...");$("#loginerror").textContent="در حال بررسی اطلاعات ورود...";
-  try{
-    const result=await api("login",{method:"POST",body:JSON.stringify({email:$("#email").value.trim(),password:$("#password").value})});
-    state.user=result.user;await start();$("#loginerror").textContent="";
-  }catch(error){state.user=null;$("#app").classList.add("hidden");$("#userbar").classList.add("hidden");$("#loginbox").classList.remove("hidden");$("#loginerror").textContent=error.message;}
-  finally{setBusy(button,false);}
-};
-$("#logout").onclick=async()=>{
-  const button=$("#logout");setBusy(button,true,"...");
-  try{await api("logout",{method:"POST"});}catch{}
-  location.reload();
-};
-$("#nav").onclick=e=>{
-  const button=e.target.closest("button[data-tab]");if(!button||button.classList.contains("hidden"))return;
-  state.tab=button.dataset.tab;document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("active",x===button));render();
-};
-function selectField(label,items,name=label,required=true,selected=""){
-  return '<div class="field"><label>'+esc(label)+'</label><select name="'+esc(name)+'" '+(required?"required":"")+'><option value="">'+(required?"انتخاب کنید":"بدون انتخاب")+'</option>'+items.map(x=>'<option value="'+esc(x.value??x)+'" '+((x.value??x)===selected?"selected":"")+'>'+esc(x.label??x)+'</option>').join("")+'</select></div>';
-}
-function textField(label,name,value="",type="text",attrs=""){
-  return '<div class="field"><label>'+esc(label)+'</label><input name="'+esc(name)+'" type="'+type+'" value="'+esc(value)+'" '+attrs+'></div>';
-}
-function table(headers,rows,empty="اطلاعاتی ثبت نشده است."){
-  return '<div class="tablewrap"><table><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join("")+'</tr></thead><tbody>'+(rows.length?rows.join(""):'<tr><td class="empty" colspan="'+headers.length+'">'+esc(empty)+'</td></tr>')+'</tbody></table></div>';
-}
-function modal(title,body,save,saveLabel="ذخیره"){
-  $("#modalroot").innerHTML='<div class="modalback"><form class="modal" id="modalform"><h3>'+esc(title)+'</h3>'+body+'<div class="actions"><button class="btn ghost" type="button" id="cancel">انصراف</button><button class="btn" type="submit" id="save">'+esc(saveLabel)+'</button></div></form></div>';
-  $("#cancel").onclick=()=>$("#modalroot").innerHTML="";
-  $("#modalform").onsubmit=async e=>{
-    e.preventDefault();const button=$("#save");setBusy(button,true,"در حال ذخیره...");
-    try{await save($("#modalform"));$("#modalroot").innerHTML="";await load();render();notify("عملیات با موفقیت انجام شد.");}
-    catch(error){notify(error.message,"error");}
-    finally{if($("#save"))setBusy($("#save"),false);}
-  };
-}
-function filteredStudents(){
-  const q=($("#student-search")?.value||"").trim().toLocaleLowerCase("fa");
-  const cl=$("#student-class")?.value||"";
-  return state.students.filter(s=>(!cl||s.className===cl)&&(!q||[s.name,s.firstName,s.lastName,s.code].some(v=>String(v||"").toLocaleLowerCase("fa").includes(q))));
-}
-function studentRows(items){
-  return items.map(s=>'<tr><td>'+esc(s.name)+'</td><td>'+esc(s.className)+'</td><td><span class="pill">'+esc(s.code)+'</span></td><td>'+(state.user.role==="admin"?'<button class="btn small ghost" data-edit-student="'+esc(s.id)+'">ویرایش</button> <button class="btn small danger" data-delete-student="'+esc(s.id)+'">حذف</button>':"—")+'</td></tr>');
-}
-function openStudentForm(student=null){
-  const isEdit=!!student;
-  modal(isEdit?"ویرایش دانش‌آموز":"افزودن دانش‌آموز",
-    textField("نام","first",student?.firstName||"","text",'required maxlength="60"')+
-    textField("نام خانوادگی","last",student?.lastName||"","text",'required maxlength="60"')+
-    selectField("کلاس",state.classes,"className",true,student?.className||"")+
-    (isEdit?'<p class="muted">کد دانش‌آموزی تغییر نمی‌کند: '+esc(student.code)+'</p>':'<p class="muted">کد دانش‌آموزی پنج‌رقمی به‌صورت خودکار ساخته می‌شود.</p>'),
-    async form=>{
-      const data={firstName:form.elements.first.value,lastName:form.elements.last.value,className:form.elements.className.value};
-      if(!data.firstName.trim()||!data.lastName.trim())throw new Error("نام و نام خانوادگی اجباری است.");
-      await api(isEdit?"students/"+student.id:"students",{method:isEdit?"PATCH":"POST",body:JSON.stringify(data)});
-    });
-}
-function renderStudents(){
-  $("#page-actions").innerHTML=state.user.role==="admin"?'<button class="btn" id="addstudent">+ افزودن دانش‌آموز</button>':"";
-  $("#page").innerHTML='<div class="filters"><input id="student-search" placeholder="جست‌وجوی نام، نام خانوادگی یا کد..." aria-label="جست‌وجوی دانش‌آموز"><select id="student-class"><option value="">همه کلاس‌ها</option>'+state.classes.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join("")+'</select></div><div id="student-table"></div>';
-  const draw=()=>$("#student-table").innerHTML=table(["نام و نام خانوادگی","کلاس","کد دانش‌آموزی","عملیات"],studentRows(filteredStudents()),"دانش‌آموزی پیدا نشد.");
-  $("#student-search").oninput=draw;$("#student-class").onchange=draw;draw();
-  $("#addstudent")?.addEventListener("click",()=>openStudentForm());
-  $("#student-table").onclick=async e=>{
-    const edit=e.target.closest("[data-edit-student]"),del=e.target.closest("[data-delete-student]");
-    if(edit){const s=state.students.find(x=>x.id===edit.dataset.editStudent);if(s)openStudentForm(s);}
-    if(del){
-      const s=state.students.find(x=>x.id===del.dataset.deleteStudent);
-      if(!s||!confirm("آیا از حذف قطعی دانش‌آموز «"+s.name+"» مطمئن هستید؟ این کار قابل بازگشت نیست. سوابق نمرات قبلی او حفظ می‌شوند."))return;
-      del.disabled=true;del.textContent="در حال حذف...";
-      try{
-        const result=await api("students/"+encodeURIComponent(s.id),{method:"DELETE"});
-        if(!result.deleted)throw new Error(result.message||"حذف دانش‌آموز تأیید نشد.");
-        state.students=state.students.filter(x=>x.id!==s.id);
-        await load();render();notify("دانش‌آموز حذف شد؛ سوابق نمرات قبلی حفظ شدند.");
-      }catch(error){notify(error.message,"error");del.disabled=false;del.textContent="حذف";}
-    }
-  };
-}
-function gradeRow(g,admin){
-  const canEdit=admin||g.recordedBy===state.user.email;
-  return '<tr>'+(admin?'<td><input type="checkbox" class="grade-check" value="'+esc(g.id)+'" aria-label="انتخاب نمره"></td>':"")+
-    '<td>'+esc(g.studentName)+'</td><td>'+esc(g.className)+'</td><td>'+esc(g.subject)+(g.scienceBranch?' · '+esc(g.scienceBranch):"")+'</td><td>'+esc(g.score)+'</td><td>'+esc(g.assessmentType||"—")+'</td><td>'+esc(g.examName)+'</td><td>'+(canEdit?'<button class="btn small ghost" data-edit-grade="'+esc(g.id)+'">ویرایش</button>':"—")+(admin?' <button class="btn small danger" data-void-grade="'+esc(g.id)+'">حذف</button>':"")+'</td></tr>';
-}
-function gradeFilters(){
-  const cl=$("#grade-class")?.value||"",sub=$("#grade-subject")?.value||"",student=$("#grade-student")?.value||"";
-  return state.grades.filter(g=>(!cl||g.className===cl)&&(!sub||g.subject===sub)&&(!student||g.studentCode===student));
-}
+    <div class="login-card glass">
+      <div class="login-head">
+        <span class="login-badge">ورود امن</span>
+        <h2>ورود به نمره‌یار</h2>
+        <p class="muted">نوع حساب خود را انتخاب کنید.</p>
+      </div>
+      <div class="choice-grid">
+        <button type="button" class="choice-btn" id="staff-choice">
+          <span class="choice-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="M7 10.5V16c0 1.5 2.2 3 5 3s5-1.5 5-3v-5.5"/><path d="M21 8v6"/></svg>
+          </span>
+          <span><strong>ورود مدیر / معلم</strong><small>با ایمیل و رمز عبور</small></span>
+        </button>
+        <button type="button" class="choice-btn ghost" id="student-choice">
+          <span class="choice-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg>
+          </span>
+          <span><strong>ورود دانش‌آموز</strong><small>با کد پنج‌رقمی دانش‌آموزی</small></span>
+        </button>
+      </div>
+      <form id="loginform" class="hidden" autocomplete="on">
+        <div class="field"><label for="email">ایمیل</label><input id="email" type="email" required autocomplete="username" dir="ltr" placeholder="name@example.com"></div>
+        <div class="field">
+          <label for="password">رمز عبور</label>
+          <div class="password-wrap">
+            <input id="password" type="password" required autocomplete="current-password" dir="ltr">
+            <button class="password-toggle" id="toggle-password" type="button" aria-label="نمایش رمز عبور" aria-pressed="false" title="نمایش رمز عبور">◉</button>
+          </div>
+        </div>
+        <div id="loginerror" class="error" role="alert"></div>
+        <button class="btn full" type="submit">ورود امن</button>
+        <button type="button" class="btn ghost full spaced" id="back-choice">بازگشت</button>
+      </form>
+      <form id="studentloginform" class="hidden">
+        <div class="field">
+          <label for="student-code">کد پنج‌رقمی دانش‌آموزی</label>
+          <input id="student-code" inputmode="numeric" autocomplete="off" maxlength="5" pattern="[0-9۰-۹٠-٩]{5}" placeholder="مثلاً ۱۲۳۴۵" required class="code-input">
+        </div>
+        <div id="studentloginerror" class="error" role="alert"></div>
+        <button class="btn full" type="submit">ورود به پنل دانش‌آموز</button>
+        <button type="button" class="btn ghost full spaced" id="back-student">بازگشت</button>
+        <p class="muted hint">کد ورود همان کد پنج‌رقمی اختصاص‌یافته هنگام ثبت دانش‌آموز است.</p>
+      </form>
+      <div class="login-foot muted">حساب معلمان توسط مدیر تعریف می‌شود.</div>
+    </div>
+  </section>
 
-function openGradeForm(grade=null){
- const edit=!!grade;
- const studentPicker=edit?"":'<div class="field"><label>جست‌وجوی دانش‌آموز</label><input name="studentSearch" type="search" placeholder="نام یا نام خانوادگی را بنویسید..." autocomplete="off"></div><div class="field"><label>انتخاب دانش‌آموز از فهرست</label><select name="studentCode" required><option value="">ابتدا جست‌وجو یا انتخاب کنید</option>'+state.students.map(s=>'<option value="'+esc(s.code)+'">'+esc(s.name+" · "+s.className)+'</option>').join("")+'</select></div>';
- const body=(edit?'<p class="muted">'+esc(grade.studentName)+' · '+esc(grade.className)+' · '+esc(grade.subject)+'</p>':'<p class="muted">می‌توانید نام دانش‌آموز را جست‌وجو کنید یا از فهرست انتخاب کنید.</p>'+selectField("درس",state.subjects.map(s=>s.name),"subject"))+
- studentPicker+
- textField("نمره از ۲۰","score",grade?.score??"","number",'required min="0" max="20" step="0.01"')+
- textField("نام آزمون","examName",grade?.examName||"","text",'required maxlength="120"')+
- selectField("نوع ارزیابی",["مستمر","آزمون کتبی","آزمون شفاهی","فعالیت کلاسی","پروژه","امتحان پایانی"],"assessmentType",true,grade?.assessmentType||"آزمون کتبی")+
- (edit?textField("ضریب","coefficient",grade.coefficient||1,"number",'required min="0.1" max="100" step="0.1"'):textField("ضریب","coefficient","1","number",'required min="0.1" max="100" step="0.1"'))+
- textField("تاریخ آزمون (شمسی)","examDate",toJalali(grade?.examDate||new Date().toISOString().slice(0,10)),"text",'required inputmode="numeric" placeholder="۱۴۰۵/۰۸/۰۲"')+
- '<div class="field"><label>شاخه علوم (فقط برای علوم تجربی)</label><select name="scienceBranch"><option value="">ندارد</option>'+["زیست‌شناسی","فیزیک","شیمی","زمین‌شناسی"].map(x=>'<option '+(x===(grade?.scienceBranch||"")?"selected":"")+'>'+x+'</option>').join("")+'</select></div>';
- modal(edit?"ویرایش نمره":"ثبت نمره",body,async form=>{
-  const data={score:Number(form.elements.score.value),examName:form.elements.examName.value,assessmentType:form.elements.assessmentType.value,coefficient:Number(form.elements.coefficient.value||grade?.coefficient||1),examDate:jalaliToISO(form.elements.examDate.value),scienceBranch:form.elements.scienceBranch.value};
-  if(!Number.isFinite(data.score)||data.score<0||data.score>20)throw new Error("نمره باید بین ۰ تا ۲۰ باشد.");
-  if(edit)await api("grades/"+grade.id,{method:"PATCH",body:JSON.stringify(data)});
-  else{
-   const st=state.students.find(x=>x.code===form.elements.studentCode.value);
-   if(!st)throw new Error("دانش‌آموز انتخاب‌شده معتبر نیست.");
-   data.studentCode=st.code;data.studentName=st.name;data.className=st.className;data.subject=form.elements.subject.value;
-   await api("grades",{method:"POST",body:JSON.stringify(data)});
-  }
- });
- if(!edit){
-  const search=document.querySelector('#modalroot input[name="studentSearch"]');
-  const select=document.querySelector('#modalroot select[name="studentCode"]');
-  search?.addEventListener("input",()=>{
-   const q=search.value.trim().toLocaleLowerCase("fa");
-   const matches=state.students.filter(s=>(s.name+" "+s.className+" "+s.code).toLocaleLowerCase("fa").includes(q));
-   const previous=select.value;
-   select.innerHTML='<option value="">'+(matches.length?"دانش‌آموز را انتخاب کنید":"نتیجه‌ای پیدا نشد")+'</option>'+matches.map(s=>'<option value="'+esc(s.code)+'">'+esc(s.name+" · "+s.className)+'</option>').join("");
-   if(matches.some(s=>s.code===previous))select.value=previous;
-  });
- }
-}
-function renderGrades(){
-  const admin=state.user.role==="admin";
-  $("#page-actions").innerHTML='<button class="btn" id="addgrade">+ ثبت نمره</button>'+(admin?' <button class="btn danger" id="resetgrades">ریست نمرات انتخاب‌شده</button>':"");
-  $("#page").innerHTML='<div class="filters"><select id="grade-class"><option value="">همه کلاس‌ها</option>'+state.classes.map(c=>'<option>'+esc(c)+'</option>').join("")+'</select><select id="grade-subject"><option value="">همه درس‌ها</option>'+state.subjects.map(s=>'<option>'+esc(s.name)+'</option>').join("")+'</select><select id="grade-student"><option value="">همه دانش‌آموزان</option>'+state.students.map(s=>'<option value="'+esc(s.code)+'">'+esc(s.name+" · "+s.className)+'</option>').join("")+'</select></div><div id="grades-table"></div>';
-  const draw=()=>$("#grades-table").innerHTML=table([...(admin?["انتخاب"] : []),"دانش‌آموز","کلاس","درس","نمره","نوع ارزیابی","آزمون","عملیات"],gradeFilters().map(g=>gradeRow(g,admin)),"نمره‌ای پیدا نشد.");
-  ["grade-class","grade-subject","grade-student"].forEach(id=>$("#"+id).onchange=draw);draw();
-  $("#addgrade").onclick=()=>openGradeForm();
-  $("#grades-table").onclick=async e=>{
-    const edit=e.target.closest("[data-edit-grade]"),del=e.target.closest("[data-void-grade]");
-    if(edit){const g=state.grades.find(x=>x.id===edit.dataset.editGrade);if(g)openGradeForm(g);}
-    if(del){const g=state.grades.find(x=>x.id===del.dataset.voidGrade);if(!g||!confirm("این نمره باطل شود؟ از میانگین و گزارش فعال کنار می‌رود ولی سابقه آن حفظ می‌شود."))return;
-      try{await api("grades/"+g.id,{method:"DELETE"});await load();render();notify("نمره باطل شد.");}catch(error){notify(error.message,"error");}}
-  };
-  $("#resetgrades")?.addEventListener("click",()=>{
-    const ids=[...document.querySelectorAll(".grade-check:checked")].map(x=>x.value);
-    if(!ids.length){notify("ابتدا حداقل یک نمره را انتخاب کنید.","error");return;}
-    if(ids.length>500){notify("در هر مرحله حداکثر ۵۰۰ نمره قابل ریست است.","error");return;}
-    modal("تأیید ریست انتخابی نمرات",'<p>تعداد نمرات انتخاب‌شده: <b>'+ids.length+'</b></p>'+textField("رمز مدیر","password","","password",'required autocomplete="current-password"')+textField('برای تأیید، عبارت «باطل کردن» را وارد کنید',"confirmText","","text",'required autocomplete="off"')+'<p class="muted">این عملیات نمره‌ها را باطل می‌کند؛ اطلاعات دانش‌آموزان و سوابق حذف نمی‌شوند.</p>',async form=>{
-      await api("grades/reset",{method:"POST",body:JSON.stringify({ids,password:form.elements.password.value,confirmText:form.elements.confirmText.value})});
-    },"باطل کردن نمرات");
-  });
-}
+  <section id="app" class="hidden">
+    <div class="notice">نام دانش‌آموزان و نمره‌ها فقط توسط مدیر یا معلم مجاز ثبت می‌شوند. پیش از ثبت، کلاس و درس را بررسی کنید.</div>
+    <div class="stats">
+      <div class="stat"><small>دانش‌آموزان</small><strong id="s-students">—</strong></div>
+      <div class="stat"><small>نمره‌های ثبت‌شده</small><strong id="s-grades">—</strong></div>
+      <div class="stat"><small>کلاس‌های فعال</small><strong id="s-classes">۴</strong></div>
+      <div class="stat"><small>نقش حساب</small><strong id="s-role">—</strong></div>
+    </div>
+    <div class="layout">
+      <aside class="side glass">
+        <nav class="nav" id="nav" aria-label="منوی اصلی">
+          <button data-tab="overview" class="active">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>
+            <span>نمای کلی</span>
+          </button>
+          <button data-tab="students">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>دانش‌آموزان</span>
+          </button>
+          <button data-tab="grades">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            <span>ثبت و مشاهده نمرات</span>
+          </button>
+          <button data-tab="exams">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3.5h6"/><path d="M9 11h6"/><path d="M9 15h4"/></svg>
+            <span>آزمون‌ها</span>
+          </button>
+          <button data-tab="analytics">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>
+            <span>میانگین‌گیر و نمودار</span>
+          </button>
+          <button data-tab="report">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>
+            <span>کارنامه‌ساز</span>
+          </button>
+          <button data-tab="teachers" class="adminonly">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="M7 10.5V16c0 1.5 2.2 3 5 3s5-1.5 5-3v-5.5"/></svg>
+            <span>مدیریت معلمان</span>
+          </button>
+          <button data-tab="classes">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="M2 12l10 5 10-5"/><path d="M2 17l10 5 10-5"/></svg>
+            <span>کلاس‌ها و درس‌ها</span>
+          </button>
+        </nav>
+        <div class="side-foot"><span class="pulse-dot"></span>متصل به پایگاه داده Airtable</div>
+      </aside>
+      <div class="content">
+        <div class="headrow">
+          <h2 id="page-title">نمای کلی</h2>
+          <div id="page-actions" class="toolbar"></div>
+        </div>
+        <div id="page"></div>
+      </div>
+    </div>
+  </section>
+</main>
 
-function weightedAverage(items){
- const valid=items.filter(g=>Number.isFinite(Number(g.score))&&Number.isFinite(Number(g.coefficient))&&Number(g.coefficient)>0);
- const total=valid.reduce((n,g)=>n+Number(g.coefficient),0);
- return total?valid.reduce((n,g)=>n+Number(g.score)*Number(g.coefficient),0)/total:null;
-}
-function rankingTable(title,items){
-  const rows=items.slice().sort((a,b)=>b.value-a.value).slice(0,10).map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(x.name)+'</td><td>'+esc(x.className)+'</td><td>'+x.value.toFixed(2)+'</td></tr>').join("");
-  return '<div class="panel" style="margin-top:12px"><h4>'+esc(title)+'</h4>'+table(["رتبه","دانش‌آموز","کلاس","معدل"],rows,"هنوز نمره‌ای برای رتبه‌بندی ثبت نشده است.")+'</div>';
- }
- function renderAnalytics(){
- $("#page-actions").innerHTML="";
- $("#page").innerHTML='<div class="filters"><select id="analytics-class"><option value="">همه کلاس‌ها</option>'+state.classes.map(c=>'<option>'+esc(c)+'</option>').join("")+'</select><select id="analytics-subject"><option value="">همه درس‌ها</option>'+state.subjects.map(s=>'<option>'+esc(s.name)+'</option>').join("")+'</select><select id="analytics-student"><option value="">انتخاب دانش‌آموز برای نمودار پیشرفت</option>'+state.students.map(s=>'<option value="'+esc(s.code)+'">'+esc(s.name+" · "+s.className)+'</option>').join("")+'</select></div><div id="analytics-content"></div>';
- const draw=()=>{
-  const cl=$("#analytics-class").value,sub=$("#analytics-subject").value,studentCode=$("#analytics-student").value;
-  const grades=state.grades.filter(g=>(!cl||g.className===cl)&&(!sub||g.subject===sub));
-  const avg=weightedAverage(grades),scoredCodes=new Set(grades.map(g=>g.studentCode));
-  const students=state.students.filter(s=>!cl||s.className===cl);
-  const withGrades=students.filter(s=>scoredCodes.has(s.code)).length,without=students.length-withGrades;
-  const best=grades.filter(g=>Number.isFinite(Number(g.score))).sort((a,b)=>Number(b.score)-Number(a.score))[0]||null;
-  const worst=grades.filter(g=>Number.isFinite(Number(g.score))).sort((a,b)=>Number(a.score)-Number(b.score))[0]||null;
-  const classA=state.classes.filter(x=>!cl||x===cl).map(name=>({name,value:weightedAverage(grades.filter(g=>g.className===name))})).filter(x=>x.value!==null);
-  const subjects=state.subjects.filter(x=>!sub||x.name===sub).map(x=>({name:x.name,value:weightedAverage(grades.filter(g=>g.subject===x.name))})).filter(x=>x.value!==null);
-  const studentA=students.map(s=>({name:s.name,className:s.className,code:s.code,value:weightedAverage(grades.filter(g=>g.studentCode===s.code)),count:grades.filter(g=>g.studentCode===s.code).length})).sort((a,b)=>(b.value??-1)-(a.value??-1));
-  const studentSubjectRows=students.flatMap(s=>state.subjects.filter(x=>!sub||x.name===sub).map(x=>{
-   const list=grades.filter(g=>g.studentCode===s.code&&g.subject===x.name),value=weightedAverage(list);
-   return value===null?null:'<tr><td>'+esc(s.name)+'</td><td>'+esc(s.className)+'</td><td>'+esc(x.name)+'</td><td>'+value.toFixed(2)+'</td><td>'+list.length+'</td></tr>';
-  }).filter(Boolean));
-  const selected=state.students.find(s=>s.code===studentCode);
-  const individualCharts=selected?state.subjects.filter(x=>!sub||x.name===sub).map(x=>{
-   const list=state.grades.filter(g=>g.studentCode===selected.code&&g.subject===x.name).sort((a,b)=>String(a.examDate||"").localeCompare(String(b.examDate||"")));
-   return list.length?lineChart(x.name,list.map((g,i)=>({label:g.examDate?toJalali(g.examDate):"نمره "+(i+1),sort:(g.examDate||"")+"-"+String(i).padStart(3,"0"),value:Number(g.score)}))):"";
-  }).join(""):'<div class="empty">برای مشاهده نمودار پیشرفت، یک دانش‌آموز را انتخاب کنید.</div>';
-  const overall=state.students.map(s=>({name:s.name,className:s.className,value:weightedAverage(state.grades.filter(g=>g.studentCode===s.code))})).filter(x=>x.value!==null);
-   const examGroups=new Map();
-   state.grades.forEach(g=>{const k=[g.examName||"بدون نام آزمون",g.subject||"",g.examDate||""].join("||");if(!examGroups.has(k))examGroups.set(k,[]);examGroups.get(k).push(g);});
-   const examRanking=[...examGroups.entries()].map(([key,list])=>{
-    const [name,subject,date]=key.split("||");
-    const ranked=state.students.map(s=>({name:s.name,className:s.className,value:weightedAverage(list.filter(g=>g.studentCode===s.code))})).filter(x=>x.value!==null);
-    return '<div class="panel" style="margin-top:16px"><h3>رتبه‌بندی آزمون: '+esc(name)+'</h3><p class="muted">'+esc(subject||"همه درس‌ها")+(date?" · "+esc(toJalali(date)):"")+'</p>'+rankingTable("۱۰ نفر برتر مدرسه",ranked)+state.classes.map(cls=>rankingTable("۱۰ نفر برتر کلاس "+cls,ranked.filter(x=>x.className===cls))).join("")+'</div>';
-   }).join("");
-   const rankings='<section class="panel" style="margin-top:16px"><h3>رتبه‌بندی معدل کلی</h3><p class="muted">بر اساس میانگین وزنی تمام نمرات ثبت‌شده.</p>'+rankingTable("۱۰ دانش‌آموز برتر کل مدرسه",overall)+state.classes.map(cls=>rankingTable("۱۰ دانش‌آموز برتر کلاس "+cls,overall.filter(x=>x.className===cls))).join("")+'</section><section class="panel" style="margin-top:16px"><h3>رتبه‌بندی آزمون‌ها</h3><p class="muted">برای هر آزمون، ۱۰ نفر برتر مدرسه و ۱۰ نفر برتر هر کلاس.</p>'+(examRanking||'<div class="empty">هنوز آزمونی نمره‌گذاری نشده است.</div>')+'</section>';
-   $("#analytics-content").innerHTML=rankings+'<div class="stats"><div class="stat"><small>میانگین وزنی</small><strong>'+(avg===null?"—":avg.toFixed(2)+" / ۲۰")+'</strong></div><div class="stat"><small>دانش‌آموز دارای نمره</small><strong>'+withGrades+'</strong></div><div class="stat"><small>بدون نمره</small><strong>'+without+'</strong></div><div class="stat"><small>بالاترین / پایین‌ترین</small><strong>'+(best===null?"—":Number(best.score).toFixed(2)+" / "+Number(worst.score).toFixed(2))+'</strong><small>'+(best?esc(best.studentName):"")+(worst?" · "+esc(worst.studentName):"")+'</small></div></div>'+'<div class="panel" style="margin-top:14px"><h3>میانگین‌گیر و نمودار کل کلاس</h3><p class="muted">'+(cl?"کلاس "+esc(cl):"مجموع همه کلاس‌ها")+' · میانگین با درنظرگرفتن ضریب نمره‌ها محاسبه می‌شود.</p><div class="stats"><div class="stat"><small>میانگین کل کلاس</small><strong>'+(avg===null?"—":avg.toFixed(2)+" از ۲۰")+'</strong></div><div class="stat"><small>تعداد دانش‌آموزان کلاس</small><strong>'+students.length+'</strong></div><div class="stat"><small>دانش‌آموزان دارای نمره</small><strong>'+withGrades+'</strong></div></div>'+lineChart("نمودار میانگین دانش‌آموزان کلاس",studentA.filter(x=>x.value!==null).map(x=>({label:x.name,value:x.value})))+lineChart("میانگین درس‌های کلاس",subjects.map(x=>({label:x.name,value:x.value})))+'</div>'+lineChart("میانگین کلاس‌ها",classA.map(x=>({label:x.name,value:x.value})))+lineChart("مقایسه میانگین درس‌ها",subjects.map(x=>({label:x.name,value:x.value})))+lineChart("میانگین کلی دانش‌آموزان",studentA.filter(x=>x.value!==null).map(x=>({label:x.name,value:x.value})))+'<div class="panel" style="margin-top:14px"><h3>پیشرفت درسی دانش‌آموز</h3><p class="muted">'+(selected?esc(selected.name+" · "+selected.className):"هنوز دانش‌آموزی انتخاب نشده است")+'</p>'+individualCharts+'</div><div class="panel" style="margin-top:14px"><h3>میانگین هر دانش‌آموز در هر درس</h3>'+table(["دانش‌آموز","کلاس","درس","میانگین","تعداد نمره"],studentSubjectRows,"برای این فیلتر نمره‌ای وجود ندارد.")+'</div>';
- };
- ["analytics-class","analytics-subject","analytics-student"].forEach(id=>$("#"+id).onchange=draw);draw();
-}
-function renderExams(){
-  $("#page-actions").innerHTML=state.user.role==="admin"?'<button class="btn" id="addexam">+ تعریف آزمون</button>':"";
-  $("#page").innerHTML=table(["نام آزمون","کلاس","درس","نوع","شاخه علوم","تاریخ","ضریب"],state.exams.map(x=>'<tr><td>'+esc(x.name)+'</td><td>'+esc(x.className)+'</td><td>'+esc(x.subject)+'</td><td>'+esc(x.assessmentType)+'</td><td>'+esc(x.scienceBranch||"—")+'</td><td>'+esc(x.examDate)+'</td><td>'+esc(x.coefficient)+'</td></tr>'));
-  $("#addexam")?.addEventListener("click",()=>modal("تعریف آزمون",textField("نام آزمون","name","","text",'required maxlength="120"')+selectField("کلاس",state.classes,"className")+selectField("درس",state.subjects.map(s=>s.name),"subject")+selectField("نوع آزمون",["مستمر","آزمون کتبی","آزمون شفاهی","فعالیت کلاسی","پروژه","امتحان پایانی"],"assessmentType")+selectField("شاخه علوم",["زیست‌شناسی","فیزیک","شیمی","زمین‌شناسی"],"scienceBranch",false)+textField("تاریخ","examDate",new Date().toISOString().slice(0,10),"date") +textField("ضریب","coefficient","1","number",'required min="0.1" max="100" step="0.1"')+textField("توضیحات","description"),async form=>{
-    await api("exams",{method:"POST",body:JSON.stringify({name:form.elements.name.value,className:form.elements.className.value,subject:form.elements.subject.value,assessmentType:form.elements.assessmentType.value,scienceBranch:form.elements.scienceBranch.value,examDate:form.elements.examDate.value,coefficient:Number(form.elements.coefficient.value),description:form.elements.description.value})});
-  }));
-}
-function renderTeachers(){
-  $("#page-actions").innerHTML='<button class="btn" id="addteacher">+ افزودن معلم</button>';
-  $("#page").innerHTML=table(["نام","ایمیل","کلاس‌های مجاز","درس‌های مجاز","وضعیت"],state.teachers.map(t=>'<tr><td>'+esc(t.name)+'</td><td>'+esc(t.email)+'</td><td>'+esc(t.classes.join("، "))+'</td><td>'+esc(t.subjects.join("، "))+'</td><td>'+(t.active?"فعال":"غیرفعال")+'</td></tr>'));
-  $("#addteacher").onclick=()=>modal("ایجاد حساب معلم",textField("نام معلم","name","","text",'required maxlength="80"')+textField("ایمیل","email","","email","required")+textField("رمز اولیه (حداقل ۸ کاراکتر)","password","","password",'required minlength="8"')+'<div class="field"><label>کلاس‌های مجاز (انتخاب چندگانه)</label><select name="classes" multiple size="4" required>'+state.classes.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join("")+'</select></div><div class="field"><label>درس‌های مجاز (انتخاب چندگانه)</label><select name="subjects" multiple size="8" required>'+state.subjects.map(x=>'<option value="'+esc(x.name)+'">'+esc(x.name)+'</option>').join("")+'</select></div>',async form=>{
-    const classes=[...form.elements.classes.selectedOptions].map(x=>x.value),subjects=[...form.elements.subjects.selectedOptions].map(x=>x.value);
-    await api("teachers",{method:"POST",body:JSON.stringify({name:form.elements.name.value,email:form.elements.email.value,password:form.elements.password.value,classes,subjects})});
-  });
-}
-function renderReportCard(){
- $("#page-actions").innerHTML='<button class="btn" id="download-report">دریافت تصویر کارنامه</button>';
- const list=state.subjects.filter(s=>s.category!=="زیرشاخه علوم");
- $("#page").innerHTML='<div class="panel"><div class="filters"><select id="report-student"><option value="">انتخاب دانش‌آموز</option>'+state.students.map(s=>'<option value="'+esc(s.code)+'">'+esc(s.name+' · '+s.className)+'</option>').join("")+'</select></div><p class="muted">کارنامه با نمرات ثبت‌شده ساخته می‌شود. تصویر فقط روی دستگاه شما تولید و دانلود می‌شود و روی هاست ذخیره نمی‌شود.</p><div style="overflow:auto;text-align:center"><canvas id="report-canvas" width="1024" height="1448" style="width:min(100%,720px);height:auto;border-radius:12px;border:1px solid #d8deea;background:#fff"></canvas></div></div>';
- const canvas=$("#report-canvas"),ctx=canvas.getContext("2d");
- const draw=()=>{
-  const code=$("#report-student").value,s=state.students.find(x=>x.code===code);
-  ctx.clearRect(0,0,1024,1448);
-  const bg=ctx.createLinearGradient(0,0,1024,1448);bg.addColorStop(0,"#f9fbff");bg.addColorStop(1,"#e9f0ff");ctx.fillStyle=bg;ctx.fillRect(0,0,1024,1448);
-  ctx.strokeStyle="#c18a24";ctx.lineWidth=12;ctx.strokeRect(20,20,984,1408);ctx.strokeStyle="#10254b";ctx.lineWidth=4;ctx.strokeRect(34,34,956,1380);
-  ctx.textAlign="center";ctx.fillStyle="#10254b";ctx.font="bold 34px Vazirmatn,Tahoma";ctx.fillText("کارنامه تحصیلی",512,105);
-  ctx.font="bold 22px Vazirmatn,Tahoma";ctx.fillText("مدرسه هدف برتر · دوره متوسطه",512,148);
-  ctx.font="18px Vazirmatn,Tahoma";ctx.fillText("سال تحصیلی ۱۴۰۵–۱۴۰۶",512,184);
-  ctx.textAlign="right";ctx.font="bold 21px Vazirmatn,Tahoma";ctx.fillText("نام دانش‌آموز: "+(s?s.name:"—"),950,248);ctx.fillText("کلاس: "+(s?s.className:"—"),480,248);
-  ctx.font="16px Vazirmatn,Tahoma";ctx.fillStyle="#46536b";ctx.fillText("کد دانش‌آموزی: "+(s?s.code:"—"),950,285);
-  const top=330,headerH=58,rowH=Math.min(49,760/Math.max(list.length,1)),cols=[940,690,490,290,70],widths=[0,250,200,200,220];
-  ctx.fillStyle="#10254b";ctx.fillRect(48,top,928,headerH);ctx.fillStyle="#fff";ctx.font="bold 18px Vazirmatn,Tahoma";ctx.textAlign="center";
-  ["ردیف","نام درس","نمره مستمر","نمره پایانی","معدل درس"].forEach((t,i)=>ctx.fillText(t,(cols[i]+(i===0?0:cols[i-1]))/2,top+37));
-  const grades=s?state.grades.filter(g=>g.studentCode===s.code):[];
-  const avgFor=arr=>{let sum=0,w=0;arr.forEach(g=>{const v=Number(g.score),k=Number(g.coefficient)||1;if(Number.isFinite(v)){sum+=v*k;w+=k;}});return w?sum/w:null;};
-  list.forEach((sub,i)=>{
-   const y=top+headerH+i*rowH;ctx.fillStyle=i%2?"#edf2fb":"#fff";ctx.fillRect(48,y,928,rowH);ctx.strokeStyle="#aab8cf";ctx.lineWidth=1;ctx.strokeRect(48,y,928,rowH);
-   const gs=grades.filter(g=>g.subject===sub.name),cont=gs.filter(g=>/مستمر|فعالیت کلاسی/i.test(g.assessmentType||"")),finals=gs.filter(g=>/پایانی|کتبی|امتحان/i.test(g.assessmentType||""));
-   const vals=[String(i+1),sub.name,avgFor(cont),avgFor(finals),avgFor(gs)];
-   ctx.fillStyle="#172b50";ctx.font="bold 17px Vazirmatn,Tahoma";ctx.textAlign="center";
-   const centers=[940,800,590,390,160];vals.forEach((v,j)=>ctx.fillText(j<2?v:(v===null?"—":v.toFixed(2)),centers[j],y+rowH/2+7));
-  });
-  const tableEnd=top+headerH+list.length*rowH+22,overall=avgFor(grades),same=state.students.filter(st=>!s||st.className===s.className).map(st=>({code:st.code,avg:avgFor(state.grades.filter(g=>g.studentCode===st.code))})).filter(x=>x.avg!==null).sort((a,b)=>b.avg-a.avg),rank=s?same.findIndex(x=>x.code===s.code)+1:0;
-  const boxY=Math.min(tableEnd,1120);
-  ctx.fillStyle="#10254b";ctx.font="bold 20px Vazirmatn,Tahoma";ctx.textAlign="center";
-  const summary=[["معدل کل",overall===null?"—":overall.toFixed(2)+" از ۲۰"],["رتبه در کلاس",rank?rank+" از "+same.length:"—"],["وضعیت قبولی",overall===null?"بدون نمره":overall>=10?"قبول":"نیازمند بررسی"]];
-  summary.forEach((x,i)=>{const x0=60+i*305;ctx.fillStyle="#fff";ctx.strokeStyle="#c18a24";ctx.lineWidth=4;ctx.fillRect(x0,boxY,285,105);ctx.strokeRect(x0,boxY,285,105);ctx.fillStyle="#10254b";ctx.fillText(x[0],x0+142,boxY+35);ctx.font="bold 23px Vazirmatn,Tahoma";ctx.fillText(x[1],x0+142,boxY+75);ctx.font="bold 20px Vazirmatn,Tahoma";});
-  ctx.fillStyle="#10254b";ctx.textAlign="right";ctx.font="bold 20px Vazirmatn,Tahoma";ctx.fillText("توضیحات:",950,Math.min(boxY+165,1320));ctx.strokeStyle="#9eacc1";ctx.beginPath();ctx.moveTo(70,Math.min(boxY+205,1360));ctx.lineTo(950,Math.min(boxY+205,1360));ctx.stroke();
-  ctx.font="bold 19px Vazirmatn,Tahoma";ctx.textAlign="center";ctx.fillText("امضای مدیر مدرسه",760,Math.min(boxY+270,1400));ctx.fillText("امضای معلم",260,Math.min(boxY+270,1400));
-  if(!s){ctx.fillStyle="#66758d";ctx.font="24px Vazirmatn,Tahoma";ctx.fillText("برای مشاهده کارنامه، یک دانش‌آموز انتخاب کنید",512,800);}
- };
- $("#report-student").onchange=draw;draw();
- $("#download-report").onclick=()=>{if(!$("#report-student").value){notify("ابتدا دانش‌آموز را انتخاب کنید.","error");return;}const a=document.createElement("a");a.download="کارنامه-"+($("#report-student").selectedOptions[0]?.textContent||"دانش‌آموز")+".png";a.href=canvas.toDataURL("image/png");a.click();};
-}
-function render(){
-  const titles={overview:"نمای کلی",students:"مدیریت دانش‌آموزان",grades:"ثبت و مدیریت نمرات",exams:"آزمون‌ها",analytics:"میانگین‌گیر و نمودار",report:"کارنامه‌ساز",teachers:"مدیریت معلمان",classes:"کلاس‌ها و درس‌ها"};
-  $("#page-title").textContent=titles[state.tab]||"نمره‌یار";$("#page-actions").innerHTML="";
-  if(state.tab==="overview"){
-    $("#page").innerHTML='<div class="panel"><h3>به نمره‌یار خوش آمدید</h3><p class="muted">کلاس و درس را انتخاب کنید، دانش‌آموزان را مدیریت کنید و نمره‌ها را ثبت کنید.</p>'+state.classes.map(x=>'<span class="pill">'+esc(x)+'</span> ').join("")+'<p class="muted">اطلاعات از Airtable دریافت می‌شود و پس از ثبت، دائمی خواهد بود.</p></div>';return;
-  }
-  if(state.tab==="students")return renderStudents();
-  if(state.tab==="grades")return renderGrades();
-  if(state.tab==="analytics")return renderAnalytics();
-   if(state.tab==="report")return renderReportCard();
-  if(state.tab==="exams")return renderExams();
-  if(state.tab==="teachers")return renderTeachers();
-  if(state.tab==="classes"){
-    $("#page").innerHTML='<div class="panel"><h3>کلاس‌های فعال</h3>'+state.classes.map(x=>'<span class="pill">'+esc(x)+'</span> ').join("")+'<h3>درس‌های فعال</h3>'+table(["نام درس","گروه","درس مادر"],state.subjects.map(x=>'<tr><td>'+esc(x.name)+'</td><td>'+esc(x.category||"عمومی")+'</td><td>'+esc(x.parentSubject||"—")+'</td></tr>'))+'</div>';return;
-  }
-}
-// همیشه صفحه ورود نمایش داده شود؛ نشست قبلی خودکار وارد پنل نمی‌شود.
-state.user=null;
-$("#app").classList.add("hidden");
-$("#student-portal")?.remove();
-$("#userbar").classList.add("hidden");
-$("#loginbox").classList.remove("hidden");
-api("logout",{method:"POST"}).catch(()=>{});
-</script></body></html>
+<div id="modalroot"></div>
+<noscript><div class="noscript">برای استفاده از نمره‌یار، جاوااسکریپت مرورگر را فعال کنید.</div></noscript>
+
+<script src="app.js" defer></script>
+<script type="module" src="fx3d.js"></script>
+</body>
+</html>
