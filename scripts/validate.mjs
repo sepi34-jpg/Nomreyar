@@ -26,26 +26,24 @@ try {
   syntaxCheck("api.mjs", api);
   syntaxCheck("server.mjs", server);
 
-  const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
-    .map(match => match[1])
-    .filter(source => source.trim());
-  assert.ok(scripts.length > 0, "The page must contain its application script.");
-  scripts.forEach((source, index) => syntaxCheck("browser-" + index + ".mjs", source));
+  const app = readFileSync(join(root, "public/app.js"), "utf8");
+  const fx3d = readFileSync(join(root, "public/fx3d.js"), "utf8");
+  syntaxCheck("app.mjs", app);
+  syntaxCheck("fx3d.mjs", fx3d);
 
-  const requiredIds = ["loginbox", "app", "class-orbit", "orbit-stage", "orbit-world", "orbit-cards", "orbit-prev", "orbit-next", "orbit-enter", "page-title", "page-actions", "page", "modalroot"];
+  const requiredIds = ["loginbox", "app", "studentloginform", "student-code", "bg-canvas", "page-title", "page-actions", "page", "modalroot", "nav"];
   for (const id of requiredIds) {
     assert.ok(html.includes('id="' + id + '"') || html.includes("id='" + id + "'"), "Missing required UI element: #" + id);
   }
-  for (const name of ["renderStudents", "renderGrades", "renderAnalytics", "renderReportCard", "renderAIAnalyzer", "initClassOrbit"]) {
-    assert.ok(html.includes("function " + name + "("), "Missing UI handler: " + name);
+  for (const name of ["startStudent", "renderStudents", "renderGrades", "renderAnalytics", "renderReportCard", "renderTeachers"]) {
+    assert.ok(app.includes("function " + name + "(") || app.includes("async function " + name + "("), "Missing UI handler: " + name);
   }
-  for (const route of ['"login"', '"students"', '"grades"', '"ai/analyze"', '"teachers"']) {
-    assert.ok(api.includes(route), "Missing API route: " + route);
+  for (const route of ['"login"', '"student/login"', '"student/dashboard"', '"students"', '"grades"', '"teachers"']) {
+    assert.ok(app.includes("api(" + route), "Missing frontend API call: " + route);
   }
-  assert.ok(html.includes("data-class-index"), "Class picker must render selectable class cards.");
-  assert.ok(html.includes("function initClassOrbit("), "Class picker must initialize its 3D orbit.");
-  assert.ok(html.includes("data-class-index"), "Class orbit must render selectable class cards.");
-  assert.ok(html.includes('$("#orbit-next")') && html.includes('$("#orbit-prev")'), "Class orbit must provide previous/next controls.");
+  assert.ok(html.includes('src="app.js"') && html.includes('src="fx3d.js"'), "The page must load the app and 3D module.");
+  assert.ok(html.includes('id="bg-canvas"'), "The 3D background canvas must exist.");
+  assert.ok(app.includes("class-card") && fx3d.includes("spiral-canvas"), "The 3D class cards must be wired.");
   process.stdout.write("PASS smoke: required pages, routes, and class picker hooks\n");
 } catch (error) {
   console.error("FAIL validation:", error.message);
