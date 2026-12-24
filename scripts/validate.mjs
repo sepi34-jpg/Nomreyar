@@ -35,7 +35,7 @@ try {
   for (const id of requiredIds) {
     assert.ok(html.includes('id="' + id + '"') || html.includes("id='" + id + "'"), "Missing required UI element: #" + id);
   }
-  for (const name of ["startStudent", "renderStudents", "renderGrades", "renderAnalytics", "renderReport", "renderTeachers"]) {
+  for (const name of ["startStudent", "renderStudents", "renderGrades", "renderAnalytics", "renderReportCard", "renderTeachers"]) {
     assert.ok(app.includes("function " + name + "(") || app.includes("async function " + name + "("), "Missing UI handler: " + name);
   }
   for (const route of ['"login"', '"student/login"', '"student/dashboard"', '"students"', '"grades"', '"teachers"']) {
