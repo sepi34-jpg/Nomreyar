@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: nomreyar-preview
+    runtime: node
+    plan: free
+    region: frankfurt
+    branch: remove-cloudflare-render-only
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeployTrigger: off
+    envVars:
+      - key: AIRTABLE_TOKEN
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        sync: false
