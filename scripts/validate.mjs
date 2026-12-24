@@ -32,7 +32,7 @@ try {
   assert.ok(scripts.length > 0, "The page must contain its application script.");
   scripts.forEach((source, index) => syntaxCheck("browser-" + index + ".mjs", source));
 
-  const requiredIds = ["loginbox", "app", "class-orbit", "orbit-fallback", "page-title", "page-actions", "page", "modalroot"];
+  const requiredIds = ["loginbox", "app", "class-orbit", "orbit-stage", "orbit-world", "orbit-cards", "orbit-prev", "orbit-next", "orbit-enter", "page-title", "page-actions", "page", "modalroot"];
   for (const id of requiredIds) {
     assert.ok(html.includes('id="' + id + '"') || html.includes("id='" + id + "'"), "Missing required UI element: #" + id);
   }
@@ -43,8 +43,9 @@ try {
     assert.ok(api.includes(route), "Missing API route: " + route);
   }
   assert.ok(html.includes("data-class-index"), "Class picker must render selectable class cards.");
-  assert.ok(html.includes("fallbackMode(error)"), "Class picker must activate its reliable fallback after a renderer error.");
-  assert.ok(html.includes('fallback.style.display="grid"'), "HTML class cards must remain visible until the first successful 3D frame.");
+  assert.ok(html.includes("function initClassOrbit("), "Class picker must initialize its 3D orbit.");
+  assert.ok(html.includes("data-class-index"), "Class orbit must render selectable class cards.");
+  assert.ok(html.includes('$("#orbit-next")') && html.includes('$("#orbit-prev")'), "Class orbit must provide previous/next controls.");
   process.stdout.write("PASS smoke: required pages, routes, and class picker hooks\n");
 } catch (error) {
   console.error("FAIL validation:", error.message);
