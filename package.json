@@ -2,11 +2,17 @@
   "name": "nomreyar",
   "version": "1.0.0",
   "private": true,
-  "description": "Nomreyar - Persian grade management system for grade 8 (Cloudflare Worker + Airtable)",
+  "type": "module",
+  "description": "Nomreyar - Persian grade management system for grade 8 (Airtable, Google Gemini, Render / Cloudflare Worker)",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
+    "start": "node server.mjs",
     "dev": "wrangler dev --port 3000 --ip 0.0.0.0",
     "deploy": "wrangler deploy",
-    "check": "wrangler deploy --dry-run --outdir .wrangler/dry-run"
+    "check": "wrangler deploy --dry-run --outdir .wrangler/dry-run",
+    "test": "node --test tests/*.test.mjs"
   },
   "devDependencies": {
     "wrangler": "^4.177.0"

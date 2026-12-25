@@ -73,7 +73,7 @@ function lineChart(title,items){
 const api=async(path,opts={})=>{
   let response;
   try{response=await fetch("/api/"+path,{...opts,headers:{"Content-Type":"application/json",...(opts.headers||{})},credentials:"same-origin",cache:"no-store"});}
-  catch{throw new Error("ارتباط با سرور برقرار نشد؛ اتصال اینترنت را بررسی کنید.");}
+  catch(err){if(err&&err.name==="AbortError")throw err;throw new Error("ارتباط با سرور برقرار نشد؛ اتصال اینترنت را بررسی کنید.");}
   const type=response.headers.get("content-type")||"";
   const data=type.includes("application/json")?await response.json().catch(()=>({error:"پاسخ JSON نامعتبر از سرور"})):{error:"سرور پاسخ غیرقابل‌خواندن فرستاد."};
   if(!response.ok)throw new Error(data.error||("خطای سرور ("+response.status+")"));
@@ -94,10 +94,11 @@ async function startStudent(){
  $("#loginbox").classList.add("hidden");$("#app").classList.add("hidden");$("#userbar").classList.remove("hidden");$("#username").textContent=d.student.name+" · "+d.student.className;
  $("#student-portal")?.remove();
  const portal=document.createElement("section");portal.id="student-portal";portal.className="wrap student-portal";
-portal.innerHTML='<div class="portal-head"><div class="portal-title"><span class="portal-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg></span><div><h2 style="margin:0;font-size:1.3rem">پنل دانش‌آموز</h2><p class="muted" style="margin:0">سوابق و عملکرد تحصیلی شما</p></div></div><span class="portal-badge"><i class="pulse-dot"></i>'+esc(d.student.name+" · "+d.student.className)+'</span></div><div class="stats"><div class="stat"><small>معدل کل</small><strong>'+Number(d.average||0).toFixed(2)+'</strong></div><div class="stat"><small>رتبه کلاس</small><strong>'+(d.classRank||"—")+'</strong></div><div class="stat"><small>رتبه مدرسه</small><strong>'+(d.schoolRank||"—")+'</strong></div><div class="stat"><small>تعداد نمرات</small><strong>'+d.grades.length+'</strong></div></div><div class="panel"><h3>میانگین هر درس</h3><div id="student-subjects"></div><h3 style="margin-top:18px">سوابق نمرات</h3><div id="student-grades"></div></div>';
+portal.innerHTML='<div class="portal-head"><div class="portal-title"><span class="portal-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg></span><div><h2 style="margin:0;font-size:1.3rem">پنل دانش‌آموز</h2><p class="muted" style="margin:0">سوابق و عملکرد تحصیلی شما</p></div></div><span class="portal-badge"><i class="pulse-dot"></i>'+esc(d.student.name+" · "+d.student.className)+'</span></div><div class="stats"><div class="stat"><small>معدل کل</small><strong>'+Number(d.average||0).toFixed(2)+'</strong></div><div class="stat"><small>رتبه کلاس</small><strong>'+(d.classRank||"—")+'</strong></div><div class="stat"><small>رتبه مدرسه</small><strong>'+(d.schoolRank||"—")+'</strong></div><div class="stat"><small>تعداد نمرات</small><strong>'+d.grades.length+'</strong></div></div><div class="panel"><h3>میانگین هر درس</h3><div id="student-subjects"></div><h3 style="margin-top:18px">سوابق نمرات</h3><div id="student-grades"></div></div><div class="panel ai-student-panel"><h3>دستیار تحلیلی هوش مصنوعی (AI)</h3><p class="muted">تحلیل فردی، نقاط قوت و ضعف، روند پیشرفت و توصیه‌های آموزشی بر اساس نمرات واقعی شما. این بخش فقط درباره عملکرد تحصیلی شما تحلیل می‌کند.</p><div id="student-ai-body"></div></div>';
  $("#app").insertAdjacentElement("afterend",portal);
  $("#student-subjects").innerHTML=d.subjectAverages.length?d.subjectAverages.map(x=>'<div class="barrow"><div><span>'+esc(x.subject)+'</span><strong>'+Number(x.average).toFixed(2)+'</strong></div><div class="bartrack"><div class="barfill" style="width:'+Math.max(0,Math.min(100,Number(x.average)*5))+'%"></div></div></div>').join(""):'<p class="empty">هنوز نمره‌ای ثبت نشده است.</p>';
  $("#student-grades").innerHTML=table(["درس","نوع ارزیابی","آزمون","نمره","تاریخ"],d.grades.slice().sort((x,y)=>String(y.examDate).localeCompare(String(x.examDate))).map(x=>'<tr><td>'+esc(x.subject)+'</td><td>'+esc(x.assessmentType)+'</td><td>'+esc(x.examName)+'</td><td><strong>'+esc(x.score)+'</strong></td><td>'+esc(x.examDate?toJalali(x.examDate):"—")+'</td></tr>'));
+ if(window.AIApp&&$("#student-ai-body"))window.AIApp.mountStudent($("#student-ai-body"),{api,esc,notify,lineChart,toJalali,table});
 }
 async function load(){
   const [c,s,st,g,e]=await Promise.all([api("classes"),api("subjects"),api("students"),api("grades"),api("exams")]);
@@ -373,9 +374,15 @@ function renderReportCard(){
  $("#report-student").onchange=draw;draw();
  $("#download-report").onclick=()=>{if(!$("#report-student").value){notify("ابتدا دانش‌آموز را انتخاب کنید.","error");return;}const a=document.createElement("a");a.download="کارنامه-"+($("#report-student").selectedOptions[0]?.textContent||"دانش‌آموز")+".png";a.href=canvas.toDataURL("image/png");a.click();};
 }
+function renderAI(){
+  $("#page-actions").innerHTML="";
+  if(window.AIApp)window.AIApp.render($("#page"),{api,esc,notify,lineChart,toJalali,table});
+  else $("#page").innerHTML='<div class="empty">بخش هوش مصنوعی بارگذاری نشد.</div>';
+}
 function render(){
-  const titles={overview:"نمای کلی",students:"مدیریت دانش‌آموزان",grades:"ثبت و مدیریت نمرات",exams:"آزمون‌ها",analytics:"میانگین‌گیر و نمودار",report:"کارنامه‌ساز",teachers:"مدیریت معلمان",classes:"کلاس‌ها و درس‌ها"};
+  const titles={overview:"نمای کلی",students:"مدیریت دانش‌آموزان",grades:"ثبت و مدیریت نمرات",exams:"آزمون‌ها",analytics:"میانگین‌گیر و نمودار",ai:"هوش مصنوعی (AI)",report:"کارنامه‌ساز",teachers:"مدیریت معلمان",classes:"کلاس‌ها و درس‌ها"};
   $("#page").onclick=null;$("#page-title").textContent=titles[state.tab]||"نمره‌یار";$("#page-actions").innerHTML="";
+  if(state.tab==="ai")return renderAI();
   if(state.tab==="overview"){
     const cls=state.classes,admin=state.user&&state.user.role==="admin";
     $("#page").innerHTML='<section class="panel overview-hero"><h3 class="welcome-title">به نمره‌یار خوش آمدید</h3><p class="muted">کلاس و درس را انتخاب کنید، دانش‌آموزان را مدیریت کنید و نمره‌ها را ثبت کنید.</p><p class="muted">اطلاعات از Airtable دریافت می‌شود و پس از ثبت، دائمی خواهد بود.</p></section>'+
@@ -385,6 +392,7 @@ function render(){
         (admin?'<button type="button" class="quick-card" data-goto="teachers">مدیریت معلمان<small>ایجاد حساب و تعیین دسترسی معلمان</small><b>رفتن ←</b></button>':'')+
         '<button type="button" class="quick-card" data-goto="grades">ثبت و مشاهده نمرات<small>ثبت نمره با ضریب، تاریخ شمسی و شاخه علوم</small><b>رفتن ←</b></button>'+
         '<button type="button" class="quick-card" data-goto="analytics">میانگین‌گیر و نمودار<small>میانگین وزنی، رتبه‌بندی و نمودار پیشرفت</small><b>رفتن ←</b></button>'+
+        '<button type="button" class="quick-card ai-quick" data-goto="ai">هوش مصنوعی (AI)<small>تحلیل نمرات، نقاط قوت و ضعف و توصیه‌های آموزشی با Gemini</small><b>رفتن ←</b></button>'+
         '<button type="button" class="quick-card" data-goto="report">کارنامه‌ساز<small>ساخت و دانلود تصویر کارنامه</small><b>رفتن ←</b></button>'+
       '</div></div>'+
       '<div class="panel"><h3>کلاس‌های فعال</h3>'+(cls.length?cls.map(x=>'<span class="pill">'+esc(x)+'</span>').join(""):'<p class="muted">فهرست کلاس‌ها از Airtable دریافت نشد.</p>')+'<p class="muted" style="margin-top:10px">هیچ نام یا نمره فرضی ساخته نشده است؛ همه اطلاعات از Airtable خوانده می‌شود.</p></div>';

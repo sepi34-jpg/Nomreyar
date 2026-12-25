@@ -1,3 +1,5 @@
+import { handleAI } from "./ai/handler.js";
+
 const BASE = "app85fHkF9Jr8eXvF";
 const T = { classes:"Classes", subjects:"Subjects", students:"Students", grades:"Grades", users:"Users", logs:"ActivityLogs", exams:"Exams", teachers:"Teachers" };
 const COOKIE = "nomreyar_session";
@@ -35,7 +37,9 @@ async function current(request, env) {
 }
 async function airtable(env, table, method="GET", body=null, query="") {
   if (!env.AIRTABLE_TOKEN) throw new Error("اتصال Airtable تنظیم نشده است؛ مقدار AIRTABLE_TOKEN را بررسی کنید.");
-  const url = "https://api.airtable.com/v0/" + BASE + "/" + encodeURIComponent(table) + query;
+  const apiBase = String(env.AIRTABLE_API_BASE || "https://api.airtable.com").replace(/\/+$/, "");
+  const baseId = env.AIRTABLE_BASE_ID || BASE;
+  const url = apiBase + "/v0/" + baseId + "/" + encodeURIComponent(table) + query;
   let response, data;
   for (let attempt=0; attempt<3; attempt++) {
     response = await fetch(url, { method, headers:{Authorization:"Bearer "+env.AIRTABLE_TOKEN,"Content-Type":"application/json"}, body:body ? JSON.stringify(body) : undefined });
@@ -106,7 +110,7 @@ async function updateMany(env, table, records) {
 }
 export async function onRequest({request,env}) {
   try {
-    if (!signingKey(env)) return bad("برای ورود امن، ADMIN_PASSWORD را در Cloudflare به‌صورت Secret تنظیم کنید.",503);
+    if (!signingKey(env)) return bad("برای ورود امن، ADMIN_PASSWORD را در تنظیمات سرور به‌صورت متغیر محرمانه تنظیم کنید.",503);
     const url = new URL(request.url);
     const path = url.pathname.replace(/^\/api\/?/,"").replace(/\/$/,"");
     const method = request.method.toUpperCase();
@@ -157,6 +161,9 @@ export async function onRequest({request,env}) {
     const user=await current(request,env);
     if (!user) return bad("نشست ورود معتبر نیست؛ دوباره وارد شوید.",401);
     if (path==="me" && method==="GET") return json({user}); 
+    if (path==="ai" || path.startsWith("ai/")) {
+      return handleAI({ request, env, user, path, method, helpers:{ json, bad, all, fields, choice, clean, T } });
+    }
     if(user.role==="student"){
       if(path!=="student/dashboard"||method!=="GET")return bad("این بخش فقط برای پنل دانش‌آموز مجاز است.",403);
       const student=await findStudentByCode(env,user.studentCode);
