@@ -31,6 +31,8 @@ function goTab(tab){
   try{window.scrollTo({top:0,behavior:"smooth"});}catch{}
 }
 const faDigits=s=>String(s??"").replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
+const studentCodeInput=$("#student-code");
+if(studentCodeInput)studentCodeInput.addEventListener("input",()=>{const digits=studentCodeInput.value.replace(/[^0-9۰-۹٠-٩]/g,"").slice(0,5);if(studentCodeInput.value!==digits)studentCodeInput.value=digits;});
 function jalaliParts(date){
  const d=date instanceof Date?date:new Date(String(date).slice(0,10)+"T12:00:00Z");
  const p=new Intl.DateTimeFormat("en-US-u-ca-persian-nu-latn",{year:"numeric",month:"numeric",day:"numeric",timeZone:"UTC"}).formatToParts(d),v={};
@@ -121,7 +123,7 @@ async function start(){
 $("#staff-choice").onclick=()=>{$("#loginform").classList.remove("hidden");$("#studentloginform").classList.add("hidden");$("#staff-choice").classList.add("hidden");$("#student-choice").classList.add("hidden");};
 $("#student-choice").onclick=()=>{$("#studentloginform").classList.remove("hidden");$("#loginform").classList.add("hidden");$("#staff-choice").classList.add("hidden");$("#student-choice").classList.add("hidden");};
 $("#back-choice").onclick=$("#back-student").onclick=()=>{$("#loginform").classList.add("hidden");$("#studentloginform").classList.add("hidden");$("#staff-choice").classList.remove("hidden");$("#student-choice").classList.remove("hidden");$("#loginerror").textContent="";$("#studentloginerror").textContent="";};
-$("#studentloginform").onsubmit=async e=>{e.preventDefault();const b=e.submitter;setBusy(b,true,"در حال ورود...");$("#studentloginerror").textContent="";try{const code=faDigits($("#student-code").value).replace(/\D/g,"");const r=await api("student/login",{method:"POST",body:JSON.stringify({code})});state.user=r.user;await start();}catch(err){$("#studentloginerror").textContent=err.message;}finally{setBusy(b,false);}};
+$("#studentloginform").onsubmit=async e=>{e.preventDefault();const b=e.submitter;setBusy(b,true,"در حال ورود...");$("#studentloginerror").textContent="";try{const code=faDigits($("#student-code").value).replace(/\D/g,"");if(code.length!==5)throw new Error("کد دانش‌آموزی باید دقیقاً پنج رقم باشد.");const r=await api("student/login",{method:"POST",body:JSON.stringify({code})});state.user=r.user;await start();}catch(err){$("#studentloginerror").textContent=err.message;}finally{setBusy(b,false);}};
 $("#toggle-password").onclick=()=>{
   const p=$("#password"),b=$("#toggle-password"),show=p.type==="password";
   p.type=show?"text":"password";b.textContent=show?"◎":"◉";

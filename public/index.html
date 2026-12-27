@@ -100,7 +100,7 @@
       <form id="studentloginform" class="hidden">
         <div class="field">
           <label for="student-code">کد پنج‌رقمی دانش‌آموزی</label>
-          <input id="student-code" inputmode="numeric" autocomplete="off" maxlength="5" pattern="[0-9۰-۹٠-٩]{5}" placeholder="مثلاً ۱۲۳۴۵" required class="code-input">
+          <input id="student-code" inputmode="numeric" autocomplete="off" minlength="5" maxlength="5" pattern="[0-9۰-۹٠-٩]{5}" placeholder="مثلاً ۱۲۳۴۵" required class="code-input">
         </div>
         <div id="studentloginerror" class="error" role="alert"></div>
         <button class="btn full" type="submit">ورود به پنل دانش‌آموز</button>
