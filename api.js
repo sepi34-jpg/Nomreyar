@@ -1,3 +1,5 @@
+import { handleAI } from "./ai/handler.js";
+
 const BASE = "app85fHkF9Jr8eXvF";
 const T = { classes:"Classes", subjects:"Subjects", students:"Students", grades:"Grades", users:"Users", logs:"ActivityLogs", exams:"Exams", teachers:"Teachers" };
 const COOKIE = "nomreyar_session";
@@ -159,7 +161,10 @@ export async function handleApiRequest(request, env) {
     if (path==="logout" && method==="POST") return json({ok:true},200,{"Set-Cookie":cookie("",0)});
     const user=await current(request,env);
     if (!user) return bad("نشست ورود معتبر نیست؛ دوباره وارد شوید.",401);
-    if (path==="me" && method==="GET") return json({user}); 
+    if (path==="me" && method==="GET") return json({user});
+    if (path==="ai" || path.startsWith("ai/")) {
+      return handleAI({ request, env, user, path, method, helpers:{ json, bad, all, fields, choice, clean, T } });
+    } 
     // Durable feature records are stored as structured JSON in ActivityLogs, avoiding schema changes.
     const featureRows=async(action,type)=> (await all(T.logs,env)).filter(r=>fields(r).Action===action&&fields(r)["Entity Type"]===type);
     const featureData=r=>{try{return JSON.parse(fields(r).After||"{}")}catch{return {}}};
