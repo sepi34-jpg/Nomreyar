@@ -2,9 +2,9 @@
 export const REFUSAL_MESSAGE =
   "من دستیار تحلیلی نمره‌یار هستم و فقط در زمینه تحلیل نمرات، میانگین‌گیری و بررسی عملکرد تحصیلی دانش‌آموزان فعالیت می‌کنم.";
 
-// مدل‌های پشتیبانی‌شده Google Gemini؛ مدل اول ترجیح داده می‌شود.
-export const GEMINI_MODELS = ["gemini-2.5-flash", "gemini-2.0-flash"];
-export const GEMINI_API_BASE = "https://generativelanguage.googleapis.com/v1beta";
+// IranRouter از API سازگار با OpenAI استفاده می‌کند. مدل از متغیر محیطی قابل تغییر است.
+export const IRANROUTER_API_BASE = "https://iranrouter.net/api/v1";
+export const IRANROUTER_DEFAULT_MODEL = "openai/gpt-4o-mini";
 export const GEMINI_TIMEOUT_MS = 25000;
 export const GEMINI_MAX_OUTPUT_TOKENS = 1400;
 
@@ -31,7 +31,7 @@ export const RATE_LIMIT = {
 };
 
 export const AI_UNAVAILABLE_NOTICE =
-  "کلید سرویس Gemini (GEMINI_API_KEY) در تنظیمات سرور ثبت نشده است؛ محاسبات دقیق نمایش داده می‌شود ولی گزارش هوشمند تولید نشد.";
+  "کلید ایران‌روتر (IRANROUTER_API_KEY) در تنظیمات سرور ثبت نشده است؛ محاسبات دقیق نمایش داده می‌شود ولی گزارش هوشمند تولید نشد.";
 
 export const SYSTEM_PROMPT = `تو «دستیار تحلیلی نمره‌یار» هستی؛ یک تحلیلگر آموزشي عملکرد تحصیلی دانش‌آموزان پایه هشتم مدرسه هدف برتر.
 
