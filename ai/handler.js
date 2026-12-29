@@ -391,7 +391,7 @@ export async function handleAI({ request, env, user, path, method, helpers }) {
         ? buildAskPrompt({ question, snapshot: calculations, role: user.role })
         : buildReportPrompt({ feature, calculations, role: user.role });
 
-    const apiKey = String(env.GEMINI_API_KEY || "").trim();
+    const apiKey = String(env.IRANROUTER_API_KEY || "").trim();
     if (!apiKey) {
       return json({ ok: true, feature, calculations, report: null, aiAvailable: false, notice: AI_UNAVAILABLE_NOTICE });
     }
@@ -412,7 +412,12 @@ export async function handleAI({ request, env, user, path, method, helpers }) {
     }
 
     try {
-      const result = await generateGeminiReport({ apiKey, system: SYSTEM_PROMPT, userPrompt: prompt });
+      const result = await generateGeminiReport({
+        apiKey,
+        model: String(env.IRANROUTER_MODEL || "openai/gpt-4o-mini").trim(),
+        system: SYSTEM_PROMPT,
+        userPrompt: prompt,
+      });
       return json({ ok: true, feature, calculations, report: result.text, aiAvailable: true, model: result.model });
     } catch (error) {
       const ge = error instanceof GeminiError ? error : new GeminiError("خطا در دریافت پاسخ هوش مصنوعی.", 502, "AI_ERROR");
