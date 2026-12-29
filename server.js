@@ -49,8 +49,8 @@ const server = http.createServer(async (req, res) => {
         ADMIN_PASSWORD: process.env.ADMIN_PASSWORD,
         ADMIN_EMAIL: process.env.ADMIN_EMAIL,
         AIRTABLE_TOKEN: process.env.AIRTABLE_TOKEN,
-        GEMINI_API_KEY: process.env.GEMINI_API_KEY,
-        GEMINI_MODEL: process.env.GEMINI_MODEL,
+        IRANROUTER_API_KEY: process.env.IRANROUTER_API_KEY,
+        IRANROUTER_MODEL: process.env.IRANROUTER_MODEL,
         SESSION_SECRET: process.env.SESSION_SECRET
       };
       const response = await handleApiRequest(request, env);
