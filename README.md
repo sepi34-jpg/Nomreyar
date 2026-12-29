@@ -23,7 +23,7 @@
    - `SESSION_SECRET` (Secret): یک مقدار تصادفی و طولانی برای امضای نشست‌ها.
    - `ADMIN_EMAIL`: ایمیل مدیر اولیه.
    - `ADMIN_PASSWORD` (Secret): رمز قوی مدیر.
-      - `IRANROUTER_API_KEY` (Secret): کلید API ایران‌روتر.
+   - `IRANROUTER_API_KEY` (Secret): کلید API ایران‌روتر.
    - `IRANROUTER_MODEL` (اختیاری): شناسه مدل؛ پیش‌فرض `openai/gpt-4o-mini` است.
      Base URL به‌صورت داخلی روی `https://iranrouter.net/api/v1` تنظیم شده است.
 6. سرویس را Deploy کنید. Render مقدار `PORT` را در اختیار برنامه می‌گذارد و `server.js` از همان مقدار استفاده می‌کند.
